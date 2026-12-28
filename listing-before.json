@@ -1,0 +1,2725 @@
+{
+ "readAt": "2026-12-28T13:14:18.434Z",
+ "defaultLanguage": "en-US",
+ "listings": [
+  {
+   "language": "en-US",
+   "title": "ARVIO: IPTV Player & Media Hub",
+   "shortDescription": "IPTV player with TV guide, plus Jellyfin, Plex & Emby in one app for Android TV",
+   "fullDescription": "Your movies, series, live TV and personal libraries—together in one place.\n\nARVIO brings the media sources you connect into a clean, customisable hub for Android TV, phones and tablets. Discover what to watch, organise your lists and pick up where you left off.\n\nDISCOVER YOUR NEXT WATCH\nExplore movie and series information, cast, episodes, genres and collections. Choose poster or landscape cards and personalise your home screen.\n\nYOUR LIBRARY, CONNECTED\nBrowse your Jellyfin, Plex or Emby server library alongside your watchlists and personal lists. Connect Trakt or Simkl to keep track of what you watch and what comes next.\n\nLIVE TV AND SPORTS\nAdd your compatible IPTV playlist to browse channels, favourites and programme guides. Explore sports schedules and find matching channels from your configured sources. Guide and channel availability depend on your provider.\n\nMADE FOR YOUR SCREEN\nUse your remote on Android TV or touch controls on phones and tablets. Continue watching, choose audio tracks and subtitles, and keep separate profiles with optional PIN protection.\n\nMAKE IT YOURS\nChoose your accent colour, arrange your catalogues and use optional cloud sync to keep supported settings and watch progress across devices. Some optional services require an account or subscription.\n\nWHAT'S NEW IN 2.5\nLive TV opens and zaps faster, with show details, reminders, a longer guide, a sleep timer and automatic switching to another copy of a channel. Sports adds multiview and recording from your own channels. Music adds charts for your country and recommendations based on what you listen to. The player gets a next-episode button on phones, automatic source switching, a fallback audio language and an optional external player. Home and collections are improved too.\n\nBRING YOUR OWN SOURCES\nARVIO does not provide or sell movies, series, live channels or streaming subscriptions. Playback requires compatible sources you own or are authorised to access. Catalogue artwork and service collections are for discovery; they do not include access to those services or their subscriptions.\n\nLearn more: https://arvio.tv\nSupport: arvio.app@gmail.com"
+  },
+  {
+   "language": "nl-NL",
+   "title": "ARVIO: IPTV-speler & mediahub",
+   "shortDescription": "IPTV-speler met tv-gids, plus Jellyfin, Plex en Emby in één app voor Android TV",
+   "fullDescription": "Je films, series, live-tv en persoonlijke bibliotheken—samen op één plek.\n\nBreng je media samen met ARVIO voor Android TV, telefoons en tablets. Ontdek films, series, afleveringen en collecties in een overzichtelijke interface voor afstandsbediening en aanraking.\n\nBekijk je Jellyfin-, Plex- of Emby-bibliotheek naast je kijklijsten en persoonlijke lijsten. Koppel Trakt of Simkl om je kijkvoortgang bij te houden.\n\nVoeg je eigen compatibele IPTV-afspeellijst toe voor zenders, favorieten en programmagidsen. Bekijk sportschema’s en vind bijpassende zenders uit je ingestelde bronnen. Beschikbaarheid hangt af van je aanbieder.\n\nKies je accentkleur en kaartindeling, orden catalogi en gebruik aparte profielen, ondertitels en audiotracks. Optionele cloudsynchronisatie houdt ondersteunde gegevens bij op meerdere apparaten. Sommige diensten vereisen een account of abonnement.\n\nNieuw in 2.5: Live TV opent en zapt sneller, met programma-info, herinneringen, een langere gids, slaaptimer en automatisch overschakelen naar een kopie van een zender. Sport krijgt multiview en opnemen vanaf je eigen zenders. Muziek toont hitlijsten voor jouw land en aanbevelingen op basis van wat je luistert. De speler krijgt een knop voor de volgende aflevering op telefoons, automatisch wisselen van bron, een tweede audiotaal en een optionele externe speler. Home en collecties zijn beter.\n\nARVIO levert geen films, series, livezenders of streamingabonnementen. Gebruik eigen bronnen of bronnen waartoe je bevoegd toegang hebt. Afbeeldingen en collecties geven geen kijkrechten.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "de-DE",
+   "title": "ARVIO: IPTV-Player & Media-Hub",
+   "shortDescription": "IPTV-Player mit TV-Guide, dazu Jellyfin, Plex & Emby in einer App für Android TV",
+   "fullDescription": "Deine Filme, Serien, Live-TV und persönlichen Mediatheken—alles an einem Ort.\n\nEntdecke ARVIO für Android TV, Smartphones und Tablets. Durchstöbere Filme, Serien, Folgen und Sammlungen mit einer übersichtlichen Oberfläche für Fernbedienung und Touchscreen.\n\nVerbinde deine Jellyfin-, Plex- oder Emby-Mediathek und verwalte Merklisten und eigene Listen. Mit Trakt oder Simkl behältst du deinen Wiedergabefortschritt im Blick.\n\nFüge eine kompatible IPTV-Playlist hinzu, um Sender, Favoriten und Programmführer zu nutzen. Entdecke Sporttermine und passende Sender aus deinen eingerichteten Quellen. Die Verfügbarkeit hängt vom Anbieter ab.\n\nPasse Akzentfarbe, Karten und Kataloge an. Nutze getrennte Profile, Untertitel, Audiospuren und optionale Cloud-Synchronisierung für unterstützte Daten. Manche Dienste erfordern ein Konto oder Abonnement.\n\nNeu in 2.5: Live-TV startet und schaltet schneller um, mit Sendungsinfos, Erinnerungen, längerem Programmführer, Sleep-Timer und automatischem Wechsel zu einer Kopie des Senders. Sport bietet Multiview und Aufnahmen von deinen eigenen Sendern. Musik zeigt Charts für dein Land und Empfehlungen nach deinem Hörverlauf. Der Player hat eine Nächste-Folge-Taste auf Handys, automatischen Quellenwechsel, eine Ersatz-Audiosprache und optional einen externen Player. Start und Sammlungen sind verbessert.\n\nARVIO liefert keine Filme, Serien, Live-Sender oder Streaming-Abos. Die Wiedergabe erfordert eigene oder autorisierte Quellen. Katalogbilder und Sammlungen gewähren keine Wiedergaberechte.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "fr-FR",
+   "title": "ARVIO : Lecteur IPTV & Média",
+   "shortDescription": "Lecteur IPTV avec guide TV, plus Jellyfin, Plex et Emby dans une app Android TV",
+   "fullDescription": "Vos films, séries, chaînes en direct et bibliothèques personnelles réunis au même endroit.\n\nRéunissez vos médias avec ARVIO sur Android TV, téléphone et tablette. Explorez films, séries, épisodes et collections dans une interface pensée pour la télécommande et le tactile.\n\nRetrouvez votre bibliothèque Jellyfin, Plex ou Emby avec vos listes personnelles. Connectez Trakt ou Simkl pour suivre ce que vous regardez et votre progression.\n\nAjoutez votre playlist IPTV compatible pour parcourir chaînes, favoris et guides TV. Consultez les programmes sportifs et trouvez les chaînes correspondantes parmi vos sources. La disponibilité dépend de votre fournisseur.\n\nPersonnalisez la couleur d’accent, les cartes et les catalogues. Profitez de profils distincts, de sous-titres, de pistes audio et de la synchronisation cloud facultative des données prises en charge. Certains services nécessitent un compte ou un abonnement.\n\nNouveautés 2.5 : la TV en direct s'ouvre et zappe plus vite, avec infos sur les programmes, rappels, guide plus long, minuterie de veille et bascule automatique vers une copie de la chaîne. Le sport ajoute le multivue et l'enregistrement depuis vos chaînes. La musique propose des classements par pays et des recommandations selon vos écoutes. Le lecteur gagne un bouton épisode suivant sur mobile, le changement auto de source, une langue audio de secours et un lecteur externe en option.\n\nARVIO ne fournit ni films, ni séries, ni chaînes, ni abonnements de streaming. Utilisez vos propres sources ou celles auxquelles vous êtes autorisé à accéder. Les visuels et collections ne donnent aucun droit de visionnage.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "es-ES",
+   "title": "ARVIO: Reproductor IPTV y TV",
+   "shortDescription": "Reproductor IPTV con guía de TV, más Jellyfin, Plex y Emby en una app para TV",
+   "fullDescription": "Tus películas, series, televisión en directo y bibliotecas personales, en un solo lugar.\n\nReúne tus contenidos con ARVIO para Android TV, móviles y tabletas. Descubre películas, series, episodios y colecciones en una interfaz diseñada para el mando y la pantalla táctil.\n\nExplora tu biblioteca de Jellyfin, Plex o Emby junto con tus listas personales. Conecta Trakt o Simkl para seguir lo que ves y tu progreso.\n\nAñade tu lista IPTV compatible para acceder a canales, favoritos y guías de programación. Consulta horarios deportivos y encuentra canales coincidentes entre tus fuentes configuradas. La disponibilidad depende del proveedor.\n\nPersonaliza el color de acento, las tarjetas y los catálogos. Usa perfiles separados, subtítulos, pistas de audio y sincronización opcional en la nube para los datos compatibles. Algunos servicios requieren una cuenta o suscripción.\n\nNovedades de la 2.5: la TV en directo se abre y cambia de canal más rápido, con información del programa, recordatorios, guía más larga, temporizador y cambio automático a otra copia del canal. Deportes añade multivista y grabación desde tus propios canales. Música muestra listas de tu país y recomendaciones según lo que escuchas. El reproductor suma botón de siguiente episodio en móviles, cambio automático de fuente, idioma de audio alternativo y reproductor externo opcional.\n\nARVIO no proporciona películas, series, canales ni suscripciones de streaming. La reproducción requiere fuentes propias o autorizadas. Las imágenes y colecciones no incluyen derechos de acceso al contenido.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "pt-PT",
+   "title": "ARVIO: Leitor IPTV e Média",
+   "shortDescription": "Leitor IPTV com guia de TV, e Jellyfin, Plex e Emby numa só app para Android TV",
+   "fullDescription": "Os teus filmes, séries, televisão em direto e bibliotecas pessoais, num só lugar.\n\nReúna os seus conteúdos com o ARVIO para Android TV, telemóveis e tablets. Explore filmes, séries, episódios e coleções numa interface adaptada ao comando e ao ecrã tátil.\n\nAceda à sua biblioteca Jellyfin, Plex ou Emby e às suas listas pessoais. Ligue o Trakt ou o Simkl para acompanhar o que vê e o seu progresso.\n\nAdicione uma lista IPTV compatível para consultar canais, favoritos e guias de programação. Descubra horários desportivos e canais correspondentes nas suas fontes configuradas. A disponibilidade depende do fornecedor.\n\nPersonalize a cor de destaque, os cartões e os catálogos. Utilize perfis separados, legendas, faixas de áudio e sincronização opcional na nuvem para dados compatíveis. Alguns serviços exigem uma conta ou subscrição.\n\nNovidades da 2.5: a TV em direto abre e muda de canal mais depressa, com detalhes do programa, lembretes, guia mais longo, temporizador e mudança automática para outra cópia do canal. O desporto ganha multivista e gravação dos seus próprios canais. A música mostra tops do seu país e recomendações com base no que ouve. O leitor tem botão de próximo episódio nos telemóveis, troca automática de fonte, idioma de áudio alternativo e leitor externo opcional.\n\nO ARVIO não fornece filmes, séries, canais ou subscrições de streaming. A reprodução exige fontes próprias ou autorizadas. As imagens e coleções não concedem direitos de visualização.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "pt-BR",
+   "title": "ARVIO: Player IPTV e Mídia",
+   "shortDescription": "Player IPTV com guia de TV, mais Jellyfin, Plex e Emby em um só app para TV",
+   "fullDescription": "Seus filmes, séries, TV ao vivo e bibliotecas pessoais, juntos em um só lugar.\n\nReúna sua mídia com o ARVIO para Android TV, celulares e tablets. Explore filmes, séries, episódios e coleções em uma interface feita para controle remoto e tela sensível ao toque.\n\nAcesse sua biblioteca Jellyfin, Plex ou Emby junto com suas listas pessoais. Conecte Trakt ou Simkl para acompanhar o que você assiste e seu progresso.\n\nAdicione sua lista IPTV compatível para navegar por canais, favoritos e guias de programação. Confira horários de esportes e encontre canais correspondentes nas fontes configuradas. A disponibilidade depende do provedor.\n\nPersonalize a cor de destaque, os cartões e os catálogos. Use perfis separados, legendas, faixas de áudio e sincronização opcional na nuvem para dados compatíveis. Alguns serviços exigem conta ou assinatura.\n\nNovidades da 2.5: a TV ao vivo abre e troca de canal mais rápido, com detalhes do programa, lembretes, guia mais longo, timer de desligamento e troca automática para outra cópia do canal. Esportes ganha multiview e gravação dos seus próprios canais. Música mostra paradas do seu país e recomendações com base no que você ouve. O player tem botão de próximo episódio no celular, troca automática de fonte, idioma de áudio alternativo e player externo opcional.\n\nO ARVIO não fornece filmes, séries, canais ou assinaturas de streaming. A reprodução exige fontes próprias ou autorizadas. Imagens e coleções não incluem direitos de acesso ao conteúdo.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "it-IT",
+   "title": "ARVIO: Player IPTV e Media Hub",
+   "shortDescription": "Player IPTV con guida TV, più Jellyfin, Plex ed Emby in un'unica app per TV",
+   "fullDescription": "I tuoi film, le serie, la TV in diretta e le librerie personali, tutti in un unico posto.\n\nRiunisci i tuoi contenuti con ARVIO per Android TV, smartphone e tablet. Scopri film, serie, episodi e raccolte in un’interfaccia progettata per telecomando e touch.\n\nSfoglia la tua libreria Jellyfin, Plex o Emby insieme alle tue liste personali. Collega Trakt o Simkl per tenere traccia di ciò che guardi e dei tuoi progressi.\n\nAggiungi una playlist IPTV compatibile per trovare canali, preferiti e guide TV. Consulta gli eventi sportivi e i canali corrispondenti tra le fonti configurate. La disponibilità dipende dal fornitore.\n\nPersonalizza colore, schede e cataloghi. Usa profili separati, sottotitoli, tracce audio e sincronizzazione cloud facoltativa per i dati supportati. Alcuni servizi richiedono un account o un abbonamento.\n\nNovità della 2.5: la TV in diretta si apre e cambia canale più velocemente, con dettagli dei programmi, promemoria, guida più lunga, timer di spegnimento e passaggio automatico a una copia del canale. Lo sport aggiunge il multiview e la registrazione dai tuoi canali. La musica mostra classifiche del tuo paese e consigli in base agli ascolti. Il player ha il tasto episodio successivo sui telefoni, cambio automatico della fonte, lingua audio di riserva e player esterno opzionale.\n\nARVIO non fornisce film, serie, canali o abbonamenti streaming. La riproduzione richiede fonti proprie o autorizzate. Le immagini e le raccolte non concedono diritti di visione.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "ru-RU",
+   "title": "ARVIO: IPTV-плеер и медиахаб",
+   "shortDescription": "IPTV-плеер с телепрограммой, а также Jellyfin, Plex и Emby в одном приложении",
+   "fullDescription": "Ваши фильмы, сериалы, телеканалы и личные медиатеки — в одном месте.\n\nОбъедините свои медиа в ARVIO для Android TV, телефонов и планшетов. Открывайте фильмы, сериалы, эпизоды и коллекции в удобном интерфейсе для пульта и сенсорного экрана.\n\nПросматривайте медиатеку Jellyfin, Plex или Emby вместе с личными списками. Подключите Trakt или Simkl для учёта просмотренного и прогресса.\n\nДобавьте совместимый IPTV-плейлист для доступа к каналам, избранному и телепрограмме. Просматривайте расписание спорта и находите подходящие каналы среди настроенных источников. Доступность зависит от провайдера.\n\nНастройте цвет, карточки и каталоги. Используйте отдельные профили, субтитры, звуковые дорожки и дополнительную облачную синхронизацию поддерживаемых данных. Для некоторых сервисов нужна учётная запись или подписка.\n\nНовое в 2.5: ТВ быстрее открывается и переключает каналы, есть описание передач, напоминания, более длинная программа, таймер сна и авто-переход на копию канала. В спорте — мультиэкран и запись со своих каналов. В музыке — чарты вашей страны и рекомендации по прослушиваниям. В плеере — кнопка следующей серии на телефонах, автосмена источника, резервный язык аудио и внешний плеер по желанию.\n\nARVIO не предоставляет фильмы, сериалы, каналы или подписки. Для воспроизведения нужны ваши собственные источники или разрешённый доступ. Изображения и коллекции не дают права просмотра.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "ja-JP",
+   "title": "ARVIO：IPTVプレーヤー＆メディアハブ",
+   "shortDescription": "番組表付きIPTVプレーヤー。Jellyfin、Plex、Embyもひとつのアプリで。Android TV対応",
+   "fullDescription": "映画、ドラマ、ライブTV、自分のメディアライブラリをひとつに。\n\nARVIOはAndroid TV、スマートフォン、タブレット向けのメディアハブです。リモコンやタッチ操作に対応した画面で、映画、ドラマ、エピソード、コレクションを探せます。\n\nJellyfin、Plex、Embyのライブラリと自分のリストをまとめて管理。TraktやSimklを連携すると、視聴状況や進捗を確認できます。\n\n対応するIPTVプレイリストを追加して、チャンネル、お気に入り、番組表を閲覧できます。スポーツの日程を確認し、設定した配信元から該当チャンネルを探せます。利用できる情報やチャンネルは提供元によって異なります。\n\nアクセントカラー、カード表示、カタログをカスタマイズ。個別プロフィール、字幕、音声トラック、対応データの任意のクラウド同期を利用できます。一部のサービスにはアカウントや契約が必要です。\n\n2.5の新機能：ライブTVの起動とチャンネル切り替えが高速化。番組詳細、リマインダー、より長い番組表、スリープタイマー、同じチャンネルの別ソースへの自動切り替えに対応。スポーツはマルチビューと自分のチャンネルからの録画に対応。ミュージックは国別チャートと再生履歴に基づくおすすめを追加。プレーヤーはスマホでの次のエピソードボタン、ソースの自動切り替え、予備の音声言語、外部プレーヤー（任意）に対応。\n\nARVIO自体は映画、ドラマ、チャンネル、配信契約を提供しません。再生には所有する配信元、またはアクセス権のある配信元が必要です。画像やコレクションの表示は視聴権を付与しません。\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "ko-KR",
+   "title": "ARVIO: IPTV 플레이어 & 미디어 허브",
+   "shortDescription": "TV 편성표가 있는 IPTV 플레이어, Jellyfin, Plex, Emby까지 한 앱에서. Android TV 지원",
+   "fullDescription": "映画、시리즈, 실시간 TV와 개인 미디어 라이브러리를 한곳에 모으세요.\n\nAndroid TV, 휴대전화, 태블릿용 미디어 허브 ARVIO에서 콘텐츠를 모아 보세요. 리모컨과 터치에 맞춘 화면으로 영화, 시리즈, 에피소드와 컬렉션을 탐색할 수 있습니다.\n\nJellyfin, Plex 또는 Emby 라이브러리를 개인 목록과 함께 관리하세요. Trakt나 Simkl을 연결해 시청 기록과 진행 상황을 확인할 수 있습니다.\n\n호환되는 IPTV 재생목록을 추가하면 채널, 즐겨찾기와 편성표를 볼 수 있습니다. 스포츠 일정을 살펴보고 설정한 소스에서 해당 채널을 찾으세요. 이용 가능한 정보와 채널은 제공업체에 따라 다릅니다.\n\n강조 색상, 카드와 카탈로그를 꾸미고 개별 프로필, 자막과 오디오 트랙을 이용하세요. 지원되는 데이터는 선택적으로 클라우드 동기화할 수 있습니다. 일부 서비스에는 계정이나 구독이 필요합니다.\n\n2.5의 새로운 기능: 실시간 TV가 더 빠르게 열리고 채널이 빨리 전환되며, 프로그램 정보, 알림, 더 긴 편성표, 취침 타이머, 같은 채널의 다른 소스로 자동 전환을 지원합니다. 스포츠는 멀티뷰와 내 채널 녹화를 지원합니다. 음악은 국가별 차트와 감상 기록 기반 추천을 제공합니다. 플레이어는 휴대폰의 다음 에피소드 버튼, 소스 자동 전환, 대체 오디오 언어, 외부 플레이어(선택)를 지원합니다.\n\nARVIO는 영화, 시리즈, 채널 또는 스트리밍 구독을 제공하지 않습니다. 재생하려면 소유하거나 이용 권한이 있는 소스가 필요합니다. 이미지와 컬렉션은 시청 권한을 제공하지 않습니다.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "zh-CN",
+   "title": "ARVIO：IPTV 播放器与媒体中心",
+   "shortDescription": "内置电视节目单的 IPTV 播放器，整合 Jellyfin、Plex 和 Emby，支持 Android TV",
+   "fullDescription": "将你的电影、剧集、电视直播和个人媒体库汇聚一处。\n\nARVIO是适用于Android TV、手机和平板电脑的媒体中心。通过适合遥控器和触屏的界面，探索电影、剧集、单集和精选合集。\n\n将Jellyfin、Plex或Emby媒体库与个人清单集中管理。连接Trakt或Simkl，跟踪观看记录和播放进度。\n\n添加兼容的IPTV播放列表，即可浏览频道、收藏和节目指南。查看体育赛程，并从已配置的来源中寻找对应频道。内容和指南的可用性取决于服务提供商。\n\n自定义主题色、卡片布局和目录。使用独立用户配置、字幕和音轨，并可选择为支持的数据启用云同步。部分服务需要账户或订阅。\n\n2.5 新功能：直播电视打开和换台更快，新增节目详情、提醒、更长的节目指南、睡眠定时器，以及自动切换到同一频道的其他副本。体育新增多画面和从你自己的频道录制。音乐新增按国家/地区的排行榜和基于收听记录的推荐。播放器新增手机上的下一集按钮、自动切换来源、备用音频语言和可选的外部播放器。\n\nARVIO不提供电影、剧集、直播频道或流媒体订阅。播放需要您拥有或获准访问的媒体来源。目录图片和合集不包含观看权限。\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "zh-TW",
+   "title": "ARVIO：IPTV 播放器與媒體中心",
+   "shortDescription": "內建電視節目表的 IPTV 播放器，整合 Jellyfin、Plex 與 Emby，支援 Android TV",
+   "fullDescription": "將你的電影、影集、電視直播 and 個人媒體庫整合在同一處。\n\nARVIO是適用於Android TV、手機和平板電腦的媒體中心。透過適合遙控器與觸控操作的介面，探索電影、影集、單集及精選收藏。\n\n將Jellyfin、Plex或Emby媒體庫與個人清單集中管理。連接Trakt或Simkl，追蹤觀看紀錄與播放進度。\n\n加入相容的IPTV播放清單，即可瀏覽頻道、我的最愛與節目指南。查看運動賽程，並從已設定的來源中尋找對應頻道。可用資訊與頻道取決於服務供應商。\n\n自訂強調色、卡片版面及目錄。使用獨立使用者設定、字幕與音軌，並可選擇為支援的資料啟用雲端同步。部分服務需要帳號或訂閱。\n\n2.5 新功能：直播電視開啟與轉台更快，新增節目詳情、提醒、更長的節目表、睡眠計時器，以及自動切換到同一頻道的其他來源。運動新增多畫面與從你自己的頻道錄影。音樂新增各國排行榜與依收聽紀錄的推薦。播放器新增手機上的下一集按鈕、自動切換來源、備用音訊語言與可選的外部播放器。\n\nARVIO不提供電影、影集、直播頻道或串流訂閱。播放需要您擁有或獲准存取的媒體來源。目錄圖片及收藏不包含觀看權限。\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "ar",
+   "title": "ARVIO: مشغل IPTV ومركز وسائط",
+   "shortDescription": "مشغل IPTV مع دليل البرامج، وJellyfin وPlex وEmby في تطبيق واحد لـ Android TV",
+   "fullDescription": "أفلامك ومسلسلاتك وقنواتك المباشرة ومكتباتك الشخصية، معًا في مكان واحد.\n\nاجمع وسائطك مع ARVIO على Android TV والهواتف والأجهزة اللوحية. اكتشف الأفلام والمسلسلات والحلقات والمجموعات بواجهة مناسبة لجهاز التحكم واللمس.\n\nتصفح مكتبة Jellyfin أو Plex أو Emby إلى جانب قوائمك الشخصية. اربط Trakt أو Simkl لمتابعة ما تشاهده وتقدم المشاهدة.\n\nأضف قائمة IPTV متوافقة لتصفح القنوات والمفضلة ودليل البرامج. استعرض مواعيد الرياضة وابحث عن القنوات المناسبة ضمن مصادرك المعدّة. يعتمد التوفر على مزود الخدمة.\n\nخصص لون الواجهة والبطاقات والكتالوجات. استخدم ملفات شخصية منفصلة وترجمات ومسارات صوتية ومزامنة سحابية اختيارية للبيانات المدعومة. تتطلب بعض الخدمات حسابًا أو اشتراكًا.\n\nالجديد في 2.5: البث التلفزيوني المباشر يفتح ويبدّل القنوات أسرع، مع تفاصيل البرامج والتذكيرات ودليل أطول ومؤقت نوم وتحويل تلقائي إلى نسخة أخرى من القناة. الرياضة تضيف العرض المتعدد والتسجيل من قنواتك. الموسيقى تضيف قوائم الأكثر استماعًا في بلدك وتوصيات حسب ما تستمع إليه. المشغّل يضيف زر الحلقة التالية على الهاتف، وتبديل المصدر تلقائيًا، ولغة صوت احتياطية، ومشغّلًا خارجيًا اختياريًا.\n\nلا يوفر ARVIO أفلامًا أو مسلسلات أو قنوات أو اشتراكات بث. يتطلب التشغيل مصادر تملكها أو يُسمح لك بالوصول إليها. لا تمنح الصور والمجموعات حقوق المشاهدة.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "hi-IN",
+   "title": "ARVIO: IPTV प्लेयर व मीडिया हब",
+   "shortDescription": "टीवी गाइड वाला IPTV प्लेयर, साथ में Jellyfin, Plex और Emby एक ही ऐप में",
+   "fullDescription": "आपकी फ़िल्में, सीरीज़, लाइव टीवी और निजी मीडिया लाइब्रेरी—सब एक जगह।\n\nAndroid TV, फ़ोन और टैबलेट पर ARVIO के साथ अपना मीडिया एक जगह लाएँ। रिमोट और टच के लिए बने इंटरफ़ेस में फ़िल्में, सीरीज़, एपिसोड और संग्रह खोजें।\n\nअपनी Jellyfin, Plex या Emby लाइब्रेरी और निजी सूचियाँ देखें। देखने का इतिहास और प्रगति बनाए रखने के लिए Trakt या Simkl जोड़ें।\n\nचैनल, पसंदीदा और कार्यक्रम गाइड के लिए अपनी संगत IPTV प्लेलिस्ट जोड़ें। खेलों का समय देखें और कॉन्फ़िगर किए गए स्रोतों में संबंधित चैनल खोजें। उपलब्धता आपके प्रदाता पर निर्भर करती है।\n\nरंग, कार्ड और कैटलॉग अपनी पसंद से सजाएँ। अलग प्रोफ़ाइल, सबटाइटल, ऑडियो ट्रैक और समर्थित डेटा के लिए वैकल्पिक क्लाउड सिंक इस्तेमाल करें। कुछ सेवाओं के लिए खाता या सदस्यता चाहिए।\n\n2.5 में नया: लाइव टीवी तेज़ी से खुलता और चैनल बदलता है, साथ में कार्यक्रम विवरण, रिमाइंडर, लंबी गाइड, स्लीप टाइमर और चैनल की दूसरी कॉपी पर अपने-आप स्विच। स्पोर्ट्स में मल्टीव्यू और अपने चैनलों से रिकॉर्डिंग। म्यूज़िक में आपके देश के चार्ट और आपकी सुनने की आदत पर सुझाव। प्लेयर में फ़ोन पर अगला एपिसोड बटन, स्रोत का अपने-आप बदलना, वैकल्पिक ऑडियो भाषा और वैकल्पिक बाहरी प्लेयर।\n\nARVIO फ़िल्में, सीरीज़, चैनल या स्ट्रीमिंग सदस्यता नहीं देता। प्लेबैक के लिए आपके अपने या अधिकृत स्रोत चाहिए। चित्र और संग्रह देखने के अधिकार नहीं देते।\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "tr-TR",
+   "title": "ARVIO: IPTV Oynatıcı ve Medya",
+   "shortDescription": "TV rehberli IPTV oynatıcı; Jellyfin, Plex ve Emby tek uygulamada",
+   "fullDescription": "Filmleriniz, dizileriniz, canlı TV kanallarınız ve kişisel arşivleriniz tek bir yerde.\n\nAndroid TV, telefon ve tabletlerde ARVIO ile medyanızı bir araya getirin. Kumanda ve dokunmatik kullanım için tasarlanmış arayüzde filmleri, dizileri, bölümleri ve koleksiyonları keşfedin.\n\nJellyfin, Plex veya Emby arşivinizi kişisel listelerinizle birlikte görüntüleyin. İzlediklerinizi ve ilerlemenizi takip etmek için Trakt veya Simkl bağlayın.\n\nKanallar, favoriler ve yayın rehberi için uyumlu IPTV listenizi ekleyin. Spor takvimlerini inceleyin ve yapılandırdığınız kaynaklarda ilgili kanalları bulun. Kullanılabilirlik sağlayıcınıza bağlıdır.\n\nVurgu rengini, kartları ve katalogları özelleştirin. Ayrı profiller, altyazılar, ses parçaları ve desteklenen veriler için isteğe bağlı bulut eşitleme kullanın. Bazı hizmetler hesap veya abonelik gerektirir.\n\n2.5'te yeni: Canlı TV daha hızlı açılıyor ve kanal değiştiriyor; program ayrıntıları, hatırlatıcılar, daha uzun rehber, uyku zamanlayıcı ve kanalın başka bir kopyasına otomatik geçiş var. Spor, çoklu görünüm ve kendi kanallarınızdan kayıt ekliyor. Müzik, ülkenize özel listeler ve dinlediklerinize göre öneriler sunuyor. Oynatıcıda telefonlarda sonraki bölüm düğmesi, otomatik kaynak değişimi, yedek ses dili ve isteğe bağlı harici oynatıcı var.\n\nARVIO film, dizi, kanal veya yayın aboneliği sağlamaz. Oynatma için size ait veya erişim yetkiniz olan kaynaklar gerekir. Görseller ve koleksiyonlar izleme hakkı vermez.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "pl-PL",
+   "title": "ARVIO: odtwarzacz IPTV i media",
+   "shortDescription": "Odtwarzacz IPTV z programem TV oraz Jellyfin, Plex i Emby w jednej aplikacji",
+   "fullDescription": "Twoje filmy, seriale, telewizja na żywo i osobiste biblioteki — w jednym miejscu.\n\nPołącz swoje multimedia w ARVIO na Android TV, telefonie i tablecie. Odkrywaj filmy, seriale, odcinki i kolekcje w interfejsie wygodnym dla pilota i ekranu dotykowego.\n\nPrzeglądaj bibliotekę Jellyfin, Plex lub Emby obok własnych list. Połącz Trakt lub Simkl, aby śledzić obejrzane materiały i postęp odtwarzania.\n\nDodaj zgodną playlistę IPTV, by korzystać z kanałów, ulubionych i programu TV. Sprawdzaj terminarze sportowe i dopasowane kanały w skonfigurowanych źródłach. Dostępność zależy od dostawcy.\n\nDostosuj kolor akcentu, karty i katalogi. Korzystaj z osobnych profili, napisów, ścieżek dźwiękowych i opcjonalnej synchronizacji obsługiwanych danych w chmurze. Niektóre usługi wymagają konta lub abonamentu.\n\nNowość w 2.5: telewizja na żywo szybciej się otwiera i przełącza kanały, z opisem programów, przypomnieniami, dłuższym przewodnikiem, wyłącznikiem czasowym i automatycznym przejściem na kopię kanału. Sport dodaje multiview i nagrywanie z własnych kanałów. Muzyka pokazuje listy przebojów Twojego kraju i rekomendacje według słuchanych utworów. Odtwarzacz ma przycisk następnego odcinka na telefonach, automatyczną zmianę źródła, zapasowy język audio i opcjonalny odtwarzacz zewnętrzny.\n\nARVIO nie dostarcza filmów, seriali, kanałów ani abonamentów streamingowych. Odtwarzanie wymaga własnych lub autoryzowanych źródeł. Grafiki i kolekcje nie zapewniają praw do oglądania.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "sv-SE",
+   "title": "ARVIO: IPTV-spelare & medier",
+   "shortDescription": "IPTV-spelare med tv-guide, plus Jellyfin, Plex och Emby i en app för Android TV",
+   "fullDescription": "Dina filmer, serier, direktsänd TV och personliga mediebibliotek—på ett och samma ställe.\n\nSamla dina medier med ARVIO för Android TV, mobil och surfplatta. Upptäck filmer, serier, avsnitt och samlingar i ett gränssnitt för fjärrkontroll och pekskärm.\n\nBläddra i ditt Jellyfin-, Plex- eller Emby-bibliotek tillsammans med dina egna listor. Anslut Trakt eller Simkl för att hålla koll på vad du tittar på och dina framsteg.\n\nLägg till en kompatibel IPTV-spellista för kanaler, favoriter och programguider. Utforska sportscheman och hitta matchande kanaler bland dina inställda källor. Tillgängligheten beror på din leverantör.\n\nAnpassa accentfärg, kort och kataloger. Använd separata profiler, undertexter, ljudspår och valfri molnsynkronisering av data som stöds. Vissa tjänster kräver konto eller abonnemang.\n\nNytt i 2.5: Live-TV öppnas och byter kanal snabbare, med programinfo, påminnelser, längre tablå, insomningstimer och automatiskt byte till en kopia av kanalen. Sport får multiview och inspelning från dina egna kanaler. Musik visar topplistor för ditt land och rekommendationer utifrån vad du lyssnar på. Spelaren får en knapp för nästa avsnitt på mobilen, automatiskt källbyte, ett reservljudspråk och en valfri extern spelare. Även Hem och samlingar har förbättrats.\n\nARVIO tillhandahåller inte filmer, serier, kanaler eller streamingabonnemang. Uppspelning kräver egna källor eller källor du har rätt att använda. Bilder och samlingar ger inga visningsrättigheter.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "da-DK",
+   "title": "ARVIO: IPTV-afspiller & medier",
+   "shortDescription": "IPTV-afspiller med tv-guide, plus Jellyfin, Plex og Emby i én app til Android TV",
+   "fullDescription": "Dine film, serier, live-tv og personlige mediebiblioteker—samlet ét sted.\n\nSaml dine medier med ARVIO til Android TV, telefoner og tablets. Udforsk film, serier, afsnit og samlinger i en brugerflade til fjernbetjening og berøring.\n\nSe dit Jellyfin-, Plex- eller Emby-bibliotek sammen med dine personlige lister. Tilslut Trakt eller Simkl for at holde styr på, hvad du ser, og hvor langt du er nået.\n\nTilføj din kompatible IPTV-afspilningsliste for kanaler, favoritter og programoversigter. Find sportsprogrammer og tilhørende kanaler blandt dine valgte kilder. Tilgængeligheden afhænger af udbyderen.\n\nTilpas accentfarve, kort og kataloger. Brug separate profiler, undertekster, lydspor og valgfri skysynkronisering af understøttede data. Nogle tjenester kræver en konto eller et abonnement.\n\nNyt i 2.5: Live-tv åbner og skifter kanal hurtigere, med programinfo, påmindelser, længere programoversigt, sleep-timer og automatisk skift til en kopi af kanalen. Sport får multiview og optagelse fra dine egne kanaler. Musik viser hitlister for dit land og anbefalinger ud fra det, du lytter til. Afspilleren får en knap til næste afsnit på telefoner, automatisk kildeskift, et reservelydsprog og en valgfri ekstern afspiller. Også Hjem og samlinger er forbedret.\n\nARVIO leverer ikke film, serier, kanaler eller streamingabonnementer. Afspilning kræver egne eller godkendte kilder. Billeder og samlinger giver ikke rettigheder til at se indholdet.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "no-NO",
+   "title": "ARVIO: IPTV-spiller og medier",
+   "shortDescription": "IPTV-spiller med TV-guide, pluss Jellyfin, Plex og Emby i én app for Android TV",
+   "fullDescription": "Filmene, seriene, direktesendt TV og de personlige mediebibliotekene dine—samlet på ett sted.\n\nSamle mediene dine med ARVIO for Android TV, telefoner og nettbrett. Oppdag filmer, serier, episoder og samlinger i et grensesnitt laget for fjernkontroll og berøring.\n\nBla gjennom Jellyfin-, Plex- eller Emby-biblioteket ditt sammen med dine personlige lister. Koble til Trakt eller Simkl for å holde oversikt over hva du ser og hvor langt du har kommet.\n\nLegg til en kompatibel IPTV-spilleliste for kanaler, favoritter og programguider. Utforsk sportsprogrammer og finn passende kanaler blant dine oppsatte kilder. Tilgjengeligheten avhenger av leverandøren.\n\nTilpass aksentfarge, kort og kataloger. Bruk separate profiler, undertekster, lydspor og valgfri skysynkronisering av støttede data. Noen tjenester krever konto eller abonnement.\n\nNytt i 2.5: Direkte-TV åpner og bytter kanal raskere, med programinfo, påminnelser, lengre programguide, sovetimer og automatisk bytte til en kopi av kanalen. Sport får multiview og opptak fra dine egne kanaler. Musikk viser lister for ditt land og anbefalinger basert på det du lytter til. Spilleren får knapp for neste episode på mobil, automatisk kildebytte, et reservelydspråk og en valgfri ekstern spiller. Også Hjem og samlinger er forbedret.\n\nARVIO tilbyr ikke filmer, serier, kanaler eller strømmeabonnementer. Avspilling krever egne eller autoriserte kilder. Bilder og samlinger gir ingen visningsrettigheter.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "fi-FI",
+   "title": "ARVIO: IPTV-soitin & mediat",
+   "shortDescription": "IPTV-soitin TV-oppaalla sekä Jellyfin, Plex ja Emby yhdessä sovelluksessa",
+   "fullDescription": "Elokuvasi, sarjasi, suorat TV-lähetykset ja omat mediakirjastosi—kaikki yhdessä paikassa.\n\nKokoa mediasi ARVIOon Android TV:llä, puhelimella ja tabletilla. Löydä elokuvia, sarjoja, jaksoja ja kokoelmia kaukosäätimelle ja kosketukselle suunnitellussa käyttöliittymässä.\n\nSelaa Jellyfin-, Plex- tai Emby-kirjastoasi ja omia listojasi. Yhdistä Trakt tai Simkl seurataksesi katseluhistoriaa ja katselun etenemistä.\n\nLisää yhteensopiva IPTV-soittolista kanavia, suosikkeja ja ohjelmaoppaita varten. Tutki urheiluaikatauluja ja löydä sopivat kanavat määrittämistäsi lähteistä. Saatavuus riippuu palveluntarjoajasta.\n\nMukauta korostusväriä, kortteja ja luetteloita. Käytä erillisiä profiileja, tekstityksiä, ääniraitoja ja tuettujen tietojen valinnaista pilvisynkronointia. Jotkin palvelut edellyttävät tiliä tai tilausta.\n\nUutta versiossa 2.5: Suora TV aukeaa ja vaihtaa kanavaa nopeammin, ja mukana ovat ohjelmatiedot, muistutukset, pidempi opas, uniajastin sekä automaattinen siirtyminen kanavan toiseen kopioon. Urheilu saa moninäkymän ja tallennuksen omilta kanaviltasi. Musiikki näyttää maasi listat ja suosituksia kuuntelusi perusteella. Soittimessa on puhelimilla seuraava jakso -painike, automaattinen lähteen vaihto, varaääniraita ja valinnainen ulkoinen soitin.\n\nARVIO ei tarjoa elokuvia, sarjoja, kanavia tai suoratoistotilauksia. Toisto edellyttää omia lähteitä tai lähteitä, joihin sinulla on käyttöoikeus. Kuvat ja kokoelmat eivät anna katseluoikeuksia.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "el-GR",
+   "title": "ARVIO: IPTV Player & Media Hub",
+   "shortDescription": "IPTV player με οδηγό TV, μαζί με Jellyfin, Plex και Emby σε μία εφαρμογή",
+   "fullDescription": "Οι ταινίες, οι σειρές, η ζωντανή τηλεόραση και οι προσωπικές βιβλιοθήκες σας, όλα σε ένα μέρος.\n\nΣυγκεντρώστε τα πολυμέσα σας στο ARVIO για Android TV, κινητά και tablet. Ανακαλύψτε ταινίες, σειρές, επεισόδια και συλλογές με περιβάλλον για τηλεχειριστήριο και αφή.\n\nΠεριηγηθείτε στη βιβλιοθήκη Jellyfin, Plex ή Emby μαζί με τις προσωπικές σας λίστες. Συνδέστε Trakt ή Simkl για να παρακολουθείτε το ιστορικό και την πρόοδό σας.\n\nΠροσθέστε συμβατή λίστα IPTV για κανάλια, αγαπημένα και οδηγούς προγράμματος. Δείτε αθλητικά προγράμματα και βρείτε αντίστοιχα κανάλια στις πηγές σας. Η διαθεσιμότητα εξαρτάται από τον πάροχο.\n\nΠροσαρμόστε χρώματα, κάρτες και καταλόγους. Χρησιμοποιήστε ξεχωριστά προφίλ, υπότιτλους, ήχο και προαιρετικό συγχρονισμό υποστηριζόμενων δεδομένων στο cloud. Ορισμένες υπηρεσίες απαιτούν λογαριασμό ή συνδρομή.\n\nΝέο στην 2.5: Η ζωντανή TV ανοίγει και αλλάζει κανάλι πιο γρήγορα, με πληροφορίες εκπομπών, υπενθυμίσεις, μεγαλύτερο οδηγό, χρονοδιακόπτη ύπνου και αυτόματη μετάβαση σε αντίγραφο του καναλιού. Τα αθλητικά προσθέτουν multiview και εγγραφή από τα δικά σας κανάλια. Η μουσική δείχνει λίστες της χώρας σας και προτάσεις με βάση ό,τι ακούτε. Το πρόγραμμα αναπαραγωγής έχει κουμπί επόμενου επεισοδίου στα κινητά, αυτόματη αλλαγή πηγής, εφεδρική γλώσσα ήχου και προαιρετικό εξωτερικό player.\n\nΤο ARVIO δεν παρέχει ταινίες, σειρές, κανάλια ή συνδρομές streaming. Η αναπαραγωγή απαιτεί δικές σας ή εξουσιοδοτημένες πηγές. Οι εικόνες και οι συλλογές δεν παρέχουν δικαιώματα προβολής.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "cs-CZ",
+   "title": "ARVIO: IPTV přehrávač a média",
+   "shortDescription": "IPTV přehrávač s TV programem, plus Jellyfin, Plex a Emby v jedné aplikaci",
+   "fullDescription": "Vaše filmy, seriály, živá televize a osobní knihovny—vše na jednom místě.\n\nSpojte svá média v ARVIO pro Android TV, telefony a tablety. Objevujte filmy, seriály, epizody a kolekce v rozhraní pro dálkový ovladač i dotykovou obrazovku.\n\nProcházejte knihovnu Jellyfin, Plex nebo Emby společně s osobními seznamy. Připojte Trakt nebo Simkl a sledujte historii i průběh sledování.\n\nPřidejte kompatibilní IPTV playlist pro kanály, oblíbené položky a programové průvodce. Prohlížejte sportovní rozpisy a hledejte odpovídající kanály mezi nastavenými zdroji. Dostupnost závisí na poskytovateli.\n\nUpravte barvu zvýraznění, karty a katalogy. Používejte oddělené profily, titulky, zvukové stopy a volitelnou cloudovou synchronizaci podporovaných dat. Některé služby vyžadují účet nebo předplatné.\n\nNovinky ve 2.5: Živá TV se otevírá a přepíná rychleji, s detaily pořadů, připomínkami, delším průvodcem, časovačem vypnutí a automatickým přepnutím na kopii kanálu. Sport přidává multiview a nahrávání z vlastních kanálů. Hudba ukazuje žebříčky vaší země a doporučení podle toho, co posloucháte. Přehrávač má na telefonech tlačítko dalšího dílu, automatické přepínání zdroje, záložní jazyk zvuku a volitelný externí přehrávač. Vylepšená je i domovská stránka a kolekce.\n\nARVIO neposkytuje filmy, seriály, kanály ani streamovací předplatné. Přehrávání vyžaduje vlastní zdroje nebo oprávnění k přístupu. Obrázky a kolekce neposkytují práva ke sledování.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "hu-HU",
+   "title": "ARVIO: IPTV lejátszó és média",
+   "shortDescription": "IPTV lejátszó műsorújsággal, plusz Jellyfin, Plex és Emby egy alkalmazásban",
+   "fullDescription": "Filmjeid, sorozataid, élő tévéadásaid és személyes médiatáraid egy helyen.\n\nGyűjtsd egy helyre médiáidat az ARVIO segítségével Android TV-n, telefonon és táblagépen. Fedezz fel filmeket, sorozatokat, epizódokat és gyűjteményeket távirányítóval vagy érintéssel.\n\nBöngészd Jellyfin-, Plex- vagy Emby-médiatáradat saját listáiddal együtt. Csatlakoztasd a Trakt vagy Simkl fiókodat a megtekintések és az előrehaladás követéséhez.\n\nAdj hozzá kompatibilis IPTV-listát a csatornákhoz, kedvencekhez és műsorújsághoz. Nézd meg a sportprogramokat, és keresd a megfelelő csatornákat a beállított források között. Az elérhetőség a szolgáltatótól függ.\n\nSzabd testre a színeket, kártyákat és katalógusokat. Használj külön profilokat, feliratokat, hangsávokat és választható felhőszinkronizálást a támogatott adatokhoz. Egyes szolgáltatásokhoz fiók vagy előfizetés kell.\n\nÚjdonságok a 2.5-ben: Az élő TV gyorsabban nyílik és vált csatornát, műsorinformációkkal, emlékeztetőkkel, hosszabb műsorújsággal, elalváskapcsolóval és automatikus váltással a csatorna másik példányára. A sport multiview-t és saját csatornáról való felvételt kap. A zene országos listákat és hallgatási előzmény alapú ajánlásokat mutat. A lejátszóban van következő rész gomb telefonon, automatikus forrásváltás, tartalék hangnyelv és opcionális külső lejátszó.\n\nAz ARVIO nem biztosít filmeket, sorozatokat, csatornákat vagy streaming-előfizetéseket. Lejátszáshoz saját vagy engedélyezett forrás szükséges. A képek és gyűjtemények nem adnak megtekintési jogot.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "ro",
+   "title": "ARVIO: Player IPTV și Media",
+   "shortDescription": "Player IPTV cu ghid TV, plus Jellyfin, Plex și Emby într-o singură aplicație",
+   "fullDescription": "Filmele, serialele, televiziunea în direct și bibliotecile tale personale, într-un singur loc.\n\nAdună-ți conținutul media în ARVIO pentru Android TV, telefoane și tablete. Descoperă filme, seriale, episoade și colecții într-o interfață pentru telecomandă și ecran tactil.\n\nRăsfoiește biblioteca Jellyfin, Plex sau Emby alături de listele personale. Conectează Trakt sau Simkl pentru a urmări istoricul și progresul vizionării.\n\nAdaugă o listă IPTV compatibilă pentru canale, favorite și ghiduri TV. Consultă programele sportive și găsește canalele corespunzătoare în sursele configurate. Disponibilitatea depinde de furnizor.\n\nPersonalizează culoarea de accent, cardurile și cataloagele. Folosește profiluri separate, subtitrări, piste audio și sincronizare opțională în cloud pentru datele acceptate. Unele servicii necesită cont sau abonament.\n\nNou în 2.5: TV-ul live se deschide și schimbă canalele mai repede, cu detalii despre emisiuni, mementouri, ghid mai lung, temporizator de oprire și trecere automată la o copie a canalului. Sportul adaugă multiview și înregistrare de pe canalele tale. Muzica afișează topuri pentru țara ta și recomandări după ce asculți. Playerul are buton pentru episodul următor pe telefoane, schimbare automată a sursei, limbă audio de rezervă și player extern opțional.\n\nARVIO nu oferă filme, seriale, canale sau abonamente de streaming. Redarea necesită surse proprii sau acces autorizat. Imaginile și colecțiile nu acordă drepturi de vizionare.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "th",
+   "title": "ARVIO: เครื่องเล่น IPTV",
+   "shortDescription": "เครื่องเล่น IPTV พร้อมผังรายการทีวี และ Jellyfin, Plex, Emby ในแอปเดียว",
+   "fullDescription": "รวมภาพยนตร์ ซีรีส์ ทีวีสด และคลังสื่อส่วนตัวของคุณไว้ในที่เดียว\n\nรวมสื่อของคุณด้วย ARVIO สำหรับ Android TV โทรศัพท์ และแท็บเล็ต ค้นหาภาพยนตร์ ซีรีส์ ตอนต่าง ๆ และคอลเล็กชันผ่านหน้าจอที่รองรับรีโมตและระบบสัมผัส\n\nเรียกดูคลัง Jellyfin, Plex หรือ Emby พร้อมรายการส่วนตัว เชื่อมต่อ Trakt หรือ Simkl เพื่อติดตามประวัติและความคืบหน้าในการรับชม\n\nเพิ่มเพลย์ลิสต์ IPTV ที่รองรับเพื่อดูช่อง รายการโปรด และผังรายการ สำรวจตารางกีฬาและค้นหาช่องที่ตรงกันจากแหล่งที่ตั้งค่าไว้ ความพร้อมใช้งานขึ้นอยู่กับผู้ให้บริการ\n\nปรับสี การ์ด และแคตตาล็อก ใช้โปรไฟล์แยก คำบรรยาย แทร็กเสียง และเลือกซิงค์ข้อมูลที่รองรับผ่านคลาวด์ บางบริการต้องมีบัญชีหรือการสมัครสมาชิก\n\nใหม่ในเวอร์ชัน 2.5: ทีวีสดเปิดและเปลี่ยนช่องเร็วขึ้น พร้อมรายละเอียดรายการ การแจ้งเตือน ผังรายการที่ยาวขึ้น ตั้งเวลาปิด และสลับไปยังสำเนาอื่นของช่องโดยอัตโนมัติ กีฬาเพิ่มมัลติวิวและการบันทึกจากช่องของคุณเอง เพลงเพิ่มชาร์ตตามประเทศและคำแนะนำจากสิ่งที่คุณฟัง เครื่องเล่นมีปุ่มตอนถัดไปบนโทรศัพท์ สลับแหล่งที่มาอัตโนมัติ ภาษาเสียงสำรอง และเครื่องเล่นภายนอก (ไม่บังคับ)\n\nARVIO ไม่ได้ให้บริการภาพยนตร์ ซีรีส์ ช่องถ่ายทอดสด หรือแพ็กเกจสตรีมมิง การเล่นต้องใช้แหล่งที่คุณเป็นเจ้าของหรือมีสิทธิ์เข้าถึง รูปภาพและคอลเล็กชันไม่ได้ให้สิทธิ์รับชมเนื้อหา\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "vi",
+   "title": "ARVIO: Trình phát IPTV & Media",
+   "shortDescription": "Trình phát IPTV có lịch TV, cùng Jellyfin, Plex và Emby trong một ứng dụng",
+   "fullDescription": "Phim, phim bộ, truyền hình trực tiếp và thư viện cá nhân của bạn—tất cả ở một nơi.\n\nTập hợp nội dung của bạn với ARVIO trên Android TV, điện thoại và máy tính bảng. Khám phá phim, chương trình, tập phim và bộ sưu tập qua giao diện dành cho điều khiển từ xa và cảm ứng.\n\nDuyệt thư viện Jellyfin, Plex hoặc Emby cùng các danh sách cá nhân. Kết nối Trakt hoặc Simkl để theo dõi lịch sử và tiến độ xem.\n\nThêm danh sách IPTV tương thích để duyệt kênh, mục yêu thích và lịch chương trình. Xem lịch thể thao và tìm kênh phù hợp trong các nguồn đã thiết lập. Khả năng cung cấp tùy thuộc nhà cung cấp.\n\nTùy chỉnh màu nhấn, thẻ và danh mục. Dùng hồ sơ riêng, phụ đề, bản âm thanh và đồng bộ đám mây tùy chọn cho dữ liệu được hỗ trợ. Một số dịch vụ cần tài khoản hoặc gói đăng ký.\n\nMới trong 2.5: Truyền hình trực tiếp mở và chuyển kênh nhanh hơn, có thông tin chương trình, nhắc nhở, lịch phát sóng dài hơn, hẹn giờ tắt và tự động chuyển sang bản sao khác của kênh. Thể thao có xem nhiều màn hình và ghi hình từ kênh của bạn. Âm nhạc có bảng xếp hạng theo quốc gia và gợi ý theo những gì bạn nghe. Trình phát có nút tập tiếp theo trên điện thoại, tự đổi nguồn, ngôn ngữ âm thanh dự phòng và trình phát ngoài tùy chọn.\n\nARVIO không cung cấp phim, chương trình, kênh hay gói phát trực tuyến. Phát nội dung cần nguồn bạn sở hữu hoặc được phép truy cập. Hình ảnh và bộ sưu tập không cấp quyền xem.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "id",
+   "title": "ARVIO: Pemutar IPTV & Media",
+   "shortDescription": "Pemutar IPTV dengan panduan TV, plus Jellyfin, Plex & Emby dalam satu aplikasi",
+   "fullDescription": "Film, serial, TV langsung, dan pustaka pribadi Anda—semuanya di satu tempat.\n\nSatukan media Anda dengan ARVIO untuk Android TV, ponsel, dan tablet. Temukan film, serial, episode, dan koleksi melalui antarmuka untuk remote dan layar sentuh.\n\nJelajahi pustaka Jellyfin, Plex, atau Emby bersama daftar pribadi Anda. Hubungkan Trakt atau Simkl untuk melacak riwayat dan progres tontonan.\n\nTambahkan playlist IPTV yang kompatibel untuk saluran, favorit, dan panduan acara. Lihat jadwal olahraga dan temukan saluran yang sesuai dari sumber yang telah diatur. Ketersediaan bergantung pada penyedia.\n\nSesuaikan warna aksen, kartu, dan katalog. Gunakan profil terpisah, subtitel, trek audio, serta sinkronisasi cloud opsional untuk data yang didukung. Beberapa layanan memerlukan akun atau langganan.\n\nBaru di 2.5: TV langsung terbuka dan pindah saluran lebih cepat, dengan detail acara, pengingat, panduan lebih panjang, timer tidur, dan beralih otomatis ke salinan lain dari saluran. Olahraga menambah multiview dan rekaman dari saluran Anda sendiri. Musik menampilkan tangga lagu negara Anda dan rekomendasi berdasarkan yang Anda dengarkan. Pemutar punya tombol episode berikutnya di ponsel, ganti sumber otomatis, bahasa audio cadangan, dan pemutar eksternal opsional.\n\nARVIO tidak menyediakan film, serial, saluran, atau langganan streaming. Pemutaran memerlukan sumber milik Anda atau yang boleh Anda akses. Gambar dan koleksi tidak memberikan hak menonton.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "ms",
+   "title": "ARVIO: Pemain IPTV & Hab Media",
+   "shortDescription": "Pemain IPTV dengan panduan TV, serta Jellyfin, Plex & Emby dalam satu aplikasi",
+   "fullDescription": "Filem, siri, TV langsung dan pustaka peribadi anda—semuanya di satu tempat.\n\nSatukan media anda dengan ARVIO untuk Android TV, telefon dan tablet. Terokai filem, siri, episod dan koleksi melalui antara muka untuk alat kawalan jauh dan skrin sentuh.\n\nLayari pustaka Jellyfin, Plex atau Emby bersama senarai peribadi anda. Sambungkan Trakt atau Simkl untuk menjejak sejarah dan kemajuan tontonan.\n\nTambah senarai main IPTV yang serasi untuk saluran, kegemaran dan panduan program. Semak jadual sukan dan cari saluran sepadan daripada sumber yang dikonfigurasi. Ketersediaan bergantung pada penyedia.\n\nSesuaikan warna aksen, kad dan katalog. Gunakan profil berasingan, sari kata, trek audio dan penyegerakan awan pilihan untuk data yang disokong. Sesetengah perkhidmatan memerlukan akaun atau langganan.\n\nBaharu dalam 2.5: TV langsung dibuka dan menukar saluran lebih pantas, dengan butiran rancangan, peringatan, panduan lebih panjang, pemasa tidur dan tukar automatik ke salinan lain saluran. Sukan menambah multiview dan rakaman daripada saluran anda sendiri. Muzik memaparkan carta negara anda dan cadangan berdasarkan apa yang anda dengar. Pemain mempunyai butang episod seterusnya pada telefon, tukar sumber automatik, bahasa audio sandaran dan pemain luaran pilihan.\n\nARVIO tidak menyediakan filem, siri, saluran atau langganan penstriman. Main balik memerlukan sumber milik anda atau yang dibenarkan untuk diakses. Imej dan koleksi tidak memberikan hak tontonan.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "fil",
+   "title": "ARVIO: IPTV Player & Media Hub",
+   "shortDescription": "IPTV player na may TV guide, kasama ang Jellyfin, Plex at Emby sa isang app",
+   "fullDescription": "Mga pelikula, serye, live TV at personal mong media library—sama-sama sa isang lugar.\n\nPagsamahin ang iyong media sa ARVIO para sa Android TV, telepono at tablet. Tumuklas ng mga pelikula, serye, episode at koleksiyon sa interface para sa remote at touch screen.\n\nTingnan ang iyong Jellyfin, Plex o Emby library kasama ng personal mong mga listahan. Ikonekta ang Trakt o Simkl para subaybayan ang napanood mo at ang iyong progreso.\n\nMagdagdag ng compatible na IPTV playlist para sa mga channel, paborito at gabay sa programa. Tingnan ang iskedyul ng sports at hanapin ang kaukulang channel sa mga nakaayos mong source. Nakadepende sa provider ang availability.\n\nBaguhin ang kulay, mga card at catalog. Gumamit ng magkakahiwalay na profile, subtitle, audio track at opsiyonal na cloud sync para sa suportadong data. Nangangailangan ng account o subscription ang ilang serbisyo.\n\nBago sa 2.5: Mas mabilis magbukas at maglipat ng channel ang Live TV, may detalye ng palabas, paalala, mas mahabang gabay, sleep timer at awtomatikong paglipat sa ibang kopya ng channel. May multiview at pag-record mula sa sarili mong mga channel ang Sports. May chart para sa bansa mo at rekomendasyon batay sa pinapakinggan mo ang Music. May next-episode button sa phone ang player, awtomatikong palit ng source, reserbang audio language at opsyonal na external player.\n\nHindi nagbibigay ang ARVIO ng pelikula, serye, channel o streaming subscription. Kailangan ang sarili mong source o pahintulot na ma-access ito. Hindi nagbibigay ng karapatang manood ang mga larawan at koleksiyon.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "uk",
+   "title": "ARVIO: IPTV-плеєр і медіахаб",
+   "shortDescription": "IPTV-плеєр з телепрограмою, а також Jellyfin, Plex і Emby в одному застосунку",
+   "fullDescription": "Ваші фільми, серіали, телеканали та особисті медіатеки — в одному місці.\n\nОб’єднайте свої медіа в ARVIO для Android TV, телефонів і планшетів. Відкривайте фільми, серіали, епізоди й колекції в інтерфейсі для пульта та сенсорного екрана.\n\nПереглядайте медіатеку Jellyfin, Plex або Emby разом з особистими списками. Підключіть Trakt або Simkl для відстеження історії та прогресу перегляду.\n\nДодайте сумісний IPTV-плейлист для каналів, улюбленого й телепрограми. Переглядайте спортивні розклади та знаходьте відповідні канали серед налаштованих джерел. Доступність залежить від постачальника.\n\nНалаштуйте кольори, картки й каталоги. Використовуйте окремі профілі, субтитри, звукові доріжки та необов’язкову хмарну синхронізацію підтримуваних даних. Деякі сервіси потребують облікового запису або підписки.\n\nНове у 2.5: ТБ швидше відкривається й перемикає канали, є опис передач, нагадування, довша програма, таймер сну та автоперехід на копію каналу. У спорті — мультиекран і запис зі своїх каналів. У музиці — чарти вашої країни та рекомендації за прослуховуваннями. У плеєрі — кнопка наступної серії на телефонах, автозміна джерела, резервна мова аудіо та зовнішній плеєр за бажанням.\n\nARVIO не надає фільмів, серіалів, каналів чи стримінгових підписок. Для відтворення потрібні власні джерела або дозволений доступ. Зображення й колекції не надають прав на перегляд.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "bg",
+   "title": "ARVIO: IPTV плейър и медия хъб",
+   "shortDescription": "IPTV плейър с ТВ програма, плюс Jellyfin, Plex и Emby в едно приложение",
+   "fullDescription": "Вашите филми, сериали, телевизия на живо и лични библиотеки—на едно място.\n\nСъберете медиите си с ARVIO за Android TV, телефони и таблети. Разглеждайте филми, сериали, епизоди и колекции с интерфейс за дистанционно управление и докосване.\n\nСвържете библиотеките си в Jellyfin, Plex или Emby. Организирайте списъци за гледане и лични списъци и следете напредъка си с Trakt или Simkl.\n\nДобавете съвместим IPTV плейлист за канали, любими и програмни справочници. Разглеждайте спортни програми и съответстващи канали от вашите източници. Наличността зависи от доставчика.\n\nИзберете акцентен цвят и оформление на картите. Използвайте профили, субтитри, аудиописти и незадължителна облачна синхронизация на поддържаните данни. Някои услуги изискват профил или абонамент.\n\nНово във 2.5: Телевизията на живо се отваря и превключва по-бързо, с информация за предаванията, напомняния, по-дълга програма, таймер за сън и автоматично минаване към копие на канала. Спортът добавя мултиизглед и запис от вашите канали. Музиката показва класации за вашата държава и препоръки според слушаното. Плейърът има бутон за следващ епизод на телефони, автоматична смяна на източника, резервен език на звука и външен плейър по избор.\n\nARVIO не предоставя филми, сериали, канали или стрийминг абонаменти. Използвайте собствени източници или такива, до които имате право на достъп. Изображенията и колекциите не дават права за гледане.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "hr",
+   "title": "ARVIO: IPTV player i mediji",
+   "shortDescription": "IPTV player s TV vodičem, plus Jellyfin, Plex i Emby u jednoj aplikaciji",
+   "fullDescription": "Vaši filmovi, serije, TV uživo i osobne medijske biblioteke—na jednom mjestu.\n\nPovežite svoje medije uz ARVIO za Android TV, telefone i tablete. Pregledavajte filmove, serije, epizode i kolekcije uz sučelje za daljinski upravljač i dodir.\n\nPovežite biblioteke Jellyfin, Plex ili Emby. Organizirajte popise za gledanje i osobne popise te pratite napredak uz Trakt ili Simkl.\n\nDodajte kompatibilan IPTV popis za kanale, favorite i programske vodiče. Pregledajte sportske rasporede i odgovarajuće kanale iz vlastitih izvora. Dostupnost ovisi o pružatelju usluge.\n\nOdaberite boju naglaska i izgled kartica. Koristite profile, titlove, zvučne zapise i neobaveznu sinkronizaciju podržanih podataka u oblaku. Neke usluge zahtijevaju račun ili pretplatu.\n\nNovo u 2.5: TV uživo brže se otvara i mijenja kanale, uz detalje emisija, podsjetnike, duži vodič, timer za spavanje i automatski prelazak na kopiju kanala. Sport dodaje multiview i snimanje s vlastitih kanala. Glazba prikazuje ljestvice vaše zemlje i preporuke prema onome što slušate. Player ima gumb za sljedeću epizodu na telefonima, automatsku promjenu izvora, rezervni jezik zvuka i neobavezni vanjski player. Poboljšani su i Početna i kolekcije.\n\nARVIO ne pruža filmove, serije, kanale ni pretplate na streaming. Koristite vlastite izvore ili one kojima smijete pristupiti. Slike i kolekcije ne daju prava gledanja.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "sr",
+   "title": "ARVIO: IPTV плејер и медији",
+   "shortDescription": "IPTV плејер са ТВ водичем, плус Jellyfin, Plex и Emby у једној апликацији",
+   "fullDescription": "Ваши филмови, серије, ТВ уживо и личне медијске библиотеке — на једном месту.\n\nОбједините своје медије уз ARVIO за Android TV, телефоне и таблете. Прегледајте филмове, серије, епизоде и колекције помоћу даљинског управљача или додира.\n\nПовежите библиотеке Jellyfin, Plex или Emby. Организујте листе за гледање и личне листе и пратите напредак уз Trakt или Simkl.\n\nДодајте компатибилну IPTV листу за канале, омиљене и програмске водиче. Прегледајте спортске распореде и одговарајуће канале из својих извора. Доступност зависи од провајдера.\n\nИзаберите боју и распоред картица. Користите профиле, титлове, аудио-записе и опциону синхронизацију подржаних података у облаку. Неке услуге захтевају налог или претплату.\n\nНово у 2.5: ТВ уживо се брже отвара и мења канале, уз детаље емисија, подсетнике, дужи водич, тајмер за спавање и аутоматски прелазак на копију канала. Спорт додаје мултиприказ и снимање са сопствених канала. Музика приказује топ-листе ваше земље и препоруке према ономе што слушате. Плејер има дугме за следећу епизоду на телефонима, аутоматску промену извора, резервни језик звука и опциони спољни плејер.\n\nARVIO не обезбеђује филмове, серије, канале ни стриминг претплате. Користите сопствене изворе или оне којима имате право приступа. Слике и колекције не дају права гледања.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "sk",
+   "title": "ARVIO: IPTV prehrávač a médiá",
+   "shortDescription": "IPTV prehrávač s TV programom, plus Jellyfin, Plex a Emby v jednej aplikácii",
+   "fullDescription": "Vaše filmy, seriály, živá televízia a osobné knižnice—všetko na jednom mieste.\n\nSpojte svoje médiá v ARVIO pre Android TV, telefóny a tablety. Prehliadajte filmy, seriály, epizódy a kolekcie pomocou ovládača alebo dotyku.\n\nPripojte knižnice Jellyfin, Plex alebo Emby. Usporiadajte zoznamy na pozretie aj vlastné zoznamy a sledujte priebeh sledovania cez Trakt alebo Simkl.\n\nPridajte kompatibilný IPTV zoznam pre kanály, obľúbené položky a programových sprievodcov. Prezerajte športové rozpisy a zodpovedajúce kanály z vašich zdrojov. Dostupnosť závisí od poskytovateľa.\n\nVyberte farbu a rozloženie kariet. Používajte profily, titulky, zvukové stopy a voliteľnú synchronizáciu podporovaných údajov v cloude. Niektoré služby vyžadujú účet alebo predplatné.\n\nNovinky v 2.5: Živá TV sa otvára a prepína rýchlejšie, s detailmi relácií, pripomienkami, dlhším sprievodcom, časovačom vypnutia a automatickým prepnutím na kópiu kanála. Šport pridáva multiview a nahrávanie z vlastných kanálov. Hudba ukazuje rebríčky vašej krajiny a odporúčania podľa toho, čo počúvate. Prehrávač má na telefónoch tlačidlo ďalšej epizódy, automatické prepínanie zdroja, záložný jazyk zvuku a voliteľný externý prehrávač.\n\nARVIO neposkytuje filmy, seriály, kanály ani streamovacie predplatné. Používajte vlastné zdroje alebo zdroje, ku ktorým máte oprávnený prístup. Obrázky a kolekcie nezahŕňajú práva na sledovanie.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "sl",
+   "title": "ARVIO: IPTV predvajalnik",
+   "shortDescription": "IPTV predvajalnik s TV sporedom ter Jellyfin, Plex in Emby v eni aplikaciji",
+   "fullDescription": "Vaši filmi, serije, televizija v živo in osebne medijske knjižnice—na enem mestu.\n\nZdružite svoje medije z ARVIO za Android TV, telefone in tablice. Brskajte po filmih, serijah, epizodah in zbirkah z daljinskim upravljalnikom ali dotikom.\n\nPovežite knjižnice Jellyfin, Plex ali Emby. Uredite sezname za ogled in osebne sezname ter spremljajte napredek s Trakt ali Simkl.\n\nDodajte združljiv seznam IPTV za kanale, priljubljene in programske vodnike. Oglejte si športne sporede in ustrezne kanale iz svojih virov. Razpoložljivost je odvisna od ponudnika.\n\nIzberite barvo poudarka in postavitev kartic. Uporabljajte profile, podnapise, zvočne sledi in izbirno sinhronizacijo podprtih podatkov v oblaku. Nekatere storitve zahtevajo račun ali naročnino.\n\nNovo v 2.5: TV v živo se hitreje odpre in preklaplja kanale, s podrobnostmi oddaj, opomniki, daljšim vodnikom, časovnikom za spanje in samodejnim preklopom na kopijo kanala. Šport dodaja multiview in snemanje z lastnih kanalov. Glasba prikazuje lestvice vaše države in priporočila glede na to, kar poslušate. Predvajalnik ima gumb za naslednjo epizodo na telefonih, samodejno menjavo vira, rezervni jezik zvoka in izbirni zunanji predvajalnik.\n\nARVIO ne zagotavlja filmov, serij, kanalov ali naročnin na pretočne storitve. Uporabite lastne vire ali vire, do katerih imate dovoljen dostop. Slike in zbirke ne vključujejo pravic za ogled.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "iw-IL",
+   "title": "ARVIO: נגן IPTV ומרכז מדיה",
+   "shortDescription": "נגן IPTV עם מדריך שידורים, וגם Jellyfin,‏ Plex ו-Emby באפליקציה אחת ל-Android TV",
+   "fullDescription": "הסרטים, הסדרות, השידורים החיים וספריות המדיה האישיות שלכם—יחד במקום אחד.\n\nרכזו את המדיה שלכם עם ARVIO ל-Android TV, לטלפונים ולטאבלטים. גלו סרטים, סדרות, פרקים ואוספים בממשק המותאם לשלט ולמגע.\n\nחברו את ספריות Jellyfin, Plex או Emby. ארגנו רשימות צפייה ורשימות אישיות ועקבו אחר התקדמות הצפייה עם Trakt או Simkl.\n\nהוסיפו רשימת IPTV תואמת לערוצים, מועדפים ומדריכי תוכניות. עיינו בלוחות אירועי ספורט ובערוצים מתאימים מהמקורות שהגדרתם. הזמינות תלויה בספק.\n\nבחרו צבע הדגשה ופריסת כרטיסים. השתמשו בפרופילים, כתוביות, רצועות שמע וסנכרון אופציונלי בענן לנתונים נתמכים. שירותים מסוימים דורשים חשבון או מינוי.\n\nחדש ב-2.5: הטלוויזיה החיה נפתחת ומחליפה ערוצים מהר יותר, עם פרטי תוכניות, תזכורות, מדריך ארוך יותר, טיימר שינה ומעבר אוטומטי לעותק אחר של הערוץ. הספורט מוסיף צפייה מרובה והקלטה מהערוצים שלך. המוזיקה מציגה מצעדים של המדינה שלך והמלצות לפי מה שאתה שומע. הנגן כולל כפתור לפרק הבא בטלפונים, החלפת מקור אוטומטית, שפת שמע חלופית ונגן חיצוני אופציונלי.\n\nARVIO אינו מספק סרטים, סדרות, ערוצים או מינויים לשירותי צפייה. נדרשים מקורות בבעלותכם או מקורות שיש לכם הרשאה לגשת אליהם. תמונות ואוספים אינם מעניקים זכויות צפייה.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "fa",
+   "title": "ARVIO: پخش‌کننده IPTV و رسانه",
+   "shortDescription": "پخش‌کننده IPTV با راهنمای برنامه، به‌همراه Jellyfin، Plex و Emby در یک برنامه",
+   "fullDescription": "فیلم‌ها، سریال‌ها، تلویزیون زنده و کتابخانه‌های شخصی شما، همه در یک جا.\n\nرسانه‌های خود را با ARVIO برای Android TV، تلفن و تبلت یکجا گردآوری کنید. فیلم‌ها، سریال‌ها، قسمت‌ها و مجموعه‌ها را با رابطی مناسب کنترل از راه دور و لمس مرور کنید.\n\nکتابخانه‌های Jellyfin، Plex یا Emby را متصل کنید. فهرست‌های تماشا و شخصی را مرتب کنید و با Trakt یا Simkl پیشرفت تماشا را دنبال کنید.\n\nبرای کانال‌ها، موارد دلخواه و راهنمای برنامه‌ها، فهرست IPTV سازگار خود را اضافه کنید. برنامه رویدادهای ورزشی و کانال‌های مرتبط را از منابع تنظیم‌شده ببینید. دسترسی به ارائه‌دهنده بستگی دارد.\n\nرنگ و چیدمان کارت‌ها را انتخاب کنید. از نمایه‌ها، زیرنویس، مسیرهای صوتی و همگام‌سازی اختیاری ابری برای داده‌های پشتیبانی‌شده استفاده کنید. برخی خدمات به حساب یا اشتراک نیاز دارند.\n\nجدید در 2.5: تلویزیون زنده سریع‌تر باز می‌شود و کانال عوض می‌کند، با جزئیات برنامه، یادآور، راهنمای طولانی‌تر، زمان‌سنج خواب و رفتن خودکار به نسخهٔ دیگر کانال. ورزش نمای چندگانه و ضبط از کانال‌های خودتان را اضافه می‌کند. موسیقی جدول‌های کشور شما و پیشنهاد بر اساس آنچه گوش می‌دهید را نشان می‌دهد. پخش‌کننده دکمهٔ قسمت بعد در گوشی، تغییر خودکار منبع، زبان صوتی جایگزین و پخش‌کنندهٔ خارجی اختیاری دارد.\n\nARVIO فیلم، سریال، کانال یا اشتراک پخش ارائه نمی‌کند. منابع باید متعلق به شما باشند یا اجازه دسترسی به آن‌ها را داشته باشید. تصاویر و مجموعه‌ها حق تماشا ایجاد نمی‌کنند.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "bn-BD",
+   "title": "ARVIO: IPTV প্লেয়ার ও মিডিয়া",
+   "shortDescription": "টিভি গাইডসহ IPTV প্লেয়ার, সাথে Jellyfin, Plex ও Emby এক অ্যাপে",
+   "fullDescription": "আপনার সিনেমা, সিরিজ, লাইভ টিভি ও ব্যক্তিগত মিডিয়া লাইব্রেরি—সব এক জায়গায়।\n\nAndroid TV, ফোন ও ট্যাবলেটে ARVIO দিয়ে আপনার মিডিয়া এক জায়গায় আনুন। রিমোট ও স্পর্শের উপযোগী ইন্টারফেসে সিনেমা, সিরিজ, পর্ব ও সংগ্রহ দেখুন।\n\nJellyfin, Plex বা Emby লাইব্রেরি যুক্ত করুন। দেখার তালিকা ও ব্যক্তিগত তালিকা সাজান এবং Trakt বা Simkl দিয়ে দেখার অগ্রগতি রাখুন।\n\nচ্যানেল, পছন্দের তালিকা ও অনুষ্ঠানসূচির জন্য নিজের সামঞ্জস্যপূর্ণ IPTV প্লেলিস্ট যোগ করুন। খেলার সূচি ও আপনার উৎসের উপযুক্ত চ্যানেল খুঁজুন। প্রাপ্যতা পরিষেবা প্রদানকারীর ওপর নির্ভর করে।\n\nরং ও কার্ডের বিন্যাস বেছে নিন। প্রোফাইল, সাবটাইটেল, অডিও ট্র্যাক এবং সমর্থিত তথ্যের ঐচ্ছিক ক্লাউড সিঙ্ক ব্যবহার করুন। কিছু পরিষেবায় অ্যাকাউন্ট বা সাবস্ক্রিপশন লাগে।\n\n২.৫-এ নতুন: লাইভ টিভি দ্রুত খোলে ও চ্যানেল বদলায়, সঙ্গে অনুষ্ঠানের বিবরণ, রিমাইন্ডার, লম্বা গাইড, স্লিপ টাইমার এবং চ্যানেলের অন্য কপিতে স্বয়ংক্রিয়ভাবে বদল। স্পোর্টসে মাল্টিভিউ ও নিজের চ্যানেল থেকে রেকর্ডিং। মিউজিকে আপনার দেশের চার্ট ও শোনার ভিত্তিতে সুপারিশ। প্লেয়ারে ফোনে পরের পর্বের বোতাম, স্বয়ংক্রিয় উৎস বদল, বিকল্প অডিও ভাষা ও ঐচ্ছিক বাইরের প্লেয়ার।\n\nARVIO সিনেমা, সিরিজ, চ্যানেল বা স্ট্রিমিং সাবস্ক্রিপশন সরবরাহ করে না। নিজের বা অনুমোদিত উৎস ব্যবহার করুন। ছবি ও সংগ্রহ দেখার অধিকার দেয় না।\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "ta-IN",
+   "title": "ARVIO: IPTV பிளேயர்",
+   "shortDescription": "டிவி வழிகாட்டியுடன் IPTV பிளேயர், Jellyfin, Plex, Emby அனைத்தும் ஒரே ஆப்பில்",
+   "fullDescription": "உங்கள் திரைப்படங்கள், தொடர்கள், நேரலை டிவி மற்றும் தனிப்பட்ட ஊடக நூலகங்கள்—அனைத்தும் ஒரே இடத்தில்.\n\nAndroid TV, கைப்பேசி மற்றும் டேப்லெட்டில் ARVIO மூலம் உங்கள் ஊடகங்களை ஒருங்கிணைக்கவும். ரிமோட் மற்றும் தொடுதிரைக்கு ஏற்ற இடைமுகத்தில் திரைப்படங்கள், தொடர்கள், அத்தியாயங்கள் மற்றும் தொகுப்புகளைப் பார்வையிடவும்.\n\nJellyfin, Plex அல்லது Emby நூலகங்களை இணைக்கவும். பார்க்க வேண்டிய பட்டியல்களையும் தனிப்பட்ட பட்டியல்களையும் ஒழுங்குபடுத்தி, Trakt அல்லது Simkl மூலம் பார்க்கும் முன்னேற்றத்தைக் கண்காணிக்கவும்.\n\nசேனல்கள், விருப்பங்கள் மற்றும் நிகழ்ச்சி வழிகாட்டிகளுக்கு இணக்கமான IPTV பட்டியலைச் சேர்க்கவும். விளையாட்டு அட்டவணைகளையும் உங்கள் ஆதாரங்களில் உள்ள பொருத்தமான சேனல்களையும் காணவும். கிடைக்கும் உள்ளடக்கம் வழங்குநரைப் பொறுத்தது.\n\nநிறம், அட்டை அமைப்பு, சுயவிவரங்கள், வசன வரிகள் மற்றும் ஒலித் தடங்களைத் தேர்ந்தெடுக்கவும். ஆதரிக்கப்படும் தரவுக்கு விருப்ப மேக ஒத்திசைவு உள்ளது. சில சேவைகளுக்குக் கணக்கு அல்லது சந்தா தேவை.\n\n2.5-இல் புதியவை: நேரலை டிவி விரைவாகத் திறந்து சேனல் மாறுகிறது; நிகழ்ச்சி விவரம், நினைவூட்டல்கள், நீண்ட வழிகாட்டி, தூக்க டைமர், சேனலின் வேறு நகலுக்குத் தானாக மாறுதல். விளையாட்டில் மல்டிவியூ, உங்கள் சேனல்களிலிருந்து பதிவு. இசையில் உங்கள் நாட்டின் தரவரிசை, நீங்கள் கேட்பதைப் பொறுத்த பரிந்துரைகள். பிளேயரில் போனில் அடுத்த எபிசோடு பொத்தான், தானியங்கி மூல மாற்றம், மாற்று ஆடியோ மொழி, விருப்ப வெளிப் பிளேயர்.\n\nARVIO திரைப்படங்கள், தொடர்கள், சேனல்கள் அல்லது ஸ்ட்ரீமிங் சந்தாக்களை வழங்காது. உங்களுக்குச் சொந்தமான அல்லது அணுக அனுமதிக்கப்பட்ட ஆதாரங்களைப் பயன்படுத்தவும். படங்களும் தொகுப்புகளும் பார்க்கும் உரிமையை வழங்காது.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "te-IN",
+   "title": "ARVIO: IPTV ప్లేయర్ & మీడియా",
+   "shortDescription": "టీవీ గైడ్‌తో IPTV ప్లేయర్, Jellyfin, Plex, Emby అన్నీ ఒకే యాప్‌లో",
+   "fullDescription": "మీ సినిమాలు, సిరీస్‌లు, లైవ్ టీవీ, వ్యక్తిగత మీడియా లైబ్రరీలు—అన్నీ ఒకే చోట.\n\nAndroid TV, ఫోన్‌లు, టాబ్లెట్‌లలో ARVIOతో మీ మీడియాను ఒకే చోట చేర్చండి. రిమోట్, టచ్ నియంత్రణలకు అనుకూలమైన ఇంటర్‌ఫేస్‌లో సినిమాలు, సిరీస్‌లు, ఎపిసోడ్‌లు, కలెక్షన్‌లను చూడండి.\n\nJellyfin, Plex లేదా Emby లైబ్రరీలను కనెక్ట్ చేయండి. చూడాల్సిన జాబితాలు, వ్యక్తిగత జాబితాలను నిర్వహించి, Trakt లేదా Simklతో చూసిన పురోగతిని గుర్తుంచుకోండి.\n\nఛానెల్‌లు, ఇష్టమైనవి, ప్రోగ్రామ్ గైడ్‌ల కోసం అనుకూలమైన IPTV ప్లేలిస్ట్‌ను జోడించండి. క్రీడల షెడ్యూల్‌లు, మీ మూలాల్లో సరిపోలే ఛానెల్‌లను కనుగొనండి. లభ్యత ప్రొవైడర్‌పై ఆధారపడి ఉంటుంది.\n\nరంగు, కార్డ్ అమరికను ఎంచుకోండి. ప్రొఫైల్‌లు, ఉపశీర్షికలు, ఆడియో ట్రాక్‌లు, మద్దతున్న డేటాకు ఐచ్ఛిక క్లౌడ్ సింక్ ఉపయోగించండి. కొన్ని సేవలకు ఖాతా లేదా సభ్యత్వం అవసరం.\n\n2.5లో కొత్తవి: లైవ్ టీవీ వేగంగా తెరుచుకుని ఛానల్ మారుతుంది; కార్యక్రమ వివరాలు, రిమైండర్లు, పొడవైన గైడ్, స్లీప్ టైమర్, ఛానల్ యొక్క మరో కాపీకి ఆటోమేటిక్ మార్పు. స్పోర్ట్స్‌లో మల్టీవ్యూ, మీ ఛానళ్ల నుంచి రికార్డింగ్. మ్యూజిక్‌లో మీ దేశపు చార్ట్‌లు, మీరు వినేదాని ఆధారంగా సూచనలు. ప్లేయర్‌లో ఫోన్‌లో తదుపరి ఎపిసోడ్ బటన్, ఆటోమేటిక్ సోర్స్ మార్పు, ప్రత్యామ్నాయ ఆడియో భాష, ఐచ్ఛిక బాహ్య ప్లేయర్.\n\nARVIO సినిమాలు, సిరీస్‌లు, ఛానెల్‌లు లేదా స్ట్రీమింగ్ సభ్యత్వాలను అందించదు. మీ సొంత లేదా అనుమతించిన మూలాలను ఉపయోగించండి. చిత్రాలు, కలెక్షన్‌లు వీక్షణ హక్కులను ఇవ్వవు.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "ur",
+   "title": "ARVIO: IPTV پلیئر اور میڈیا ہب",
+   "shortDescription": "ٹی وی گائیڈ کے ساتھ IPTV پلیئر، اور Jellyfin، Plex اور Emby ایک ہی ایپ میں",
+   "fullDescription": "آپ کی فلمیں، سیریز، لائیو ٹی وی اور ذاتی میڈیا لائبریریاں—سب ایک جگہ۔\n\nAndroid TV، فون اور ٹیبلیٹ پر ARVIO کے ساتھ اپنا میڈیا یکجا کریں۔ ریموٹ اور ٹچ کے لیے موزوں انٹرفیس میں فلمیں، سیریز، اقساط اور مجموعے دیکھیں۔\n\nJellyfin، Plex یا Emby لائبریریاں جوڑیں۔ دیکھنے کی فہرستیں اور ذاتی فہرستیں ترتیب دیں اور Trakt یا Simkl سے دیکھنے کی پیش رفت محفوظ رکھیں۔\n\nچینلز، پسندیدہ اور پروگرام گائیڈ کے لیے اپنی ہم آہنگ IPTV فہرست شامل کریں۔ کھیلوں کے شیڈول اور اپنے ذرائع کے متعلقہ چینلز دیکھیں۔ دستیابی فراہم کنندہ پر منحصر ہے۔\n\nرنگ اور کارڈ کی ترتیب منتخب کریں۔ پروفائلز، سب ٹائٹلز، آڈیو ٹریکس اور معاون ڈیٹا کی اختیاری کلاؤڈ ہم وقت سازی استعمال کریں۔ کچھ خدمات کے لیے اکاؤنٹ یا رکنیت درکار ہے۔\n\n2.5 میں نیا: لائیو ٹی وی تیزی سے کھلتا اور چینل بدلتا ہے، پروگرام کی تفصیل، یاد دہانیاں، لمبی گائیڈ، سلیپ ٹائمر اور چینل کی دوسری کاپی پر خودکار منتقلی کے ساتھ۔ اسپورٹس میں ملٹی ویو اور اپنے چینلز سے ریکارڈنگ۔ میوزک میں آپ کے ملک کے چارٹس اور آپ کی سنی ہوئی چیزوں پر تجاویز۔ پلیئر میں فون پر اگلی قسط کا بٹن، خودکار سورس تبدیلی، متبادل آڈیو زبان اور اختیاری بیرونی پلیئر۔\n\nARVIO فلمیں، سیریز، چینلز یا اسٹریمنگ رکنیت فراہم نہیں کرتا۔ اپنے یا ایسے ذرائع استعمال کریں جن تک رسائی کی اجازت ہو۔ تصاویر اور مجموعے دیکھنے کے حقوق نہیں دیتے۔\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "ca",
+   "title": "ARVIO: reproductor IPTV i TV",
+   "shortDescription": "Reproductor IPTV amb guia de TV, i Jellyfin, Plex i Emby en una app per a TV",
+   "fullDescription": "Les teves pel·lícules, sèries, televisió en directe i biblioteques personals, en un sol lloc.\n\nReuneix els teus continguts amb ARVIO per a Android TV, telèfons i tauletes. Descobreix pel·lícules, sèries, episodis i col·leccions amb una interfície adaptada al comandament i al tacte.\n\nConnecta les biblioteques de Jellyfin, Plex o Emby. Organitza llistes de seguiment i personals i registra el progrés amb Trakt o Simkl.\n\nAfegeix una llista IPTV compatible per accedir als teus canals, preferits i guies de programació. Consulta horaris esportius i canals coincidents de les teves fonts. La disponibilitat depèn del proveïdor.\n\nTria el color d’accent i el format de les targetes. Utilitza perfils, subtítols, pistes d’àudio i sincronització opcional al núvol de les dades compatibles. Alguns serveis requereixen un compte o una subscripció.\n\nNovetats de la 2.5: la TV en directe s'obre i canvia de canal més ràpid, amb detalls del programa, recordatoris, guia més llarga, temporitzador i canvi automàtic a una altra còpia del canal. Esports afegeix multivista i enregistrament dels teus canals. Música mostra llistes del teu país i recomanacions segons el que escoltes. El reproductor té botó de següent episodi al mòbil, canvi automàtic de font, idioma d'àudio alternatiu i reproductor extern opcional.\n\nARVIO no proporciona pel·lícules, sèries, canals ni subscripcions de reproducció en línia. Calen fonts pròpies o autoritzades. Les imatges i col·leccions no atorguen drets de visualització.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "eu-ES",
+   "title": "ARVIO: IPTV erreproduzitzailea",
+   "shortDescription": "IPTV erreproduzitzailea TB gidarekin, Jellyfin, Plex eta Emby app bakarrean",
+   "fullDescription": "Zure filmak, telesailak, zuzeneko telebista eta liburutegi pertsonalak, denak toki berean.\n\nBildu zure multimedia ARVIOrekin, Android TV, telefono eta tabletetarako. Arakatu filmak, telesailak, atalak eta bildumak urrutiko aginterako eta ukipenerako egokitutako interfazean.\n\nKonektatu Jellyfin, Plex edo Emby liburutegiak. Antolatu ikusteko zerrendak eta zerrenda pertsonalak, eta jarraitu ikusitakoa Trakt edo Simklekin.\n\nGehitu IPTV zerrenda bateragarri bat kanalak, gogokoak eta programazio-gidak erabiltzeko. Ikusi kirol-ordutegiak eta zure iturrietako kanal egokiak. Erabilgarritasuna hornitzailearen araberakoa da.\n\nAukeratu kolorea eta txartelen diseinua. Erabili profilak, azpitituluak, audio-pistak eta datu bateragarrien aukerako hodeiko sinkronizazioa. Zerbitzu batzuek kontua edo harpidetza behar dute.\n\n2.5eko berritasunak: zuzeneko telebista azkarrago irekitzen da eta kanalez azkarrago aldatzen, programen xehetasunekin, oroigarriekin, gida luzeagoarekin, lo-tenporizadorearekin eta kanalaren beste kopia batera automatikoki aldatuz. Kirolak multiikuspegia eta zure kanaletatik grabatzea gehitzen ditu. Musikak zure herrialdeko zerrendak eta entzuten duzunaren araberako gomendioak ditu. Erreproduzitzaileak hurrengo atalaren botoia, iturri-aldaketa automatikoa eta audio-hizkuntza alternatiboa ditu.\n\nARVIOk ez du filmik, telesailik, kanalik edo streaming harpidetzarik eskaintzen. Erabili zure iturriak edo sarbide baimendua dutenak. Irudiek eta bildumek ez dute ikusteko eskubiderik ematen.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "gl-ES",
+   "title": "ARVIO: reprodutor IPTV e TV",
+   "shortDescription": "Reprodutor IPTV con guía de TV, e Jellyfin, Plex e Emby nunha app para TV",
+   "fullDescription": "As túas películas, series, televisión en directo e bibliotecas persoais, nun só lugar.\n\nReúne os teus contidos con ARVIO para Android TV, teléfonos e tabletas. Descubre películas, series, episodios e coleccións cunha interface adaptada ao mando e ao tacto.\n\nConecta as bibliotecas de Jellyfin, Plex ou Emby. Organiza listas para ver e listas persoais e segue o progreso con Trakt ou Simkl.\n\nEngade unha lista IPTV compatible para canles, favoritos e guías de programación. Consulta horarios deportivos e canles correspondentes das túas fontes. A dispoñibilidade depende do provedor.\n\nEscolle a cor de acento e o deseño das tarxetas. Usa perfís, subtítulos, pistas de audio e sincronización opcional na nube para datos compatibles. Algúns servizos requiren conta ou subscrición.\n\nNovidades da 2.5: a TV en directo ábrese e cambia de canle máis rápido, con detalles do programa, lembretes, guía máis longa, temporizador e cambio automático a outra copia da canle. Deportes engade multivista e gravación desde as túas canles. Música amosa listas do teu país e recomendacións segundo o que escoitas. O reprodutor ten botón de seguinte episodio no móbil, cambio automático de fonte, idioma de audio alternativo e reprodutor externo opcional.\n\nARVIO non proporciona películas, series, canles nin subscricións de streaming. Usa fontes propias ou ás que teñas acceso autorizado. As imaxes e coleccións non conceden dereitos de visualización.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "lt",
+   "title": "ARVIO: IPTV grotuvas ir medija",
+   "shortDescription": "IPTV grotuvas su TV programa, Jellyfin, Plex ir Emby vienoje programėlėje",
+   "fullDescription": "Jūsų filmai, serialai, tiesioginė televizija ir asmeninės medijos bibliotekos—vienoje vietoje.\n\nSujunkite savo mediją su ARVIO, skirta Android TV, telefonams ir planšetėms. Naršykite filmus, serialus, serijas ir kolekcijas nuotolinio valdymo pultu arba lietimu.\n\nPrijunkite Jellyfin, Plex ar Emby bibliotekas. Tvarkykite žiūrėjimo ir asmeninius sąrašus, stebėkite peržiūros eigą su Trakt ar Simkl.\n\nPridėkite suderinamą IPTV grojaraštį kanalams, mėgstamiausiems ir programų gidams. Peržiūrėkite sporto tvarkaraščius ir atitinkamus kanalus iš savo šaltinių. Pasiekiamumas priklauso nuo teikėjo.\n\nPasirinkite akcento spalvą ir kortelių išdėstymą. Naudokite profilius, subtitrus, garso takelius ir pasirenkamą palaikomų duomenų sinchronizavimą debesyje. Kai kurioms paslaugoms reikia paskyros ar prenumeratos.\n\nNaujiena 2.5: tiesioginė TV atsidaro ir perjungia kanalus greičiau, su laidų informacija, priminimais, ilgesniu gidu, miego laikmačiu ir automatiniu perjungimu į kitą kanalo kopiją. Sportas prideda kelių ekranų vaizdą ir įrašymą iš jūsų kanalų. Muzika rodo jūsų šalies topus ir rekomendacijas pagal tai, ko klausotės. Grotuve yra kitos serijos mygtukas telefonuose, automatinis šaltinio keitimas, atsarginė garso kalba ir pasirenkamas išorinis grotuvas.\n\nARVIO neteikia filmų, serialų, kanalų ar transliavimo prenumeratų. Naudokite savo šaltinius arba šaltinius, prie kurių turite teisę prisijungti. Vaizdai ir kolekcijos nesuteikia žiūrėjimo teisių.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "lv",
+   "title": "ARVIO: IPTV atskaņotājs",
+   "shortDescription": "IPTV atskaņotājs ar TV programmu, kā arī Jellyfin, Plex un Emby vienā lietotnē",
+   "fullDescription": "Jūsu filmas, seriāli, TV tiešraides un personīgās multivides bibliotēkas—vienuviet.\n\nApvienojiet savu multividi ar ARVIO Android TV ierīcēs, tālruņos un planšetdatoros. Pārlūkojiet filmas, seriālus, sērijas un kolekcijas ar pulti vai pieskārienu.\n\nPievienojiet Jellyfin, Plex vai Emby bibliotēkas. Kārtojiet skatīšanās un personiskos sarakstus un sekojiet skatīšanās progresam ar Trakt vai Simkl.\n\nPievienojiet saderīgu IPTV sarakstu kanāliem, izlasei un programmu ceļvežiem. Apskatiet sporta grafikus un atbilstošos kanālus savos avotos. Pieejamība ir atkarīga no pakalpojumu sniedzēja.\n\nIzvēlieties akcenta krāsu un kartīšu izkārtojumu. Izmantojiet profilus, subtitrus, audio celiņus un izvēles mākoņsinhronizāciju atbalstītajiem datiem. Dažiem pakalpojumiem nepieciešams konts vai abonements.\n\nJaunums 2.5: tiešraides TV atveras un pārslēdz kanālus ātrāk, ar raidījumu informāciju, atgādinājumiem, garāku programmu, miega taimeri un automātisku pāreju uz citu kanāla kopiju. Sportā ir multiskats un ierakstīšana no saviem kanāliem. Mūzikā ir jūsu valsts topi un ieteikumi pēc klausītā. Atskaņotājā ir nākamās sērijas poga telefonos, automātiska avota maiņa, rezerves audio valoda un izvēles ārējais atskaņotājs. Uzlabots arī Sākums un kolekcijas.\n\nARVIO nepiedāvā filmas, seriālus, kanālus vai straumēšanas abonementus. Izmantojiet savus avotus vai avotus, kam jums ir atļauta piekļuve. Attēli un kolekcijas nepiešķir skatīšanās tiesības.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "et",
+   "title": "ARVIO: IPTV-mängija ja meedia",
+   "shortDescription": "IPTV-mängija telekavaga ning Jellyfin, Plex ja Emby ühes rakenduses",
+   "fullDescription": "Sinu filmid, sarjad, teleülekanded ja isiklikud meediakogud—kõik ühes kohas.\n\nKoonda oma meedia ARVIOga Android TV-s, telefonis ja tahvelarvutis. Sirvi filme, sarju, osi ja kogusid puldi või puuteekraani abil.\n\nÜhenda Jellyfini, Plexi või Emby meediakogud. Korralda vaatamisloendeid ja isiklikke loendeid ning jälgi vaatamise edenemist Trakti või Simkliga.\n\nLisa ühilduv IPTV esitusloend kanalite, lemmikute ja saatekavade jaoks. Vaata spordikavasid ja sobivaid kanaleid oma allikatest. Saadavus sõltub teenusepakkujast.\n\nVali aktsentvärv ja kaartide paigutus. Kasuta profiile, subtiitreid, heliradu ja toetatud andmete valikulist pilvesünkroonimist. Mõned teenused vajavad kontot või tellimust.\n\nUus versioonis 2.5: otse-TV avaneb ja vahetab kanaleid kiiremini, saatekirjelduste, meeldetuletuste, pikema kava, unetaimeri ja automaatse üleminekuga kanali teisele koopiale. Sport lisab mitmikvaate ja salvestamise oma kanalitelt. Muusika näitab sinu riigi edetabeleid ja soovitusi kuulamise põhjal. Mängijal on telefonis järgmise osa nupp, automaatne allikavahetus, varuheli keel ja valikuline väline mängija. Paremaks on läinud ka Avaleht ja kogud.\n\nARVIO ei paku filme, sarju, kanaleid ega voogedastustellimusi. Kasuta enda allikaid või neid, millele sul on lubatud juurdepääs. Pildid ja kogud ei anna vaatamisõigusi.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "af",
+   "title": "ARVIO: IPTV-speler & mediahub",
+   "shortDescription": "IPTV-speler met TV-gids, plus Jellyfin, Plex en Emby in een app vir Android TV",
+   "fullDescription": "Jou flieks, reekse, regstreekse TV en persoonlike mediabiblioteke—saam op een plek.\n\nBring jou media saam met ARVIO vir Android TV, fone en tablette. Verken flieks, reekse, episodes en versamelings met ’n koppelvlak vir afstandbeheer en aanraking.\n\nKoppel jou Jellyfin-, Plex- of Emby-biblioteke. Organiseer kyklyste en persoonlike lyste en volg jou kykvordering met Trakt of Simkl.\n\nVoeg ’n versoenbare IPTV-speellys by vir kanale, gunstelinge en programgidse. Bekyk sportroosters en ooreenstemmende kanale uit jou bronne. Beskikbaarheid hang van die verskaffer af.\n\nKies jou aksentkleur en kaartuitleg. Gebruik profiele, onderskrifte, oudiospore en opsionele wolksinkronisering vir ondersteunde data. Sommige dienste vereis ’n rekening of intekening.\n\nNuut in 2.5: Regstreekse TV maak vinniger oop en skakel vinniger tussen kanale, met programbesonderhede, herinneringe, 'n langer gids, slaaptydhouer en outomatiese oorskakeling na 'n ander kopie van die kanaal. Sport kry multiview en opname van jou eie kanale. Musiek wys trefferlyste vir jou land en aanbevelings op grond van wat jy luister. Die speler kry 'n volgende-episode-knoppie op fone, outomatiese bronwisseling, 'n rugsteun-klanktaal en 'n opsionele eksterne speler.\n\nARVIO verskaf nie flieks, reekse, kanale of stroomintekeninge nie. Gebruik jou eie bronne of dié waartoe jy gemagtigde toegang het. Beelde en versamelings verleen geen kykregte nie.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "sw",
+   "title": "ARVIO: Kicheza IPTV na Media",
+   "shortDescription": "Kicheza IPTV chenye mwongozo wa TV, pamoja na Jellyfin, Plex na Emby",
+   "fullDescription": "Filamu, mfululizo, TV mubashara na maktaba zako binafsi za media—vyote mahali pamoja.\n\nKusanya media zako kwa ARVIO kwenye Android TV, simu na kompyuta kibao. Vinjari filamu, mfululizo, vipindi na mikusanyiko kwa rimoti au mguso.\n\nUnganisha maktaba za Jellyfin, Plex au Emby. Panga orodha za kutazama na orodha binafsi, kisha fuatilia maendeleo ya kutazama kwa Trakt au Simkl.\n\nOngeza orodha yako ya IPTV inayooana kwa vituo, vipendwa na miongozo ya vipindi. Angalia ratiba za michezo na vituo vinavyolingana kutoka vyanzo vyako. Upatikanaji hutegemea mtoa huduma.\n\nChagua rangi na mpangilio wa kadi. Tumia wasifu, manukuu, nyimbo za sauti na usawazishaji wa hiari wa wingu kwa data inayotumika. Baadhi ya huduma zinahitaji akaunti au usajili.\n\nMpya katika 2.5: TV mubashara inafunguka na kubadilisha chaneli kwa kasi zaidi, ikiwa na maelezo ya vipindi, vikumbusho, mwongozo mrefu zaidi, kipima muda cha kulala na kubadili kiotomatiki hadi nakala nyingine ya chaneli. Michezo inaongeza mwonekano mwingi na kurekodi kutoka chaneli zako. Muziki unaonyesha chati za nchi yako na mapendekezo kulingana na unachosikiliza. Kicheza kina kitufe cha kipindi kijacho kwenye simu, kubadili chanzo kiotomatiki na lugha mbadala ya sauti.\n\nARVIO haitoi filamu, mfululizo, vituo au usajili wa utiririshaji. Tumia vyanzo unavyomiliki au ulivyoruhusiwa kufikia. Picha na mikusanyiko havitoi haki za kutazama.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  },
+  {
+   "language": "sq",
+   "title": "ARVIO: IPTV Player & Media Hub",
+   "shortDescription": "Lojtës IPTV me udhëzues TV, plus Jellyfin, Plex dhe Emby në një app për TV",
+   "fullDescription": "Filmat, serialet, TV drejtpërdrejt dhe bibliotekat tuaja personale—së bashku në një vend.\n\nBashkoni mediat tuaja me ARVIO për Android TV, telefona dhe tableta. Shfletoni filma, seriale, episode dhe koleksione me telekomandë ose prekje.\n\nLidhni bibliotekat Jellyfin, Plex ose Emby. Organizoni listat për të parë dhe listat personale, dhe ndiqni përparimin me Trakt sau Simkl.\n\nShtoni një listë IPTV të përputhshme për kanale, të preferuara dhe udhëzues programesh. Shikoni oraret sportive dhe kanalet përkatëse nga burimet tuaja. Disponueshmëria varet nga ofruesi.\n\nZgjidhni ngjyrën e theksimit dhe paraqitjen e kartave. Përdorni profile, titra, pista audio dhe sinkronizim opsional në re për të dhënat e mbështetura. Disa shërbime kërkojnë llogari ose abonim.\n\nE re në 2.5: TV live hapet dhe ndërron kanalet më shpejt, me detaje emisionesh, kujtues, udhëzues më të gjatë, kohëmatës gjumi dhe kalim automatik te një kopje tjetër e kanalit. Sporti shton shikim të shumëfishtë dhe regjistrim nga kanalet e tua. Muzika shfaq listat e vendit tënd dhe rekomandime sipas asaj që dëgjon. Luajtësi ka buton për episodin tjetër në telefon, ndërrim automatik të burimit, gjuhë audio rezervë dhe luajtës të jashtëm opsional.\n\nARVIO nuk ofron filma, seriale, kanale apo abonime transmetimi. Përdorni burimet tuaja ose ato ku keni qasje të autorizuar. Imazhet dhe koleksionet nuk japin të drejta shikimi.\n\nhttps://arvio.tv\narvio.app@gmail.com"
+  }
+ ],
+ "images": {
+  "en-US": {
+   "icon": {
+    "count": 1,
+    "sha256": [
+     "cd2569833b65a5343f32d8f3a2342052fe61b9889c6d6e6373be2b613b9e25e1"
+    ]
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "6a985aa2608a5e10d844c175a00fe3f1faf4129fb2455228dc3da1015efb85d9",
+     "58a0b01d27e495015bac8c251e549bcd10d41b5280ee17fd185a2c48e108fcc5",
+     "3685f468aa84ab4dfe3e3f762caeab1a08115425454e3b8c9386f6b8c2974397",
+     "a158c6933fdfe14a74964b5f820ac42da1274909c5c7f9fbd59ded18877a1307",
+     "32dfac415729b73e79860b5f3bb78d6fc6a594839b8ee5ec652b5ebe36b50a67"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "895f340bb586fe6f111213e217c52175e4d843ee330ee2573feb9f6f375324a2"
+    ]
+   },
+   "tvBanner": {
+    "count": 1,
+    "sha256": [
+     "58d35e2c0ccb6ebadcc94f0305c8dd7144a13f1acda206db2452470bd15f02ba"
+    ]
+   },
+   "tenInchScreenshots": {
+    "count": 4,
+    "sha256": [
+     "443518d62bcdaa2f4980d17024016098e1168cfff2ee175a764128776ac6a446",
+     "e44822b8abc58097eafdbbe790e8ec330b9cf0bb216f97d4cb3180e665591ccf",
+     "fe16fb57252d22f66b7f8dc3938f66478086e45871d37c93b4187e082a72e595",
+     "232a86528b29c105284182b8583f2762a49202b6aebb7aabe357ee522bf574c6"
+    ]
+   },
+   "sevenInchScreenshots": {
+    "count": 4,
+    "sha256": [
+     "184a495bf740f3d8abca4704304f3cce3126916dd13bf1cfce222a58a1b92dc6",
+     "59ccfe61b191d8429b987d895907588cdb9f720b2041a5f09828d16d54ffbd10",
+     "441423d0a13be012b0805457fa0054e21852d528fe4bb9bd934b2877997f342f",
+     "14f51d5c3ba81df5096bd4bbb59878d685b3ff72ae42b47bef64688cded8ebbc"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "ed9fb069a3fdb0f5d7af80f480ed7ebd050eacbe2f033d328431fe43219b4333",
+     "ebdbc0d85b4d22a3b19181e6264140e4a2d223ac0d04333e921ead38708355aa",
+     "96c2d50287d4cd3d9104cc6f07aa91a20f3b18b34af16ddbbddb5d1ea12b68d9",
+     "e929b9703cbc7ad69c01e3737dae0904adb918c571700c2b0b8d0c08a7ec24c5",
+     "fd581046123c3735cde3ba15b4dfd7c833feda137876552687ea995fba10b6c9",
+     "e792311029dd397d07b9a15ec5182e3d105981022a65f0bd6092f9d8cd2f4822",
+     "ff41742d8ca938978ca69b8274efafe720f83b82e19b7501f2f3eefe54dc5673",
+     "4398e2ab7ed81bb21bc7da50ddf2699f0ebf7eedee1e0eb5192ed5012820c243"
+    ]
+   }
+  },
+  "nl-NL": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "665064f46300476e947b07dab229fda2a7a06c401fcddd85853ee03e065f75b0",
+     "bb05836ed1e64127c61ceed17aefab031dcfe7df5325168605b36baa2b47e299",
+     "330c173eb56783d978d711f0c0b5d096f9dcf2eb380e6e98fd134641e3bd47ae",
+     "7f4765d9dc6e22fbcbf30e3b27d7ef891fe1f634f445acd1e9a93554f787cd07",
+     "9542c9bff4072ace5cb6ba7a48bf11237a078f0313e9a12f408f2778e00ec9a5"
+    ]
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "b353bd84722b5281f56340f66044c04546d09c445b1e2affe472532a14c88e95"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "da28ff18db31d531e2dc8a1b37ea1ce91006ba42ada6f4a3571083ea19684c13",
+     "c887d73f0a9de4811099d5724589277394fe42f5f3f2474439e3c29b8983cdab",
+     "028557abfc2082ae05031334dd8da5273bc1842962ec75697cf03cd6ae711c79",
+     "760e4f7bd29131e729e380d5c79566b0e4a033c4b37c9205a3939ed0319c5c15",
+     "dceac806f250fadc99c02c1457526f4898b94b501d6ea3a678621a5df7dff634",
+     "9b0c79ca8852d76c3055b347996c83c145dcd9ae5650e84d702b53ff3c701f1d",
+     "e5964600e2666924f298bfbc60395a12b96c6d5bca913417afeea150469fdaf9",
+     "c790efcffe99335f44b0baf8e6de75527f926719d38ecdb1c07d39b812c9aca8"
+    ]
+   }
+  },
+  "de-DE": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "c2af120d3ec29ae9677a3ac0a1d3d989862de6829a9fd321cd4440b31a47552c",
+     "88693f0ea10f9824c504be525da14f9c3348aa3fb9c4d81556405ced97c6359e",
+     "00d728cd2ee2408ebb1ff57717a34b79b7056d1f248c6810a14a03a95aa59bd0",
+     "b935cbef85f50c2a0e2fed9d29678344e7262aaa4061fd69b55bb562e6e9c5bc",
+     "b1576d0c2c4a448d3410db1fe911f657ffb9a1bf057fc090c7b798aeafabf4e8"
+    ]
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "b81c8d8c5cc2ab4ea53ab8234e715dd33e367ffedc8e7c5e0406c4cf65a5ea76"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "50f4bb7f583039ac9ee5000d925f084313fed2c839e3abf3256b07030f6b0da2",
+     "99bc8f831bbc80a570de3bd8daad713d5bdd05880a004565280aedc2f056b756",
+     "7ea0eaa7c99284098645dd5cf8db0d897bc9e35ceabb3e8ce5186b5345c9165c",
+     "8782c9c1b8a1fafb78c506d1b25b75ae09af0b28c2a3133c78199f33ba086e0e",
+     "8a27a10e2f25947303d892c3b3b8419daea98484da6501db3f99f0687a60699f",
+     "b33582e98124658183fcc6c38447987998e4d63eef295849580fd6a720a3e592",
+     "cb242c20212959f8d94b25ca08247f3458e5d09a4aec40308f12be2b5b08d2f1",
+     "599a27a9eab227b09913ede212860dafbe4751a51fe9400727999b60ebfc6ec1"
+    ]
+   }
+  },
+  "fr-FR": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "010b703f161304f4169941144ea425d50b5dc41fde4a0b045d072aa8ba11bf2c",
+     "0388cd577d7b1d0a25c41cc391f9f3e85370f076dca1a284c51233df4087d201",
+     "e30575395b2345d072cd39817aba5e18be7125eb145ea25541f6290e9930849a",
+     "4a028cf19c95e15e9ce219593b3ffda9dffead57b45c779da59f6a230b7daac5",
+     "5a92fa153a5d724d86f5d090c2e6ab693db8de2ac427ca5ebf8d2a46755f57c1"
+    ]
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "d7ae2dfa14690048a64cbbf1e6e3249a9b06923ef92c677c6ac2e6e845ae456d",
+     "1d1822f81e4ccd0356ec4e0af0c70ed98f0c840ecc93a115e391752aee21920a",
+     "9a8b61af9743f871d20a18c73d106aca96ddc8a88759c931b3319aa580c5f7fd",
+     "6ad4b7048d9b6526da4ffcc7bdc35f6282e48328b98319d62fe3b2237d6e5a0b",
+     "0bc1320c485e5132fdee851147c9e2a7c0703d911080731337df69a43cc815ea",
+     "8bd583bb1a4b85d1be9a0e4bae036c14e7a3fda89cb49831ee1b3a222c1d5726",
+     "9639fa983c330f596bda20c2ec17b4bf36a46c90b07d566e43929df7d7a3e93d",
+     "439f4236dce859424a0653ff924419d46c118275ff3a2d654c7ebe3574de35ef"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "d6d84297ffc1c46492f488442d4cc852515788d0152bd3c9c12478bdff846e22"
+    ]
+   }
+  },
+  "es-ES": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "22b6e22edb784b6b027ffcba65bd4f62cd1c425fa6677d631cfc58137326e290",
+     "1a00fc12e4687495cea606afebd55d97c70ed44c22381a42fbb67a52622c183f",
+     "48a8ffa695e59d880aafb2688000f959dbaa693d0b9dd9a191dd29c601b85d87",
+     "d09bc2a28ebb690b148210673f96966cfab3e28830a9fb365bd57565a12edb4a",
+     "62b40a941784deffacabf092bd411b5c61a053486a1af18d36b5473781625cb7"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "b88c064dfae84e3f1ee3b5f6b5c0efec8764f8ddb59885ebd96bdba095c09138"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "279b5a2993965a69e5ecaaa971a3c1ce95b74531edb9728c083f8712620c2f2d",
+     "8304f597e62df32646d82b6456398998dbfbc0fd9c5b2d5f41474c818590e253",
+     "2812e781dc0f0d2d8dd6bb1ae718a64817447fd07e1a9f45c82d1a43af7364f3",
+     "444ed213c7233cd5e196384b8a4c5cda2272fd590cabb6a3d655a54b08c1f6bb",
+     "78d15511d22e3dc0f2ccd7c2b955d19605f6f0ef401a08cbec5b38b14f99a9bb",
+     "010aaa7a3d953cac7a280397fe9d1e929c3c1d27fe17b8b5e9840ce57850dc07",
+     "18c0cbdd55ed87d5a7fb48aa809134af4fd60782beb6ff2b9417cb660fd06552",
+     "083342f7cd7fd0f7585f30cf98b725e050024a8b72268408bcc027a634d46a83"
+    ]
+   }
+  },
+  "pt-PT": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "e52899ce926ebc1a8d90a2f5361e8d3248adfd32cf7a1b60c604eb10a253a981",
+     "cbf72a1d83aa22a6fec93e0120568678ab34dd6405b88da3f8816ed104c70ec4",
+     "f437351d79a4e5a029679cdcd6af376fc9f855e3ab831d5b8294672940de1696",
+     "78d47067fa4c7460aa58e8736d0d4dcbfd9b2f33385f3d6a2fa53a16d2002ecd",
+     "d57000da01ef52957df80abab4d65ce495a9d395a5080ee54293949b3d89cef5"
+    ]
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "c2b0fe50d03bd8ca87bf665d1575dc406ba453d3353b9a5fc995161981a0d1d6"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "4baeb4cc116aa35588ae78eaffc20086fa2916da8613f838af7e2674d1498b54",
+     "6479ba3bd1de6439a36129b1a2899bd072e2250d56f1b6c71e6d6de20e440cba",
+     "9757e7905f0d2996be95a7effffdfbb2c237cf3b8e986bc28216390c8f418dda",
+     "323330846a2e69356fafc83fbce181b3df264228189d3f69bc0289bb1e86e183",
+     "6decc59dcc346ab60d88aa6d5f06f6489a9d9c7d69ee469d07becfc218a301c7",
+     "4f209733df5cecc2b7ec5b634afb523e85362efe22a9950e7cb03095fd8514a1",
+     "8fc53e0a06ebeaafd9c15733eee3ab49172a2855a80fe9557b813da4b9c4acdf",
+     "f5b1a7b43ff2816b6dc8b3783f4af4e9237479485f256f22fba237ee833098a7"
+    ]
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   }
+  },
+  "pt-BR": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "cb0e3ce94f9a2d58765d1e4d95807e76ef2d39ae8fd78c6a070394d3c30304e7",
+     "4dfb31e26af2c0a4067433ac7cb6e6d1b49068c23f3fdfec9c097be991d0eea1",
+     "d20095b66f5a3605369e6802284ec8541eea74cdb5c55758027685aae2bac924",
+     "45803708acca7e60950b6dd8a87c42932f1797d6dd1c3d40bde18a6b39238a61",
+     "4757c18f9087a7844ffc36fcc0416a7084c6afbd40619549ab1bda5a7292afd2"
+    ]
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "6e0ed1e41afa0ac05f061173b0c8f6902215c80ea8116a99afaa4dcb50e8aeb1"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "71f728b89f42b5e9b94746215e333d8432c096375bfa3aaa7a8500912b07f0a7",
+     "468d1b2336cb636c835f02eac2a4adc383b392441b626cd8679c952a71bf56a3",
+     "f8cb9057cb7a16e6ae34076f696232f70fe7ce0f8af87128d76af1bda0031337",
+     "323330846a2e69356fafc83fbce181b3df264228189d3f69bc0289bb1e86e183",
+     "0f9431fff902dab1253e995db25920dd22e75f640c07a30600950c1e61c40a7e",
+     "daae14dd863006c1fe4ba6ca02cadcf3e6528ceceb4e3210fd7c3d81c109dc80",
+     "533b991d99c215246642444abae31e08b50102db09d5e97926b8457b99445c36",
+     "f2f1bf66e121fc7d473559dd122732b8b2f599129bfac83286febf2c3b7d2f2c"
+    ]
+   }
+  },
+  "it-IT": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "b1ca001e1efe8ebc8f04058f15bb78bfd2f41c2b0f936e51f31ed0d1c155dd90",
+     "383b7576e239799bf02d95a8c9b501037486b6356cd314fe80da4a1a85a29b8a",
+     "2f487696274df45295f0775589c2510906efccb1d27d4b7d9766cde4dd188d59",
+     "0a06f4ca9ea021cd5a4b0d9113eb6256fcab9380eec731c31cf869a88e7a809c",
+     "a92f4dfd1a226fe3ba139f2de3c640ab6f3eb960cbe0844eb5e8683b6bdbd44a",
+     "427b1aae14511505f07beb940e37c3ceb214f94f8033194d92b34afe7f096d9e",
+     "8a993282ad6a86251d975dcfca6e7a9555b25969a450e31b49ffd2033301613d",
+     "c1889feb528ca66f8a237ca920f035bb409050460573e2506c84e455ecf8312a"
+    ]
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "39157165f5d2ce395c124952f2a40313f2acc29a7ffee7ec94e3aeb9fb5547e9",
+     "a29ccdbb980b837c37747e5c7ddaf3b83c34f593b95a4a667d62d575667fb5e3",
+     "8dbfad4fcaee61dd50af76d188dbae29d2854b6f7b5ef4d4f0bb2014cc7fe9d2",
+     "0c65f618c269e0e0cca7a4712c3c80ee030abb0e04c529b5f437ed0d9d79dd3c",
+     "6f86029915047638c19bf877e134914240cbd751721cba0ef16bc25b7104e42e"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "4191543050298d6b3b0b1048fcbdcc6c02974360862da3e147f7974482c62981"
+    ]
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   }
+  },
+  "ru-RU": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "18cc8ddc22f16eff1aee067ae6d3dd963d6b0236604a8f91638351c47a260677",
+     "dea931eb8b959d520f84863022c92bb841e612fdb5b3f34db08cbaca4491ce04",
+     "02ea1f4b6a9f62f621db639d220eff8a35f0a2ce2702937c9062dd5ec08f0d43",
+     "4bf981f4a5096ae05c791350d03542a40330b7f2e69f125d609a287203be8f10",
+     "e79814f2243dc8e13fee8557737026108eaaffbd62a9775eef4353070d3e5107"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "37b18474f0e539ad04effa05d015162cbc14e1306e5d106e1e861c243e6ad377"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "fba4ec2a9fb2945e7095a16b2280ee7c727dd7ba3f9255ca53bd94f9e41845b3",
+     "f7e558f536382f0472ded6e2bcb1ba68f3a3ea23d0378b56453ed01afdf2483b",
+     "bc6bdbb5c97e067f1b33135e981a496e30c2dece0e94a6d23fdffb5e78261aa6",
+     "4474569271f2138693effeca2b9a92cf20a141f31025ebd02c86a2f05bdce958",
+     "d81ae70255fb5694c62e11d7727258bd12aa5d0474679a2503f6aade1719d04d",
+     "6866fb3fa756fb6e33b7cd9a28a8fe45cdcb69714b41a59c2d58001686a4a666",
+     "74bed7835e392ff64ec08ee44b9ed1fbff19afea9d8c4a74754431b64c479d2e",
+     "cc622373bfe1eafa581037c2659fe386b314c961295f7eb87ed5ed12b731c02c"
+    ]
+   }
+  },
+  "ja-JP": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "d86e04bdb997686d52d73e589a08a96b597289aa53d0b3043fe6ccc82fdb5b76",
+     "a8ee35d52a3ea5f4f7ab37cf351aef174cdf3be525cf39894a0b98d3e867723d",
+     "f57da56a2b4c6b696218a8d6a96087d93a55e0351c7f1f6761b32f850124ab18",
+     "b8e1d28cbee7dfb32e65012bda5cccebe71fe032168d93e41ec85244cb8e4782",
+     "f5c7aa2d9ec91811a32b99925c4ff49d4b1dc21181d852174ea30b265973d661"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "7422edadb8b96dfb5e5e906e5d29fb018e668d5346525c1dd9db0d42e1da225c"
+    ]
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "d0c6ba9fc78176fd6a92b8acfac8e99be456fcb5543cfcd67afce4f52056640e",
+     "8d34c76f360c7ede1eb973525abcd3c0497ff1e45cbc983c34e85f87dcc871e0",
+     "9ebf41c1587b8de5a58fb93ef72f0251f7bd27f395bf41ac01c8470c8dd29f6b",
+     "8efe408249930cece191df285611857497b9085a30c55c7ca0479e6e36268a88",
+     "dd8789bee6101ea7bc68d0f11ad0da4bbfe0579c3c942a54d04360ca004ec9e9",
+     "fdef4f45f4d6481421f3b5937b73512578157a663c8438057ba41c4d8951f32c",
+     "8b675c068dbac81dcf5e3c0b27d6bf0cc80f9b624c79cf0ba44775eaa8efd9d8",
+     "86b40e239192e7b957b66edba5c521ea9568f9e01b49f0866eff610e1a2fd44c"
+    ]
+   }
+  },
+  "ko-KR": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "da00aaf4d7982c47e0467f4f939228b541cfeef453c89a023aba9346ec8fd0c1",
+     "dab1e7583ae4421324527d674e46f12d2364fb31e916f5f7eeef689c8ff02692",
+     "e16ac103bacc951f09e7f63d4cecba0c23f0d9fca284fe43fc92af7de59e8c78",
+     "75162204899b4bdaf5b02725e131f4b1d9afc5e97a8c9e817c3c909ebab245c9",
+     "33add99dfc8442bb4ff86fc88ce4e07aabba8a4c88ade2b8671a2aaa8648e039"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "2ff0afd2f700244369e191982b10972c83c404bd37f036ae8e9a7b770874f549",
+     "b10a5b64ecd9b56ea01e6d51a546e7052073e947b3b98f00a829dd59804c225e",
+     "5de8ae1e4ef0a0ab220373ecb993b55e39f8e0d42f73c89a75670cb14bff3d02",
+     "b312a3964cdcc2197ca7a361e22eafb5af49aa5ff7a22227c53d352b18bfa715",
+     "66542c73c85ea581ee022592d76237bf1026224f1d1e4d060677f1556a2450ef",
+     "75a06d4df62c9d746121933ae0bbacc7e6e83cee1d36ea0da279ed2e71e42156",
+     "c46e863bcd4fb0f8909d5e98440d3ef344e4e7272fc5f3a9f36474ccc82b0126",
+     "a50c049f97bbe80841e0ebc1d32e33bfc0469473d31a9ab13760845871bf7a0b"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "1470cc65fcdcd38101a0fa5702200d3cc72d3a75f15a9e6f79cbb97dbcc7e1e8"
+    ]
+   }
+  },
+  "zh-CN": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "3ed0e94ae8789b30cc544133da013cb0bdf1091b50182e992639bc4d4223591c",
+     "b9c2f5276c693133efe5ad34e007ff4d86ced23992dd39bf6dddf3396355b827",
+     "9ef6784cda5df5bee892fb94e0f42503c3b66b11167199b97b9442d3242f1e35",
+     "2f1884957333575961e2a43528277fb7ad369694720e111512b235ffeeff6650",
+     "939715194dafd0848de663d7b9475bc430fba8022fc108c0a54422e71e7c1726"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "d2aa6b427de3ac3fad402061da119b1face9f9373d53ae7a2ca6641365d9eb9e",
+     "db56be2405a64cae378a2fbb05ad7ef9c90d75e7747106865c76c5b623855d27",
+     "fea7475036b8f8e626fd44624a5dd4bdc8d2dbc3d6b3eec5debc501d456cf581",
+     "dc0bcd298b56fa703f20900b43a9141c77321d85655883aee97bfdf2152a71ff",
+     "74e86fea405ed6dde5ebf4a8cdc0ace6d6430218ae116313a973efe1f84cc7ea",
+     "02a5c523f85f02c1171de9b2afe241e601cb5b261f3fffffba05e89fcd5eacf1",
+     "3f205b2db9ce668143d711d725affa6ca5bcda715c058ed6c5879de9c9518ccc",
+     "29963c715be2cfbedc8dc84ce878d57689fbe280349bc64b4c58ebc6aa451842"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "9318991474297a1c44e23dd7f2c456b3f64b8b6738504ce462b020d216d0ab64"
+    ]
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   }
+  },
+  "zh-TW": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "a762dd4a8bc89c559909f93b0cc75d5ce854875106abca8ac32534689ebc116d",
+     "339b04504e9854f178baa635a076e5745d445856517489d2cb021628e6ece4ee",
+     "3d142bc1872f52ecbb4f66712f144ededa85d2103c6d5b961e61e19d2cba4a22",
+     "6fb7ced905977a30efc2a8ff491cf277401d3e1656c78fd47e09c5d4cee25b58",
+     "74bd9c537532ba1707e53718178e2356f5b6b10cdce50deb226225215b7a66bc"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "28b932a19b7bff9ef7213f893b09273b22d3364de4540e64aa422ef30fc82d00"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "b7f72acfc241f829d871754c5ff044ca2b935d3508214bb77bc410aed2e476a4",
+     "1f69d6ce0f9e092309f4f35585b69e5fc63039ed1e340fa44163e1a6b323cb04",
+     "39bca48c83f05c217b2ef2bebb12d77524d620ab391f65f498719d19c6aae0df",
+     "6bb8307d6978909c4050d33cb0dd15ebe954723aff303423947b0e8b37ef1d50",
+     "e020f248aad4cb2978eabbc6ebca9810838b0711421179056ecb703efa777a91",
+     "84fa1e5ea8d45b905938951c3647f85388b75f17b033144575739e391a0bbe2e",
+     "90cc447b49610e4d2d8c2f8022005b10283a4897e16247079757b62aa6a5fc4e",
+     "ce8e1f77a349a58048eca0111c2064c07ddd76c702a0feaf769e2a2b0fe084a5"
+    ]
+   }
+  },
+  "ar": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "9bb7735ce6d1d2daa35716c8b738b9625635179bef955508030b5289a3a7c77d",
+     "3ade3489630640a5f9c96d67fca16270ba4c3353803e0459876f900f251839cf",
+     "a98bc658f8dd1ef2003d9332ffc5390e6f7fc42ae93c11ba004d09d2cb94d348",
+     "5196baa25f7336041d3f615c018243601ac8efee9494a0b1a26421c4b4e6bfa5",
+     "bcd3a0cc626aac1730413a059a74b805d2b0b4953b04b87dad6994faffe75646",
+     "2d1eb500becfcb75848b75f41d24e205408766639839e608dc1fb8859c248a8d",
+     "6d78c7e5cfc64374d657766fe1a0e577ca5aa9fae508ce2d81200472ed184f1e",
+     "af66ea7718e8271a29fd69aaa24e92791a81577a8933fedb24dd8f465ef890e9"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "0715faf8b8264c6d8216a7b6d85130179416189e47f7c707279037d7748b9799"
+    ]
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "26b71bfc7f93820783a9bc79c31d2ca24864c297b0567f91724836db151a26e6",
+     "e610c4d4ef4eb07dce22d5cafc40ecfc1dc57dc16c22397286413dfbc355f223",
+     "ca2e97094b6ce3faded04fcd9f7cf8fb0c6a89d533645718d616f3870eb326ed",
+     "f7ca4ba7fc0df74a1bb603d52106b2237220c3c17060317da97c00b6db3d7935",
+     "428883cd7bab703cd5b8852b6ab12b97e8089b81370bef8ff7dc34a788016375"
+    ]
+   }
+  },
+  "hi-IN": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "d33320e65250245cf2a4ab46d5d8263f1a06a81290ebf70eaf2ba24bf60f69bb",
+     "1e832628093dd27c060049848733bd21c1ffb1881ef7fbda9ca364afec5c416e",
+     "48350f2d835f311690906244c48ed0c3fd24eeaf6e6a050bdcf1993f27ebdc7f",
+     "ac18b1785283cf8e7a443519b331169a9d472a3384a79272c8931722eb30ae16",
+     "e0eda90000cbdb1ca3fe91d79b013374b6ac98d3d566d03ce6ef77f9ba51ae85"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "cfb717429d397d4e395504f591bef99e05616972d5c47e58b8b52489cd018981"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "11161232fc495c6c68c498c360641cb4d4ecabed7d2a231d89c127bcd7def3e2",
+     "f301d11bad710b02513d3980e763f00785fa60620c0c7c14648b8bfb36907ccd",
+     "070f4f0d79853a7017b17966868ed5aac002a2d1f3f836ec73cc97f3cd3837d2",
+     "47f093616f599f9c5b73a813d2bbbbd9aff594df4958b5726f09a0100e1969bc",
+     "4fae7954f23040ab561966881f68d93461bb8b781bea0378b14f15b0777cf737",
+     "e361a7df204064a7e0d4548b6d77553a24d5fa2f384e9f2c22fc724eb8a450de",
+     "ca2b478414b08b85dff726416816986a5d45b975956d61d4ebe595c20d7c5018",
+     "b633639d110edb568bbac91e38a33fc7ea447d186221b058e175ed5dd6516723"
+    ]
+   }
+  },
+  "tr-TR": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "ed411b87698d3be66e99de0daf7bf1eadfc2014199bc20a0d07996751dafbdbe",
+     "0c3c3f8ef59b3367c84137b5476de2f0d093580b098ecea5fba7be35a5f4b58d",
+     "d47fc62adace4ddb4a4c05e60a04074d07c3d46c1e9107957d13ce4648ccc04a",
+     "624c1e49ebf78e274ac3d2763b9efadb51f7061d9b2d41fa08b9d65cbbf89426",
+     "b2cb9302ff4b61ac19616049e641f92965801721384d475fe97f4a01598fe244"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "7b5eed5932712ec8d6e09f1904278b01dc534ffca1bcf60365e0eec3ed752e4b",
+     "8d2d800e3a57ff54347f1d93cad32597374a780ced79f1c25105094eabad99ed",
+     "16eed9ac5ab2e5374a9675bb7cae2c1165adabba707205203f97a0f6ec315a73",
+     "b7fa56a39e2e16e63a09739e6a918f7a4b2faf75bc02474c9f4787bf1d7fb154",
+     "23ecff6012f6b7fc097a82c593b926db166d1558498d26718854a0a838cc21cb",
+     "8970b1bbcfb9cc14ca0f16885a8fa5a7ea749f546c79a9753cf4ea23d1402807",
+     "c73f22d37ad22e931aa4d48ebfd8b2935d3543f9754d71dc9fad49df285db874",
+     "21c0cd1031ef2965a13b4fc7b77f2af322cba9a9405ba8161fa057c318911c3f"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "ed8a566c3d4f57063d6737a9ee0fd78efc4d1827d85d47fe84691720092df4d6"
+    ]
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   }
+  },
+  "pl-PL": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "ed5ce0a46d4b9c11a027471aae399da26bb241617c12d7f530e794b622619f82",
+     "393f5fa2872630d16682461077581a8b19c854e010f7d8d3f52350ed5979d48c",
+     "4573ed563eb990774b5580000716dbca8a2224fcd8459d19d4bc10640f2a788d",
+     "4eb54606f245721ead27da8e9a8008904209c7f6a5110cf7d833eff7a1de80f0",
+     "f8caf1054a46c3c0bfc3e6feb8cbf50d1ada097f26306cbb0ce1b64b917e3b6b"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "687808165966d76e5ce8f8c693940d7827efcd385cee27f955a79fddd911ec9b"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "e1b445d60e836260e8ff7151b1e0a1b396408bdb3ed7e76a7de8908f40668093",
+     "444740d636ba0fa560ffc9e1da92d4565fb4b6d0e56165f1bbc12cba42e87ea7",
+     "f7716e3b338bc1e7b6925eaac67a815745342e864fb752316792d99a8ec1034c",
+     "574a90d04a71c220c8e0489b1af9c4dde3614eb9fb25f3896e609a5fdb5379dd",
+     "2c558a420c853dd3cadea5dcc4bdf03656ccde0afed7faab406a0d62f1b0f9fc",
+     "4737cc59f8f4d2f7bae66c01c1034b5ac10e84eab62aedf29bfa53765b261a6d",
+     "516f6b33d6946392364b31485e9663b9a470ecd21a685bb36a344e75a57351ec",
+     "130ab300e71be87ff18bb39491bee0e1d03db33a519e8d798726373a82d9266c"
+    ]
+   }
+  },
+  "sv-SE": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "c45a3826b0b92210e12af04722693741957605c135c518436ae934fe234e1a2d",
+     "a6ff75604d5ff9bcba40b44c3f153f580bd1957b20bdbadb50847a638acea8d6",
+     "bef20a5f438b5729268bad54691e0732b9977aaf07fee72059dc3cb8c98f931e",
+     "f7ea78403721293fd10ebfbdde08d8ab615f4c1b03bac3359c9c65221af23b11",
+     "692ad6f37dcb482d2765aafaac796f7772cb87dded742ebdcc30a7bb2bd06f22"
+    ]
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "d47f32322f6e641dd2483f2dbf08987b8dd3de1fd433de6a6d1fd27efb4af76e"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "ed160fcbf4050f302c9e16fad980f2e909eaafbc805bb60f892c4acf30460657",
+     "205415f84f0371c88c9d9f18cb5682e222595c1ba3bc9b4f1f6989a4de272f22",
+     "2cada4493f7155b845cd0ea21c85154d8712970154e4bc958f074198cada3a55",
+     "d15b03c2f915b08a662af0fc87fa4867caf3644771b7279aa1a85421ea525d82",
+     "0a0b0129e44fb556cab0121a7ecc6246c2d0a544665316b99ca9fd85d667e6fa",
+     "bf06e15c7cba60462a38301ce627c4704e80ba997dfef182e0d9e1544961765a",
+     "5527e849d5c532cfdddc6db7feb30d5ab3e61114647fb6a5f5d1cc74951fc1a7",
+     "7054975bf3be9a531a717483b98f680d11c8d74168b17337949723a92f455825"
+    ]
+   }
+  },
+  "da-DK": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "b98e4e7727351ba61db22222384943f6f91f8a2ef424743e8087d4ba4b4614ea",
+     "b5cae4c4a74c5763fcdcf1e7ecdb18b5952f0cb5e83e4a0f5d2ff898026fa05f",
+     "7c8dc269ea2d970fa5d49f6d9f186873eafa1313f5e7fcc4094e38a43493ac26",
+     "a243fb22645f0ce9bb65d97376ed8b0e78d813abbc39dac422e4d31ae1646901",
+     "9505d8a7de5a2e5896769be1d99ec0039097f198bb46057f69f40f1f032ddac5"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "ffe8dae4ab7b7967b090232e52eda526e5204fd1194ad9c0ff4dd54f6e402496"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "598f743e6e75c4b6e70d4b58b924f22ba9cf6ca5670ac503b42f28b23e428812",
+     "a9b69e230374182046fed9f7975c82349db4980fd80e6e9576ad2a29ed4fb721",
+     "c64e30d8e3ef5172760b353f180b8dbc88b0ce388880153732fad417c6de7eb8",
+     "0b9137ca77e567a892c4c1796b9f59c12a2348ef477b0e316a02c6edbf9dda79",
+     "1af92a102cb439688df18eeb5ebe871dee7db6f399138973d153e2c0a4391f00",
+     "dfa2c5346de84e9e7f384dcbde638abf70d82fcb52387b871696a7398e1b6f8e",
+     "a9227b03384342cacabf7bd40ce25384cb49e01ec38ad5bb521fa30091d795dd",
+     "9be7590ced7c5c4909bb9fd3d6a7e2c760a3a114980445a35d50e1cb0821e0e1"
+    ]
+   }
+  },
+  "no-NO": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "86c5cfb4a5b807ac908c4b6e8558b885c684fa839aab929679e65d095d89d26f",
+     "51bab6d4b43b86113fb0b40659ee5dd2bc9240049204817a4c6069d2f3c20a6c",
+     "4b8d6bb7d0d08bf130091b857c39e344a9a62d3d36544ece3083d6fd72cc3cae",
+     "a10dea84b6d82ed88ea8196e29548e6a599b017cac99115f8d8a973c5ca6d890",
+     "e1de378fb39f049480cefd00260d8fb4a9a68768470c10fe843b034fc4f7c0b3"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "708dc3532d61975fdbd7391a4ce1f4409bec48498bb1840e214bf8ae1d560d00"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "e1bea2d750eba68f0e3f00b82f43d52d64a84d8c785f75477b46c518d443fd3f",
+     "996da830e9f12d4dfdeb5765037511fa323be5677f53c530d03adb47a014c7a1",
+     "455c375762100291beddb0be549bbfc8146156ac1034054e7d5ada0acea884ef",
+     "571a6f290b805e165581043682288206adc8a709b948d8ca36cfdf9ee25767ae",
+     "f67fe49187cab3684e6cdfc5840aaf63765a3c49ed678a1012b8fc1d3f67439d",
+     "762955efd3d32a2ddbc53127fff59b1bfd09328072deb13aa72eaf6ef2491699",
+     "c9fefe5af01a31f5753d7148b89371a707a3cd82598d4132de759cd809cebbc0",
+     "4982177ff8b32d6be0d70159e9991476bc75b1ded05cc53fe6ddca95e415a1f6"
+    ]
+   }
+  },
+  "fi-FI": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "6dc4aa9a9fdf7549ade865a401de3a63b91b62b247866a717d51b87e6b270c2e",
+     "d308c236e8dd2bcd824c53941b2a0110f1385437b12612a0983caa1a116d12b5",
+     "bf3708c76b38333ffefe1d85b78d96f3ae6ebc663c6fd0940ca3865052b46010",
+     "47ff0cfb5fbb794f62036682e63901595d3906438448e5ae8759924a8a13b456",
+     "82ac0752af54faac2b862ed7e914d59ea5ac1e9fcdd355237919e668f26c2e57"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "9e6c6265ad2fd088d075e116409a7d35c9d3b04bd453f70e825c3f274cf587c2"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "7c715590b5b545affd7e921f758d0822355edf40be22bbc17606dd42201660c2",
+     "0fd93ea3f0e07f2c5eb0c985a230566a36c7a64473014d76c449a1d50e26c6f5",
+     "829dbbdbb9dbf65cb6527d67b5b15d59241b00bd9340133e95c3c4a97c24acf7",
+     "46565857305868cf2681bbcab0affc63683eeee84e4ab30ebf000f92e499bfdc",
+     "46069cc0d34c08264eb011939b8e56fe27d683710d9d9395d90ef6bcd6c5b26c",
+     "58ef1bf1947c4eede8c90a8781db22ff15e470854b8a8161f51aa01913ec8eb7",
+     "3d8cc696e243c8390ad5c1705c75914f4204208151e021e40384636f1fdb0f75",
+     "3efcc2a413b8bbe91b2146995d58ad52162c47e6289939511119ab58a7aaf256"
+    ]
+   }
+  },
+  "el-GR": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "6a28fc2ee3eb54dcde2e9e63b4d730f1a3de7dbfe18667da816f997d6492e8c1",
+     "65a33bcf6eb581a2fedfd640a66d02e022f4111d5d1de544e836838c286a0c61",
+     "7591eddd9e21560eba612cc01b0fd8f2fddb44b91c6ab6190de983ac8e505348",
+     "9a89a1aeb69d7e927280da9fabeda05ab89291a44f53821b266ae66cedc31515",
+     "937602f221c410e5a94d6cc176df655d81e0904a0469bdc809e956322c04f54e"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "ff5489ef2d502e9382e1813d9a4c1082908b5dbdb1fc5a4d67dbf976b4df13db",
+     "9babc5441120c9ab416a16e0cc3e7811bffc6b51e986620244640feae5e2c324",
+     "25c52e7fd4a26a252b018d00976d2269f55e3cdd2b209f5449b1ac09d6113510",
+     "2d6612a6cfe471182f9266c2257e0a02f87cad3dc184484adeb9af97884d06b4",
+     "09ee79ce93caccd346d2499326f955ad2a9e4265ae5516cfb29858066ec4ca49",
+     "1f898f4bc073381ebc0c22f64c64b5554e80e3638ab6a48207f6d5ced7ee1bd6",
+     "cb55fe9d01625218779bc4e97512e5f0517341854f76fb47c80fbc0c2b0e3591",
+     "aff428a28cdf8bd84cfb5dacc5debf51df7d8171c0adaf17dd42d1aa3124267c"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "465984947acc4ae5582771e3da41f75140e027a73f06dbd11af3bf116a619258"
+    ]
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   }
+  },
+  "cs-CZ": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "cd1985193034a70f1eb137e8a0eefe6bdf30134392f9520e039b800825dcf785",
+     "e99eda1385ede9e88f91aebe76ba3dcfb214a01253a0dc7c593c0d98f5ca659d",
+     "70b9d5e5623137a4286fee87f29cf107beda3b03f03cfaeec24eb823b4ace4f7",
+     "5963133c267857f0966893f2b312aa420072451804945b6951c9a127e63d64e9",
+     "fd7fe56b427d4b06d020eb67d69b1ebd0e7adf18065a1cd4c107be004deae0d7"
+    ]
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "0b031b391cb21170f37276479b6f03c42bd9f3345abf946d7439a0706e92c26d",
+     "a36705b7d25ebc35ccfc97fcd1d73c090e19d7079afcac920e87724972c9ed5b",
+     "855195c6818b6637bd0969faf9ec26682b6d5331c8a732840cc71e0fe063fa1f",
+     "b799ddeba415ebf53167177125d69747dd515b35fa0634d3e48fe530bfb33359",
+     "687dbf68e57409d444001e3b5e82852108c64fe04a75aeb33a9dd921c52d6031",
+     "be61abaa06392003ebd9550402a0e085af267db47beea2a4399e8a527ab21715",
+     "93371a6e58ce2b958d78459858253b4a89dafab577c6b6efbe1cc9f2d543d6a7",
+     "03b1f0e51d544e7cd995fbe33f10f93ab55ac9966d408dba6e7e5f40ba756938"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "4d9b4d8a8c4eab5c441e1bf31a5570ff78cb5fbff3486bed798e50de02d98038"
+    ]
+   }
+  },
+  "hu-HU": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "c4b2cf55da8b2af0c2f442c19d64a080868899f05a9d674886064610902d9d31",
+     "d06ad5934cd650a3f1588dff70cbc202beb23a8172604dc77c887a40f9fec8b7",
+     "c69d9c49f401d8177ff2ada593319f50f8b6d379ba22bb7b800c4f01ff4a202f",
+     "5dee74f25f4d12f2bb7a793e5f9242d48ebb8a04b532ecf98c5b0b9addf0b91e",
+     "09e75ea8ecfc4ce5e577baee6f79ceb5c7d17e78dab70f7c3a8bc29d4ac7889d",
+     "0ed9f45b9297aa849e7cf74e014e26c8c1cad909c1376da10ad1c7cf84a13ad1",
+     "937de1b732d28a454628004c3eb0696be2ca3a21c16083898f82644060589d97",
+     "1d8d700235cd5afe58296c5c40eff991521baca1291b303ada5c9ebc398804fb"
+    ]
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "c61a225f65b123d4c7c36962da64d88803cb50c36661a435bf0c6314607f903a",
+     "e88e0a2888021fca3d5f4d0ca518f08d50e83ce00a6fd7f9fb3c3e3919e8ae49",
+     "f0deb06ee2a499709585edd6cf65a88e02189761a7a5649bb84a0528a165404a",
+     "30fcd6f170a9ae314c248d110bcb630fd83a60b839ff0758cce83d7609b8ccbd",
+     "b71284eec7fd254877ad9215ee2ba7e46dc0a9f9159da9c95f654f1afa93d426"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "3c6a40ed6cc95975f86c2f0b3f37e980a1e1e056a74fa2a01d8866d692dda7b0"
+    ]
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   }
+  },
+  "ro": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "8a7f32fa52f724d2439ad9e0d5bf67d2929a177453bb82e4869b5ce9d46afa40",
+     "7d602c1cbe7590bde9868644199d54aeb523a86cbdaabd24a86f189015706cb9",
+     "4c9ebad71f112a6a1ecbcdf7d2dc907979eef46d4220bf90853454e0c45e8a91",
+     "601648dd187ec5bd46ad8cc263bdcc17ab9cb67fcafa07dccf879038fb5bf8f2",
+     "26bcaa44216ad2685e9ee26c026929285e40497d595befaca1593a6bbe8e5318"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "d2e68c219fb464639418584156bf53f76a22164c81430a84985f665b463057ef"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "47d592778aea3e5722add658d6695a75f8867a800609e5b20d3fb03b20fc4523",
+     "4ca4c43f1d23ca9a61526192827c19ffc4268470518d4992fd02d79c4d3978e2",
+     "86094b01bdae2db8f029153ba433f93c7da1a331d2d2e9450c0d619b2ed26115",
+     "177c2dfd56c54049d21aa704283f02bde1b300416896d3e38f6b94c57fa4b3c4",
+     "18377865d5e0028c65fecf9f80eb6ba26258d32bf92cd448762adbefb7b44cfd",
+     "e037b94ecb78072d922a874121539ad0f3885c069c2a1d1a6638808d05031654",
+     "97f8595f27fb516774c4b6c7a1632c4a04121413275fccd3a5a4cdeb6da8bea2",
+     "10af3156e876877ad485318fe6f05302df1724124b6e13ba1f829a3b2de6b9c9"
+    ]
+   }
+  },
+  "th": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "245fbd51aec30665995d95b9eadbcf1d112c5ed80ed136b43d98df211b32dff9",
+     "4f9cde7bfd6241af42e442d833b1dd4ecbf0e0bf8b7f168855862679d9a1d43b",
+     "bfa8db32bfd05227acc2ece10df9ac7bf5fbccf43f0d1e5a6bfee43f04f2ba0f",
+     "7da5936469f0dfd244995125c2e20f54c570125bcc70e7485ec9623fc262b9f6",
+     "21b0df84e089e7252d03b1c5ca3c0aa4d7f55daeb66b14ffdd441abaee6c5916"
+    ]
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "bd80f02e305002ed45628e397ee1d1a1ee65adfa6eb4ad5313475ff18ae4a819"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "a7fad798eec9bedb8220c36579ee5fb77834190112714f3fabe224073c564c97",
+     "310d5dc047d2d31aabfec94a80dfcf16c5ec27c88889456d04b2649bc74b9559",
+     "d92d8bf10b5f465d606fb25c063dbba2f0329d9bf5cf08ac3484dabec5f9f834",
+     "6f18e209604efb56cea0b115d8b9394d7a2800216959eff239a9a97f3b79d397",
+     "d2695418073a49ad1011ccaa21a32e26eb0b63ef68c59e815c8242341b249bee",
+     "b9bea215ced791d77f1e4bb42f66ab9e819b4643e488ad129eeb11754a0c294f",
+     "3391fa753ebe0df8639b34749be935f797b0f5cd70f20e8703b4da83b4b607b5",
+     "11995c8b97485568d8e067c3ea5ffd6f893cecdb5b3327f381bbd1cae63c9cca"
+    ]
+   }
+  },
+  "vi": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "98d79bdbcfd0125c9a465f447a5e76fa6b1719959cc877e0fc12c0c867a79b80"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "3622fc1b8e28abda73afc398b9312fc5765c9e3f38e47cf8e2c8521a1012e407",
+     "a6164e9860d6233aa11df917a511c722abcb30473c5fac38bae0370c911fff6b",
+     "b7e31b6c170b06b9147bad706a7295881e691639e1747a7365b6f6ee8ef6f42d",
+     "56b6508e108fd9625bf4978b714f1b9eb2198aac9ad88d23f92cd8bd99da03f8",
+     "9b302e23a5aabdd30c0433ad68be1c06516ddc003d28207e0340febf5b6b64ab",
+     "d3cb2f376b18c5e88b64d399139fe505853902a0a14127f17255c32a1934c82a",
+     "be59675aded3ecbd38d0f7a0b4516163ddbcf31322472d58d9dc448fb648c309",
+     "220f9f3e380af36f57bf4570af95007137d12931a1919f5d90149ddd2282a8ee"
+    ]
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "abc7d6d7639e354d5a92e54f764860652b5c549136688bd73637d29c7ba56f8a",
+     "37f9921d9a9e675b5074de30a07e385350409c452b72629c73679c656425fa3e",
+     "cc0a25e8e64c3b0977ed830f28e60f5d95c961dec9be7bb7f58922a24b03b8fa",
+     "121777e5f117a631cc3f31629b36a6508de354f4b2bd8cc5bd58dd51c8dc686a",
+     "3d02f111fe28ed2c25eede9daefd741919da863faedab8977ef9c66d0bcd3f00"
+    ]
+   }
+  },
+  "id": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "a8642fafc17ded464024d7a95b554f422cf7e1d0438e49a6e2a1c59507d9cb12",
+     "87e48ded746d95bfa80cb9aa08e1881b503ee3c2ac3b78002c569bd482ad3142",
+     "162317763d87755ed6bd8ceadc8ee6aba4afcc050dc35fe2590259e80234aea3",
+     "9e2012fb1f7bdc2b91df32a3489ae1965ac4f6de923420d58a6d4ea9cc329279",
+     "c4c7839688e6743cb8f1e8426e6d89b7ea750d80157c9b5b3141e383115f9b8a",
+     "bc957913ae9d3a980ad52bbbeeb9ff23fd270887b74f743b4c614ba64ab5536f",
+     "a58379654db8755822bf341adffb0e47812d2997884fdd84ab658c8bee328e48",
+     "d057d2d34369271de0870b69adac57fc50c1e3cb079bb0da3e78499e046ee977"
+    ]
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "785ac8fe9bcc805f7415889659b523f1c139d44f57a0b36715225f650e9f303b",
+     "43924760f5ab703355536a2310faf1cbbeb6c0c97c7a731c7f3d7c634990ad26",
+     "bba64772406dc87799605307a77750c47426f07613ec49463573a44d7b05904b",
+     "c79091d2cb6a46880b229bf98d721434ac2fda9a73b58f59a05950b765115348",
+     "84d4ca02b11c501e54a670c3677b916d8dd4c0c2f0248164f64755e24da7ee6e"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "2a6b5c0256d25857df6cf2e4236befaa886cc163de07a57125aa5830e3d357cf"
+    ]
+   }
+  },
+  "ms": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "c3425c081480b47189d3140c991c27b483e8777cb1bee3bdf1a222e5d4f57fce",
+     "7ff9cc87e54aaf197a02e8b367d72ccca3341a1443d5de43ecab023fab307e33",
+     "67f5295d5b201a9f4f354b2b18399febf71977f80e2fa1079bdb6644fcce248f",
+     "bbf7c504a1f9f7673e0e582d4984c565d9405b5fdaa6a4e3aaebb2adea1d61c4",
+     "62503039b6e8d0a777bba20d88e0e11a29c43f494a712a6e29b516b0f48b51c2"
+    ]
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "27f2a737374463c59676ef3c1a78dd00f55461c2c704b274e33b23fc71debc8d"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "d6ee8283508dfc051dfe5acca97069c048bda95a274b48ecc5853fca2979a8db",
+     "d5c95c68c3b7a072cef19fcc9c2198d5a6d15aabb38000e67e660c117fe86a70",
+     "3f93bbf8d220b4592371c4eb7cc7dff629573b31c6c2be45d185bfb950a57402",
+     "7a0bad3f31f77777f951e9b8a722f170acce3f09c374a82f35730963bac962fe",
+     "d938ab60c7225ade80a66561b71b93dae09db50cfc98b7b89e94241b29a5f5e4",
+     "63a246b0614ccb9aaeadf759ffd1abe85c2c72b974728f89114674d3b1d30119",
+     "bbee4064e5181b1e34c10beca1807416000a7e6ef400e4e5aa780d42a33631f1",
+     "9232f1eedabde845299a0cfd0052fb7287e5519466024c5de89e6eddfb67a578"
+    ]
+   }
+  },
+  "fil": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "40edc46116023c6e5915216fb73a62560f8bbe6171194823c526bda18ebbec81",
+     "f329cbbc908c20e729d4e1c3a2ab7a2b5c497f34053ade9f39d67f1894e30a72",
+     "f7b5a0ea715a761b942e9263f563b49fe38685a58f79659d96d9c6c595a05033",
+     "ead4d1b172b0ca65fcfab7a57fef62ee63559785ab8cd4c49c1077b154f15b6e",
+     "50143c3504d8b8aa5d0df8cd20bbc571e7d0bb3751013f9bf7b13942ea0fdf92"
+    ]
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "b1ced66861e91e7c1922aa6ceb2ac9fcf14000d3a7495101c0c2249f3ee0620a"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "f9df06e47dd17e58d9e50bfc9342b05c1f1698e2d47ff0f8393bdba66197b0eb",
+     "e45243a26efc76e805d9255c1bda73e088c12841472efaafecae271d53f863ed",
+     "a77f902744cbb55bae34710450ce8dbb02707372401cd8ce4d5b8250206757f0",
+     "beb572fe92cb9a57696beb604b27611e459d4e3e2ac0e1f8d54d4c77b344cb72",
+     "a5f7ec11b9d1191d7bac7768b5df13ee2ebbbff96463f89f8381c41b7eb92fdc",
+     "8b2637b67c4e768d70ed964cf0c0c3b51840a5dc20f9ba16abf6c7194b17552d",
+     "9d46514cb99fff0ffe9e1fb696dc6d9b6d300486ccd75e19cb8b6f848f998a89",
+     "994c3a98a51ba3a8cb9df02fa554f095b73cb43ff6423a72c764d0502025ef1d"
+    ]
+   }
+  },
+  "uk": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "16e9b7644a9a6983db54dca5f1b2962d66a67640a40beeedbc60d56538d597f9",
+     "21916f2de0bf00ac9c8d94691b489899d5ae39bd040a6c80bbfd5889af515ce7",
+     "8a269b091a0df587e0ea1d123e212dd8d5d0dc20abb9b711d2f5394d69d4a017",
+     "180fe2ccb7eef00a19b6cb8e3005b06b0ea4dceb43a8a362342c5d2a52167858",
+     "66e0fe696b96fc44e1e9936b88c5927f4ace6c4ff5966b39fd0a1b3f76320732"
+    ]
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "8d6c7df3f5dbab2ba9f111ee545546c206ff36f73699c2e448a6d6c13671f879"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "5d046719af0d68e52a372b090bde807aea1dcec7820c5e7d365d4591fae375c0",
+     "b9b8174b0c5f8167b34d8b0162500c9a447b4e21688ea6904fd1151c93a026e3",
+     "9a06b4968d3d5a5181042dbeded13dd713b60ebb404ede17ff5a3a114f048a2a",
+     "988e63be90c3b8b3766707effeaa3576bd662e6b314532c9eb8e99d9bf77d793",
+     "085ec59a5bd299533c192c5a170004ca934a4a5c915302778b50365ce7208be5",
+     "dda3db6bbefccb0efb403179a621112369eef66bfb4e8c3f5a78b6e7e0abbc67",
+     "26be14e5326ab0f25bd654b9c5141c9b1f805ccf3014a679b3b57c4e019cc7ac",
+     "4a6d4b5fbb1c6d58b0baa32fb150e34d7ede8cc0b86bcd10267976965372042b"
+    ]
+   }
+  },
+  "bg": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "a23356c1871ad5c2cfd3cbbbd168612f27ad639506156d7ce557b502d202f09e",
+     "d791204192e32d8eb9bf347634b2c08c6f432f7fc2e8fd09e76384831479d119",
+     "3e483c97ba9f6ede2be45e7f51efe110737cfed4024646f34256e905d538f50f",
+     "698075f4e275ad6f0e2b63b992a67eb8898731884fa89fe670921bfdea1fa9f6",
+     "d0818e639325ea7107a282cd22b4b35caa213afed77e0606ea230913aa2ee3f5"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "f19dea54671ca5816570b0d8ac3a466a65518c1df9d7f8543e1ff6909eaf43bf"
+    ]
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "5d46d607dbcf7f1a2b4743a9929151278440259e6a9da9dc74dde5d0f047c010",
+     "baaf394c2310d9c62eb596ab393640d7c1c80cdde751c4fc23219922e8ef7583",
+     "f02708343dc74a311c945e44c865d6210516a8b91b53cb6b6ac52f88ded7822f",
+     "809201a7562550288bd6dc986fafcf41ac7a74fa59eed94ac5605fbcf65a4508",
+     "f9be7e94f92353567aa502986caa82c67ccefccd09361b924954415cddcc8509",
+     "3b3c5cf4fe2639d84bb724af94c0acba13d4bb60884c176f82a8c81f56134756",
+     "5cffa66c5c00eeb6a5d287bd684f73e3344cf6ca5508f87037ab667ca147e8b8",
+     "d8b610916e514ab93f327b05d292e8ee5eb35076b59ee21ffd1bc8632c4ec735"
+    ]
+   }
+  },
+  "hr": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "b7ff95261604e1713dd59dd0e8763654d769a7803d61207d4978e58cedde2241",
+     "6364ea9aab4c990bd81b4182ce74322d2994ca0fcf5effe46b84404780e38cce",
+     "89c087ce3bda9d6c4736a3e4fc21dc070d468815d7a332845844d4b4fee933c8",
+     "210522b07129a5dbf5636312196ee4e177449fb5479321f5fb7bb7ad72f8d7c8",
+     "c7660ed6779b774b78929fe486011de88a745d364444d7fe8b662b128d55a747"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "4d27b64d7ae88983831dc39dda180a8302d9b6668acf42c5e98f3c6d24e8000e",
+     "b3fcd5ba568ca8d925918df1a744b50364b15f4d0e474244962dd803fdac0f4d",
+     "57da203a28f402601e8fc3272cd7c6e90dedca6cc0336fc7e48a08fdad32ca05",
+     "f65b7933a4291847a7f0b2bbaa030658e233993aa2b58cc9c6f0ec17ad46d6cb",
+     "a27caee365c986b6f559094c062f55059d1cb96737c7a2a6cbf2c92ac22822f1",
+     "605517f5578c49b5ec7273ce52042c76d0ef302c6355044fe4f2a58200324d72",
+     "68319505eb579a81b84a88776dfc740a3b78ce96bee23869e58029529c8374ff",
+     "94f88420bec72ac5fe273e30067b92d2927d1fd7bd2c236dbcd6e557fe07b55c"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "1f4259bd4c14ca497e0206d0f9d214a73db69a4af859b38fcbc2a7bab6e9bfe7"
+    ]
+   }
+  },
+  "sr": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "991088e9e090352f03958a5bf3a6ff3ab2bdceabe86159c6c17d15c13e2f350e",
+     "8eb9bc6dcda4d1e43a3fe2cbe3520e7a1b643a575d6203e1aab5e088fc62c809",
+     "939d96eb28cae1cc5fa8ae0e08d4a29f61f9c706f8b02f200573f76c4d262113",
+     "4d84e64c923deb528b56719d64dd2fa2ac1734c29b06c76f3d82858b47cdc3a1",
+     "85bb8f7fc3343a1668e400d7dc533c0c3d530d26f325b0fcb27054ff97ab5b2a"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "e351c5675ca1c205c5109531e6a5f5bc8da9e660f046aa1ebbfae2c6c60c11cd"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "6ba2b98f766c372b3017e82c5ad79ad1d909cb3be118a60009f349bd4e38c15d",
+     "61b6ca8d088d0d936c307594bea2ae4fcc818cb27cdaa0d73f113bc40baaccf0",
+     "31e3d10dc79a07469418fa3a56621ad88e0f8817e9f07fd7152798560e654d26",
+     "5c5920ddfd651ae3be78ec879c4cc40a12f4425b5134c13f38dbfb29b554b40f",
+     "0c809f7fd47b500768f34fec83c486ccb29fd0633d3ea6db80007b60658648cd",
+     "431644b70395ab325b50949dc1047fef20fae5383958b8342d990c5e2ac78d00",
+     "1b0688a42165694826a025ee3cf45c33400f72390e1cfb8be519950e364d3c54",
+     "9d35d81b50ff05e2450c846293128c3d7157c09f49512811bff184ce0f473d8a"
+    ]
+   }
+  },
+  "sk": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "665d4c09514ceba1cef61789e78c9fa790d9510694f777275c58ec7a5f78eb69",
+     "707eded145fc03341315e0bf5cd6de1f7e864405c403df022335bde923ed4755",
+     "d50010e40b5515cc9fbf556a275abbee060efbf3c5bda969a92589f70a1fa61c",
+     "8d13d803e1b028eeb803609a1f8e33cb640ad0b4e6dd911b94120609a92bed89",
+     "da614449cfcda25a2b317925bf44fd096be13c8e15473ff24874a55a07c6a175"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "ad5222efdf1876f188912b9aee07515eabb0d3a5f4ed89f9c8e882528d466547",
+     "b1261db84acb98f2df5af715335abe54dafaa0178f941bf1c2ab456c88d5db57",
+     "379193ae241a423701fc7cb8f7d8b3a7b04e3164447aae86fed5857ce1312560",
+     "22c977dc7092693bcb05b8216777a0ddfcab21505e917c5fb97a476da689e473",
+     "3f9f3c349aa7ae235bcbd60346573ecefcaf6f9ae432e7cce0fcdc8b6ce6f3ef",
+     "b629b685cbf02ebe149adb173cb49fdd7a18a63020fc8f683e1517b98ec1d2fc",
+     "1f7d62b54825304a57791c1c215f6dbfa3bfadffb6e256d138437628bb353a53",
+     "b07a96a0f3de57e5ef427c9a991155febad77eb38eb49df33fe697938391644d"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "ea8a40d6598d90940d5a58356b86aabf73af96b353efe336053aac8ce77279c6"
+    ]
+   }
+  },
+  "sl": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "c5bd1763e81f88058a5da87e3d771f7f587351b35d84d42434d5266097051574",
+     "653e868eeaaefe0840dfb713fe05083a9716655cecba86eb1ba4ac38c2ed2bd3",
+     "d6927c57e4aec23db1895efeffcf32bbeff79643d287c1fddf5de317d121c5b9",
+     "eaf07bfd101d7212cda2f91b0b7bf72a0f0391cf59352cce171dc1a4edbedda7",
+     "10d032ebc9294ab9fa1dedac3acfcb28aa77207e763b6e7a6cca68efc4a37e3c"
+    ]
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "5cf27c8855436d6a6ff1cd839f3453f9f3ec80637599fbfecebc9f6bfce4a9fd",
+     "b99e40015797aeb78a35308f15e50418170d1b65b37f5de1df53288ae03ecaac",
+     "14fc39da4652cda48056c09adcc21ff3a159441640c6f483c501c0eea847b3c3",
+     "52e830ea0a2c1c5a304456ffe027c7f25fbcff2786324d949522197ac64e7977",
+     "a341960dee3483fad7cf366b6d075ab7287f207928246f40ef1bc306f8b58fa1",
+     "2c08f0750d540919daf26ad52c7189311d49807e5173d27e842eba21a9ebe18b",
+     "0c2cdd2881048068331d02aa306eeb8a1218b5f2553b6d9c7b6c5ee87b0c70ec",
+     "3b4b8f2c54b5c38f06816b97d74399d3405c44e5b712deabe7cc874222ba30ec"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "4d44ceabb5d5569175cd317a3073a178d0e920497bf063044da7f5bcf750381b"
+    ]
+   }
+  },
+  "iw-IL": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "68d4e359d1077d640ceaa7480b58c151f4574c7ba3e96121ec95e019866dd9ae",
+     "0e2d52cb91e7d75fd15f330a8fd4c5c673cab37de16e840504c2b3d7779cd6bd",
+     "399d9eb2d0d679fdbbff9db9377465ec97e9e4262695cb3959e5ed2818e1440b",
+     "979482e3d5cf7230bb590a27c53d52b90a5ef711a3253b3bd30b44cf69111498",
+     "52d5b1c581fa3f853a448cab82c878734334fe4467f5b43ce9afb9442c9b123f"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "55135211e856a24ec4a712faed69833c7c275f7bdbd2a5177d8a7b0cf9ccff1c",
+     "619e5e9db3b18d99cff1a049ce78c5776ff3daf14376ee9f268ca6e3ae546f99",
+     "6265aeaab7841bfd28d7164a1769f6889e8ecbeb9476438d660cafd02a54caf2",
+     "520f37d6933bb6cc719358b3d2ab4d6cb6450fa625be4f7192f85e3e8e844e69",
+     "0afdcfba00739610fc94ee2ea3704295f139ca1d51b0135fa4f145509dccf15e",
+     "cb33c6f36df5561bc64a11cf1020c0e618f15f15dc0f56d8fbf9fbfe7fc3cd33",
+     "25bd342a1b5c4d9bde18b2d4ea25f62d8a1bb678ffe0d4d55c5fd8df6f11d254",
+     "18ced47b7631a74a6bd17c160e3cf1da8b43b6d6ad1c0b83d4a2693e5e5e71ce"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "28f36393c76310cee12b5106cce1c8e911c9e1f72e02da0db965f01f476eddaa"
+    ]
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   }
+  },
+  "fa": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "9497600226d5f5f0de70e78e3db37a9a42b1ed55c38f606193896019be3f576a",
+     "3fa00b7a0ba9e29ca4a37ffe5f70c9b0bf8318a13f8e87be62fbe5d48c6f3d7a",
+     "c2327a1bd6d5ac628bef7387320566574ec66deaebb9c7995e0cee4ff70a937c",
+     "44ba88cfbc8ba3ab9f7ca780b677ce59ea7d32714c8a6f6708f13f61beb3a183",
+     "1c49bd62830f5a4015e9a54728b162f5da810200a48fa5d0bd7da0eac98398ef"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "556f655e13b83d4dbb9fddddf528f03f776aa30fec97cba08f7d5db90097d74e",
+     "0b0791e91bb45f6e96514543a5942900ce971341ecfc821aaf48d748a272eeb2",
+     "5bb34bd1f4b575fe28e0e8418377b13766c1d96b717a5bddc51ccbe68c0bfae7",
+     "e8bbb43d1b659012eb2e419b986830a4d9a5b84a8c77884a7bea945143278fac",
+     "479f7d172db2ac1eef3d17c6d3ffe176e8aab6a31df20d204878f039341608d6",
+     "95072330573b78abff7f18e46d154f00f1367ff1dbf7f7efbe8a64a1265006a3",
+     "450ae53d431d860a54016669e7a4631437dd44ee03bfad3f5b9964e6257af204",
+     "5c2276892203580c775866cdb9f9864a9c28973a74263004e735bb415b1a8aed"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "b794c5fb0ab726440cc459b1bc30d3f930ef4a71c3a91b8d77500eadfe3972f5"
+    ]
+   }
+  },
+  "bn-BD": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "77d55452b2115d42c027a816d6993c3881545dd0ec4c4911b1f0dcbe3f7038f2"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "a22ed7fc8f9066a6e14e4bfce12d7f0555c94c67b6c39764f9e71e7ef92d6ec1",
+     "018897e28992d429e3f6bdcab2e99752f825f261077e9587c7fe241a8b167e3a",
+     "a5f543e945fc50c488d5de2ba289cffd2dab0a3b27575083d31ed7ab44b7436e",
+     "d96fc379b4298f128a90261d81e40849dde2760a5e108753d2f6817131497d45",
+     "4358544523ab145c8ddc91e4151b9c0cfb10a417641832fc1a073708c25efc76",
+     "3d2dfacee565822716199db2c96847c7b5b5d5392c2d145651deb35175d21c7f",
+     "56a7b0c59cbe6c69f0a2fe4b87a371970af217984cdbdecf1b1e1f391f0d9194",
+     "4a23002374bad9f408bc3f36ada845a008c6d191d988c33f4b7f49d07f01741e"
+    ]
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "79e7d66f1d34ccfe9a0fd1a52aab0ad2ae55eb40298a8e820b8959b0e13e2069",
+     "4ed69d092cd763d3e36893212d6e7021cbdb90f930e09d8bcb8410ef15f53583",
+     "439cfd06a4422f0764663e7e52394d099c7f90b330c89c0ad1c6afceb8127ab9",
+     "bac57b4d52259524fac06a8f26590ea104406eab46b7a602f7a9b969f60a7f65",
+     "69095f6a70aab6ef4f55e3df0e4020d14fa6cde120bc37e5bcb3535727038b3d"
+    ]
+   }
+  },
+  "ta-IN": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "43b1a8b2896cb8e8272eda19663af19274a2102e43e8443bdc477f09ba30f3f2"
+    ]
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "0ec70d7c3432bd0775fc60c23dc1d646e40aa05b16faaf2fe804a3a0d849c0cd",
+     "ba8702e64867c1f9623f3fe7f6781cc81eee646a91b6193e9c65bd5fc455dd26",
+     "af239bcbb25dd1d9fa04ee2c404f84a4c42ae87a8816c45e2067aa3297bafc6e",
+     "9759025b99e7956f95a2dd0746c4042c563d657695d9dac2da86d576fbf71c68",
+     "adb13f51e41db67c72f3ce4668e81180121df881123cc706547804aabe99a099"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "c1d0d9f83a5dac7ab27222b84988d02dc3a8ee2d1f874ba19148ecfff49d4abe",
+     "a975532995f9603166ee240927b57744e2cc4060ee5e870041ad5cdac9c4f1c4",
+     "ef1d7f2d819f78ec13f3bfd6a379842f5c46cab7d550668cab77c28b3cbd60fd",
+     "461ccb7abb70404f61dd99bff202ff9acd14d79067d961d7754014ea4b5416e5",
+     "caa28b083f46567a1822683af43abe98f598bad034a9773e891b5ce19f2c63d2",
+     "1ebbcab08227917e0022546a129f5bce0f66dbad8671a62723a21e2aa93c1c10",
+     "33cd965f6004486b2cdff844948ec505d9411ef30e4dcac1664b68878a2867d8",
+     "22b3fc64f125cb4e52b9347d8e4c680ca9d83969f5e6613646c1b81d626fde1f"
+    ]
+   }
+  },
+  "te-IN": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "79f83c4dce5bcbf7bb4d2d2aa397e2bc39aa0e6dee8160dc08e4fcebfab2ecc1",
+     "347664970526015d43c0499a18d0230aba720fc9ad8739c2f3b1fd7ea51460eb",
+     "adfb135478578b4d2c54ddc5799e26e1148179f0f8b65ef408770b1423d91bb5",
+     "650286b065998fd8eafe96dd6738a04a4cc17a009ac61d4ee992b5511bd2091a",
+     "cc8bd71957ba03638cfc6476f7df2e33f573e81e00a6a01f00531d33c9d4b684"
+    ]
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "a48f1cde933cf6e950e9b1b54e4057172e2bc65ea22889abf3863b5fae90f386",
+     "73518181aed99d40d63da26907c79a5b9ca042171655abd7d6fb09eedb96ff91",
+     "ec337a52d16b712be278e11d6a45674dbfcf8c2cc520c7fe862a6b894e452477",
+     "b32de6ebaf7feba26754733bf8e061b461179a2d3e12132b6709f51a02e6c53e",
+     "0942856b4f8bc9df8e939ae40ec1469a085be97202921a7c12c3840af63b1ad0",
+     "bdfab2a50ad86c5fdf3ef34af9beb1398849e1933a5d33a496fa424b24ba4d08",
+     "20f96ac9e21ed0f6730f6078c8514d8ec1c87e5da9c6bfa7e4c358ab19811bfd",
+     "4f0604a04cf84a2677660f1fea8c5a408331940aec5f56d56737d42857352bad"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "81d12e0100a966e27fe8dd2b06570b2787204178084d84d1fd8049a4a0b47845"
+    ]
+   }
+  },
+  "ur": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "57743ec3c81eee11bda45127ae81956929ccbd03a7d47e64fbab21577acf3d67",
+     "ae5b62cb1c9ddc13bb1f70ff479fddc1cf63a20992c9f0b9b7766d896690dbdb",
+     "5a6b27322721ecf7c7106d8b6cf52721f165917c30b3b20a7e00bbc44f231326",
+     "daae4b42d45bec6db8fb706c431a30e5a812551ae7d9aa05e6bf3234b95f9a4f",
+     "181954e0f73818253814980a05350ec828cc0ae4b2a843a2237d38e277aee1a2",
+     "9ed68733247b524a238d40803624b2e633863a93f446f1f9abe95d6574a0c836",
+     "886aaeb8c05e5289c0eff8165c09b9f4ee4620b3fe671e608e10a2e4d298bb87",
+     "631e2492a792e1b6ef784a9f51a0909973e2c4913f54df2b403c30204e9c9cfb"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "e5a6553b7e72f15ae9e1d5bc2e7c68e2b421a49290d7c3b72935ee42bf792e07"
+    ]
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "d06c2168cc0caf312fe2ade265eff2c072d94e60e7a39dddc0447b8a21551b8a",
+     "d8376724d6735dd3d4923a0f4948c5735df0b207dc623017cf72c3c887276df1",
+     "c70a769850ea66a0a8db1f4186fcf02317dc7bed1ebb947284561b35af0a46bb",
+     "190ecd1ec90b0d8ee6e30443de9aed84d83426d6d7a0cbb03ad134347ceeb235",
+     "c617800009abc1bc3f09436f84c59ce969368972b839a15a911c4e48dac3805f"
+    ]
+   }
+  },
+  "ca": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "cbed5eae60a678ecb09ace717fbffbbfbec3354ffbec391d43586a8c4a4e0945",
+     "b8b1235507d3f33608390815d6abac197ac78b94d08e5d953cc5b938fdf6ad79",
+     "9e38125104feb9eb1190cddd73fd724b5b3177089d27757c4eb53c7f328938e7",
+     "6a439bd6f35bb6a73bc50fc087f67a2ce0a3f72c48cd61751c0ccaab40ab01d4",
+     "53f2272389a88bce6c4f016733da1f65cfd542c7220f320f18ee7659986145eb"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "30022ed9897ae347e0e78f82f9cc5beab019c44b58bac280907f9d90449de3d0"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "fc969b3b6547ae7e2b08ef9549b72fdc31e83e78f7ff131195c1f70730184460",
+     "686acf21698baf284be110fe26178e3692375bd774270496a358a1c1b913435c",
+     "5bb47db432654a3f8ff362ca670e39814eb77b66ddb32f3277d2e21c15cbe7ec",
+     "6777d71bad3194b91ba959422fb9e53bbd0313b91efa61e4c2292ed4c079ee9f",
+     "7ffc627225fe404dc4b0e5c17da1af76c728cec9f79fc4d509fe5869b87d35ba",
+     "a1293f1d8723d9716d3cde15c6031ef05fb34f8dfcb18641a6221a92d3777a07",
+     "13a4ff8e92fc6c337bb8270b6eb281bdcbdc7d99b2b1c8c6dccc814336dc5880",
+     "dc102c2dfb9cb025ea90da30bd799573dde355e66ba6ddb4c625476824c42313"
+    ]
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   }
+  },
+  "eu-ES": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "962f86d2acd6067c41e9d98254f6f9aba781daff7e9c667ada9ac18b026d7ee7",
+     "4d60c7282f261ff01bca009dc04fb60369caf3a2150c1a7d35148e798b71e2ea",
+     "9d01cf6104a79c227edc35643b7a9e2d8fcad428edbcc23916a9825684c667c4",
+     "861f0e7c260ac95428bf0addaa4edf7a163d208b579f9e4940d9217997366873",
+     "02adfb4ef84b6cc95537a4751ccf19159442d022655bc58612f54cf2d3dd4154"
+    ]
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "3b88082d25c7a8aa584da9e21ef085cd76f5ed6d0aea559947eda716f3d785a5"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "0f11cc6e37de1c3c95210d2dbc69485fecfb38d5a752f6edd6a5f662c0304e83",
+     "376c3e256778b9bb67f71d13717a9adcdb5f10c0d508e0a328384159acafdfbc",
+     "12b10569a084b3655b694e474ea62d5ad0d48b0002b61c1b9ae37c74ce6e7d73",
+     "5acc4dbf1def74a124b85c6998d2d89ab4128e7b3214348aaa890913fd6a38c6",
+     "57d041eb8fe3672a7b5a09c9b3f77566e9f40b56e57d0c4cf840a2bd8e230584",
+     "35562beb13fc50b7e0d47e33baa28fc2d0a9da6e1d630c08cfff4e43e2f0fa24",
+     "c64494b6260af2bbec76a395e1fc19841f04faa25fc12a624ef318c3efe9c202",
+     "d610c63fae9c9c275a676e0ae84dcad0dadb7780400572c03ba726454c490171"
+    ]
+   }
+  },
+  "gl-ES": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "aa2edc0fc44221d4f22ffa20878b4fee1c1dbae8664f0dde7734b6b1e69fefdc",
+     "1a00fc12e4687495cea606afebd55d97c70ed44c22381a42fbb67a52622c183f",
+     "e19e82058ae69454238082e309c6448f21ee1ad1d023b07a779b14587a7141fa",
+     "2e4e5aff3d033b4c2bbff0ee22b900af69035860a7ae1b676b1c000d4bba6c1e",
+     "29b305c6b372493a3227095b8a8661982ac53073acc5c9ab01e60ed29051c8a8"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "e5975ae12495aab704deb59df30755d145098c5386aae5677a0fe6d1199978a0"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "ae98a9f8b80c6dff93ebfec6c108c5ff58c9aac2676890f53955b409bc235317",
+     "8304f597e62df32646d82b6456398998dbfbc0fd9c5b2d5f41474c818590e253",
+     "391bac3e50dfa0d2a9315b7ca4305a2ccea85de6baad7ef13da0f8c27a17d35f",
+     "96b4e46622962b47ebf69357b186255264daf2677a5d0c2050c631f5a274564c",
+     "3013b0621d1de572191cb80c6d906f684fd7933b98a7154afea845d898ad1568",
+     "b7677cb626677d9ecd1eac41c8255ffce0e81543ae5ee56a7e768d6ebd534046",
+     "60721bd27d0ee23aa8bec18e5780b2c6c18fb5d6fffb19ca5adbfcfd27e3bdba",
+     "45655927dba7d0478bf86d8c588631ac2a35aa5810c937ac7345d177d8824d45"
+    ]
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   }
+  },
+  "lt": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "f9a7076aa4797801d37586b977cc75a2d5cd15e2afe4e1e14f01750c49e1e027",
+     "0f3f61f3d56b33f9c65dcf4a0c80f008cfd60c27f57b291a064f1a86374978dd",
+     "c37b77c3912b56fc1c1ff715bb4e010220bbda70c29aa04aecebd868a1342a43",
+     "3b98a6700ae96e27130a9f138a94d2019b9cb75c0a78a9c7f3b34569cc9e91f1",
+     "f021281e4aa443f3435f64fe0e61e09fcc920c0d965292aed1107d50fd7b8c3a"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "bc7d17d23ec015682a85f9065681f8424fb3f33d5da9c7c007754e2b82032e2b",
+     "0c7ab868b1388bd713bededfd837a5d1915e449f396056ea9044024e0e43a4bc",
+     "4e3bfbe28aa4d51abb93183e3858433814196a0af8669236ffbbe340f34be9c5",
+     "ff7c0cb4910d367d3d1a93ab15dc0ccefac54cb4bd5301d098f45f095ba4a419",
+     "dbc7ee38fe53661f88257b419c5965f90b22cadd0a5fa93d8da2d09e2acb51f2",
+     "47202c1d9e3ede024efd9296f41e00e45bae70a569bfd79e1421e339ceeb753c",
+     "1c4cf5708d34101f3422e4a00264fa752c82eac3b0779d8b220989238c2f35d2",
+     "7ad09a1fbfb79b8e51b8faecacd8054a7f064de70b1fb361e973f499e73d2562"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "794c896850f1f679971e6e461db002bcd15959ead3ad0dd45e852dcefdc8212b"
+    ]
+   }
+  },
+  "lv": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "2065ced0d58fd16b5404e4d846f347192f635afbf76314ab2fd3ba9fbef1de16",
+     "79ba240711fef4d9a4b154dd522985a3bd52244d6674e2809d5c1edf8943de62",
+     "bd3008abed5f82dfaa5a176f0bb8cd200aba63f39fb63ed9cea7e65cd46360da",
+     "88ea03bbb326252e4e212ec24e3f0e09bb0630f9d6391dc8a3b7a5b2888278f0",
+     "bd22d9d3df8d4e97fdeec0443d8a028074ece2d0ac6e8e4b20d4f1f6dde8a361"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "6001e2268e3fdf176c3fe5413eb2d51385583b962f9ab8ff5acc82396c9c64ca",
+     "a04b5ac7bd7abc7616c40c7fe72d4a3a7c6085fefcbcb7a3371de219d3ee3e47",
+     "d281c34b03211cc9fe0ed16b17701686060db82994e5ab6feb2d846bc664fe93",
+     "bd46883e525be242401d698b4e0a176dbf6243c91b2c73406cc5633669d4512a",
+     "8f7b0b0b078f661acde8ec459ae40c0e2e989fc2aebfd73c466cd13108558981",
+     "907d9d3903026c9d24c4ba1cdcca4456693f108d776465f6c904b996828772b3",
+     "569ae0fc29062a2993ddb6b3484e773c48a17f60a99c7758245df13d57c0a1b2",
+     "639df5538d6a6550e840ddf01d967c14287503928b586f02fd638c7af1cf9a1f"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "2d90c12c8b2bbd9f96211b8991e8a777443d28e609b02ad4bd58fb5c8d91b50a"
+    ]
+   }
+  },
+  "et": {
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "12366b7977b4ed46186ba8ddd626e33cf41b98be425f5e9543147b448372cc03",
+     "92165e228293da3ffda25cff8373eff731b390a5da37558c149056c2826d5942",
+     "8c805ba6bc62f2f661c3acecb45cb5cd3c25b4ba2a1e4138774bb7db421b5ff8",
+     "f771ce50fb33a524e18cc82bd1c8ce4390d9c484282f1f6ddf2e8f6aaf701bb2",
+     "4619cb4217f985192be512991fa4945ad6f460cbf192d53a4ec2a6297e9d150c"
+    ]
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "0629f003be38f8d4dd30f06d0cf48e3807d7705e510f977c8d12e9bf17bf5cf9",
+     "bedf65afb081537709ce37f6914b158e29cfaf1c861e9f8499c62f9a0ca5fb56",
+     "e4e6496dd387fc97f49c4709ef970e175f15e1cf52e8f26537f36db0bf1a60e5",
+     "a6f3d009c933956d53e7a37438f8134c031cbc78d89482567720479a769ebf04",
+     "ac7fb5bfe2e0d93f1a6affb67e5562a5f2954008a17acbb73f411cb16b7a1b48",
+     "7244daea3d0d10aa4107c76fbf22dcdbd99e182ce25ee7179d46df6c4aa955a8",
+     "197d788693796e722f84b7d1cce6c01bc471b1cf33602d58e7577a90058f0e15",
+     "7685ad9cc8b75688f10211170582b835904cafda34b5d03e2fa080f970afc582"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "3e6d2752ac5e9bd0653889f6ce88943351bb6aaa5eafbfd4efa978efd0b55482"
+    ]
+   }
+  },
+  "af": {
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "53b1b9aa193dff44c5a534864bfa71dde47d9e6842d34c7e33c42a606509440b",
+     "63c30893dc379c86d94c02ffc2982ccc0486fa005ff7aa0e7aaab5e0915b09a4",
+     "fe290c3cbbac8e1e635f302fba1b5bf49c562a029c0c817cd1058ba81f1f05c4",
+     "0bc6f180b3252716afc2c1b40158d89c8a0353a78ffa89b384a23d24271e65f2",
+     "6d059f7c0e0a86a6084a42e654f810510c2df8146658fefd50564603ccadcb77"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "b5e455b50e3319aea5f0dde316a03e2359d3047a6d289c95349599ad6033510d"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "6d6463da6327ae757577a16f6cd79243cad06cdc6a1546c47af012c285dc6ef6",
+     "d78b57cf167c37553733787e241338a2c7e29ba0f427d76136581ed9103f3fa5",
+     "45fa7c1b3384f82fb82734f5753efbf3fa30411177b4de240cdc91d4a03dea4f",
+     "9617f7392b70373565f44e22bff7f2fad2513cadec9c0d89d0a2c9ee47fb820f",
+     "2a00a30bdb675f553caafd90e2ab982df9f17c98f06ce5cec3f5fbaa27bfae9f",
+     "de479950721d3f8358771e7f97e78cefa9fb76066e57d855844f2c8cd2c9f31a",
+     "e000034e890e813d7c31959b277e2e02b2f45414e2e597aa130e3f4183ac04c8",
+     "2374187b12074bf002a742a0662ea57129dcc58ee01e49a05b423a2b980198f4"
+    ]
+   }
+  },
+  "sw": {
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "adc0db73a3e468e7e07530b9603f7985afd2aae9acd62936d378130183de8d7c",
+     "5ba6b8edd59a130e3c2cdcb2008d0634ee150e193033a6b65dd4ad5fe7e01b52",
+     "68f3b5a10facf41462279c1effcaac980af77071f1ac8f9266540147b1dd7b66",
+     "6a4fcf3ecbc085a1219cae9e9cdcfa07ad39025a55e751ab8fb35f497968c1af",
+     "ae250e30839ca031e489660720fcf2c783ff3c0a69a784f32002b296185f1aad"
+    ]
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "c91d91395feccf9c5260cf201c36afc619920f6abcac35e4aa2cc0d169bdff2d"
+    ]
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "6d425d864871ab52c712d76ac54160c68fd0916e696ecce30454faa5de3f46ef",
+     "96d1ad3bf139aa65cccf298ea02ad8dc2ea77df21795e1af807708e19a0181c1",
+     "514ed6778fc114299256135b9903321bbb1261130e514ba20b2701fa1bbdc31c",
+     "9722c9a9b6a417a56eb687c18e461aab0be4af19c01854d57cb7bba7b5bbc3a8",
+     "01dd9d3d8b7582778c070781e2928b464b9f35916f968c98bd1db0c8b62645d1",
+     "f124b7ca9e344efc3b20be9f2e7bdcc346d6ebe69b1296cfc3d57bb13c8ef9ed",
+     "bf2fb75ddee7c170205f1463c35942ad49399bed8bb4c70ee6997ae0a3aa81ca",
+     "5581f91b77281051695d9e70c4652b417ae19f2f6cdec58dc5b8cec843a9793c"
+    ]
+   }
+  },
+  "sq": {
+   "tenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "tvBanner": {
+    "count": 0,
+    "sha256": []
+   },
+   "sevenInchScreenshots": {
+    "count": 0,
+    "sha256": []
+   },
+   "icon": {
+    "count": 0,
+    "sha256": []
+   },
+   "featureGraphic": {
+    "count": 1,
+    "sha256": [
+     "c9816de05808714226cd36693344f3660c8fa0aea4df427a7217d0d38a66ca4e"
+    ]
+   },
+   "tvScreenshots": {
+    "count": 5,
+    "sha256": [
+     "4293023919d22a77a885a56dc2b7deedd53908023bda0cf176f0e3e7f89bdaf6",
+     "985256cc44b5fcd3e08f11b06ba5e71a78b94b54898e3890b564901e34586bec",
+     "bf5da5fba3d8b2ca9340495a90f1a89714dacf039a0ca69e8ebd7398fc6aeb6f",
+     "4b94718d885893201608d9e16cec1a9e214def228ad2b6af910d1a39c86eb477",
+     "d0027e1151036abab79e0681cd718ca5a960e47499e4c3b0d6a25a052ee6144f"
+    ]
+   },
+   "phoneScreenshots": {
+    "count": 8,
+    "sha256": [
+     "450ff8ee0cf936a7dbf13c730b6b511537c00120a295da29df1aa28f33b892f4",
+     "f2b945cb61ed0394616451ce3a27c4c7ee4979ad4e179ce0f5ad224a7ea3bc3c",
+     "8ce09e05e57c4a1afe4483c7acd81dc3ce1f70f787d452ffade5330976df39b9",
+     "eee4f9fb2cbe90e3e2dc0c41d12f5a29d7d677687cb0a351e330fb6f99fddc43",
+     "60b224b6213929e84464a1a32dd6ca271233c1294e37b5e908d3ca3172cd345e",
+     "9eb9ca579e804c00d1a1c066c07915ed1f5c731fc382aa0c42c22026cd043b16",
+     "ed697af3d179d6d4970ad5ad394da8751bbe29d65f404e07633b4d1ac2e951c6",
+     "fdcaf27baada70cdf064ec3dc29ba4c19e5816be41adc7db8178c486aaaae357"
+    ]
+   }
+  }
+ }
+}
