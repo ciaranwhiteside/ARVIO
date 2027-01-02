@@ -121,6 +121,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
@@ -6209,7 +6210,8 @@ class SettingsViewModel @Inject constructor(
         val previous = trackerImportJob
         // Before the wait too: a stopped write can take a while to end.
         if (!quiet) _uiState.value = _uiState.value.copy(isComparingTrackers = true)
-        trackerImportJob = viewModelScope.launch {
+        // Known before it runs: closing the window wakes a waiting offer, which has to find this job.
+        val job = viewModelScope.launch(start = CoroutineStart.LAZY) {
             previous?.cancelAndJoin()
             _uiState.value = _uiState.value.copy(isComparingTrackers = !quiet, trackerImport = null)
             fun answer(message: SettingsMessage, type: ToastType) {
@@ -6240,6 +6242,8 @@ class SettingsViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(isComparingTrackers = false)
             }
         }
+        trackerImportJob = job
+        job.start()
     }
 
     fun sendTrackerImport() {
@@ -6271,9 +6275,10 @@ class SettingsViewModel @Inject constructor(
     fun dismissTrackerImport() {
         val current = _uiState.value.trackerImport ?: return
         trackerImportJob?.cancel()
-        _uiState.value = _uiState.value.copy(trackerImport = null)
         if (current.phase != TrackerImportPhase.SENDING && current.next.isNotEmpty()) {
             compareTrackers(current.next, quiet = true)
+        } else {
+            _uiState.value = _uiState.value.copy(trackerImport = null)
         }
     }
 

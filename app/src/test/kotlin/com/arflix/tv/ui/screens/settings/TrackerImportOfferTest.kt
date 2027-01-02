@@ -8,14 +8,17 @@ import com.arflix.tv.data.repository.sync.SyncProvider
 import com.arflix.tv.data.repository.sync.TrackerHistoryImport
 import com.arflix.tv.data.repository.sync.TrackerImportPlan
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.mockk
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelChildren
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.After
@@ -53,6 +56,8 @@ class TrackerImportOfferTest {
         // Drops the queued start-up work, which needs a real app, before it ever runs.
         model.viewModelScope.coroutineContext.cancelChildren()
         scheduler.advanceUntilIdle()
+        // As on a device, where the view model's work starts at once instead of being queued.
+        Dispatchers.setMain(UnconfinedTestDispatcher(scheduler))
     }
 
     @After fun cleanup() {
@@ -72,12 +77,50 @@ class TrackerImportOfferTest {
         assertEquals(provider to phase, shown())
     }
 
+    private fun plan(provider: SyncProvider) =
+        TrackerImportPlan(provider, "p", emptyList(), emptySet(), listOf(WatchedTitle(MediaType.MOVIE, 1)))
+
+    @Test fun aSecondTrackerStillWaitsWhileTheFirstTriesAgain() {
+        val comparedAgain = CompletableDeferred<Unit>()
+        coEvery { import.plan(any()) } coAnswers { plan(firstArg()) }
+        coEvery { import.send(any(), any()) } throws java.io.IOException("offline")
+        model.offerTrackerImport(SyncProvider.TRAKT)
+        waitFor(SyncProvider.TRAKT, TrackerImportPhase.READY)
+        model.offerTrackerImport(SyncProvider.MDBLIST)
+        model.sendTrackerImport()
+        waitFor(SyncProvider.TRAKT, TrackerImportPhase.FAILED)
+
+        coEvery { import.plan(SyncProvider.TRAKT) } coAnswers { comparedAgain.await(); plan(SyncProvider.TRAKT) }
+        model.retryTrackerImport()
+        Thread.sleep(200)
+        coVerify(exactly = 0) { import.plan(SyncProvider.MDBLIST) }
+        comparedAgain.complete(Unit)
+        waitFor(SyncProvider.TRAKT, TrackerImportPhase.READY)
+        model.dismissTrackerImport()
+        waitFor(SyncProvider.MDBLIST, TrackerImportPhase.READY)
+    }
+
+    @Test fun aNewTrackerIsNotForgottenWhenCompareGoesOnToTheNextOne() {
+        coEvery { import.plan(any()) } coAnswers { plan(firstArg()) }
+        @Suppress("UNCHECKED_CAST")
+        val state = SettingsViewModel::class.java.getDeclaredField("_uiState").apply { isAccessible = true }
+            .get(model) as MutableStateFlow<SettingsUiState>
+        state.value = state.value.copy(isTraktAuthenticated = true, isSimklConnected = true)
+        model.openTrackerImport()
+        waitFor(SyncProvider.TRAKT, TrackerImportPhase.READY)
+        model.offerTrackerImport(SyncProvider.MDBLIST)
+        model.dismissTrackerImport()
+        waitFor(SyncProvider.SIMKL, TrackerImportPhase.READY)
+        model.dismissTrackerImport()
+        waitFor(SyncProvider.MDBLIST, TrackerImportPhase.READY)
+    }
+
     @Test fun aSecondTrackerWaitsForTheFirst() {
         val compared = CompletableDeferred<Unit>()
         val sent = CompletableDeferred<Unit>()
         coEvery { import.plan(any()) } coAnswers {
             if (firstArg<SyncProvider>() == SyncProvider.TRAKT) compared.await()
-            TrackerImportPlan(firstArg(), "p", emptyList(), emptySet(), listOf(WatchedTitle(MediaType.MOVIE, 1)))
+            plan(firstArg())
         }
         coEvery { import.send(any(), any()) } coAnswers { sent.await() }
 
