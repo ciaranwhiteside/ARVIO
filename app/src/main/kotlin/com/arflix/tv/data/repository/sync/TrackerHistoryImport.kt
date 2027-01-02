@@ -19,10 +19,12 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import retrofit2.HttpException
-import java.io.InterruptedIOException
+import java.io.IOException
+import java.net.UnknownHostException
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
+import javax.net.ssl.SSLHandshakeException
 
 /** What ARVIO has and [provider] does not. */
 data class TrackerImportPlan(
@@ -195,9 +197,10 @@ class TrackerHistoryImport @Inject constructor(
 
     private fun isAboutTheTitle(e: Exception): Boolean = httpStatus(e) in setOf(404, 422)
 
-    /** A timeout while still connecting, which Android words like this, sent nothing. */
+    /** Any lost connection, except before the request went out. Android words a timeout while connecting like this. */
     private fun mayHaveArrived(e: Exception): Boolean =
-        (e is InterruptedIOException && e.message?.startsWith("failed to connect", ignoreCase = true) != true) ||
+        (e is IOException && e !is UnknownHostException && e !is SSLHandshakeException &&
+            e.message?.startsWith("failed to connect", ignoreCase = true) != true) ||
             (httpStatus(e) ?: 0) >= 500
 
     private fun httpStatus(e: Exception): Int? = (e as? HttpException)?.code() ?: (e as? WeTrakrError)?.status

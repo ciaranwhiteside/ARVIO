@@ -16,6 +16,7 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertSame
 import org.junit.Assert.fail
 import org.junit.Before
@@ -81,6 +82,11 @@ class MdbListContinueWatchingTest {
         val show = body.captured.shows!!.single()
         assertEquals(7, show.ids.tmdb)
         assertEquals(listOf(1, 2), show.seasons!!.single().episodes!!.map { it.number })
+
+        // The import decides by the error whether the titles may have arrived.
+        coEvery { api.addWatched(any(), any(), any()) } throws java.net.SocketTimeoutException()
+        val error = runCatching { repository.addWatchHistory(listOf(WatchedTitle(tv, 7, 1, 1))) }.exceptionOrNull()
+        assertTrue("$error", error is java.net.SocketTimeoutException)
     }
 
     @Test fun `paused sessions never come from the HTTP cache`() = runTest {

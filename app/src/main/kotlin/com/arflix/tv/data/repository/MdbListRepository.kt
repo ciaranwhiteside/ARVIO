@@ -991,8 +991,8 @@ class MdbListRepository @Inject constructor(
         }
     }
 
-    /** Adds [titles] to the watch history. Throws when MDBList did not take them. */
-    suspend fun addWatchHistory(titles: List<WatchedTitle>) {
+    /** Adds [titles] to the watch history. Throws what went wrong, unlike [watchedCall]. */
+    suspend fun addWatchHistory(titles: List<WatchedTitle>) = withContext(Dispatchers.IO) {
         val body = MdbWatchedBody(
             movies = titles.filter { it.mediaType == MediaType.MOVIE }.map { MdbIdsItem(MdbIds(tmdb = it.id)) }.ifEmpty { null },
             shows = titles.episodesByShow().map { (show, seasons) ->
@@ -1001,9 +1001,10 @@ class MdbListRepository @Inject constructor(
                 })
             }.ifEmpty { null }
         )
-        check(watchedCall { authHeader, apiKey -> api.addWatched(authHeader = authHeader, apiKey = apiKey, body = body) }) {
-            "MDBList did not take the watch history"
-        }
+        playbackSnapshot = null
+        invalidateWatchHistory()
+        executeWithAuth { authHeader, apiKey -> api.addWatched(authHeader = authHeader, apiKey = apiKey, body = body) }
+        Unit
     }
 
     /**

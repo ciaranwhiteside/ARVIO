@@ -144,6 +144,7 @@ class TrackerHistoryImportTest {
             return import.plan(SyncProvider.TRAKT)!!.watched.size
         }
         assertEquals(0, offeredAfter(java.net.SocketTimeoutException()))
+        assertEquals(0, offeredAfter(java.net.SocketException("Software caused connection abort")))
         assertEquals(0, offeredAfter(httpError(504)))
         assertEquals("Refused, so none of it is there", 2, offeredAfter(httpError(429)))
         assertEquals(2, offeredAfter(java.net.UnknownHostException()))
