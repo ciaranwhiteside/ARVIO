@@ -384,10 +384,10 @@ ksp {
     // Hilt 2.57 can process Kotlin 2.3.0 metadata without moving to Hilt 2.59 (AGP 9).
     configurations.all {
         resolutionStrategy {
-            force("org.jetbrains.kotlin:kotlin-metadata-jvm:2.3.0")
-            force("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
-            force("org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2")
-            force("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+            force("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
+            force("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
+            force("org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0")
+            force("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
         }
     }
 
@@ -499,7 +499,7 @@ ksp {
     implementation("org.tukaani:xz:1.10")
 
     // Coroutines
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
 
     // Image loading - Coil
     implementation("io.coil-kt:coil-compose:2.7.0")
@@ -585,7 +585,7 @@ ksp {
     testImplementation("junit:junit:4.13.2")
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     add("testSideloadImplementation", "com.squareup.okhttp3:mockwebserver:5.3.2")
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
     testImplementation("io.mockk:mockk:1.13.8")
     testImplementation("app.cash.turbine:turbine:1.0.0")  // Flow testing
     testImplementation("com.google.truth:truth:1.1.5")    // Better assertions
@@ -605,7 +605,7 @@ ksp {
     androidTestImplementation("androidx.test.uiautomator:uiautomator:2.2.0")
     androidTestImplementation("io.mockk:mockk-android:1.13.8")
     androidTestImplementation("com.squareup.okhttp3:mockwebserver:5.3.2")
-    androidTestImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+    androidTestImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
 }
 
 secrets {
@@ -741,8 +741,8 @@ dependencies {
     // without its 20 MB engine: it uses the one inside the sherpa-onnx AAR. For that, the symbol version the library
     // asks for was changed from VERS_1.23.2 to the one that engine has, VERS_1.28.2; change it along with sherpa-onnx.
     "sideloadImplementation"(files("libs/onnxruntime-java-1.23.2-arvio.aar"))
-    ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:2.3.0")
-    annotationProcessor("org.jetbrains.kotlin:kotlin-metadata-jvm:2.3.0")
+    ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
+    annotationProcessor("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
 
     // Plugin system dependencies (Sideload flavor only)
     add("sideloadImplementation", files("libs/quickjs-kt-android-1.0.5-arvio.aar"))
