@@ -44,8 +44,8 @@ class TrackerHistoryImportTest {
     private fun plan(
         progress: List<ContinueWatchingItem> = emptyList(), seen: Set<WatchedTitle> = emptySet(),
         pausedAt: Map<Pair<MediaType, Int>, Long> = emptyMap(), remoteSeen: Map<WatchedTitle, Long> = emptyMap(),
-        provider: SyncProvider = SyncProvider.TRAKT
-    ) = planTrackerImport(provider, "p", progress, seen, pausedAt, remoteSeen)
+        provider: SyncProvider = SyncProvider.TRAKT, sent: Set<WatchedTitle> = emptySet()
+    ) = planTrackerImport(provider, "p", progress, seen, pausedAt, remoteSeen, sent)
 
     @Before fun setUp() {
         every { profiles.getProfileIdSync() } returns "p"
@@ -90,6 +90,16 @@ class TrackerHistoryImportTest {
         assertEquals(listOf(2, 3), sent(SyncProvider.MDBLIST))
         assertEquals(listOf(2, 3), sent(SyncProvider.WETRAKR))
         assertEquals(listOf(1, 1, 2, 3), sent(SyncProvider.TRAKT))
+    }
+
+    @Test fun aLaterEpisodeWatchedElsewhereIsNewerThanAnOldPosition() {
+        val later = WatchedTitle(MediaType.TV, 1, 1, 8)
+        val mine = listOf(episode(1, 2 * hour))
+        assertTrue(plan(mine, remoteSeen = mapOf(later to 5 * hour)).isEmpty)
+        // Dated by an import that could not send the position itself.
+        val retry = plan(mine, seen = setOf(later), remoteSeen = mapOf(later to 5 * hour), sent = setOf(later))
+        assertEquals(listOf(1), retry.inProgress.map { it.id })
+        assertTrue(retry.watched.isEmpty())
     }
 
     @Test fun finishedUntouchedAndNextEpisodesAreNotPositions() {

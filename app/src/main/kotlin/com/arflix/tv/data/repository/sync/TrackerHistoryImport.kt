@@ -42,7 +42,8 @@ data class TrackerImportPlan(
 /**
  * Compares both sides; the tracker keeps all it has. Watched on both sides is left alone, since
  * Trakt would count it as a second play. A position is only brought over when it is newer than
- * everything the tracker knows of that title.
+ * everything the tracker knows of that title, any episode of a show included: the tracker takes
+ * it as played now. [sent] came from ARVIO just before, so the tracker's date for it says nothing.
  */
 internal fun planTrackerImport(
     provider: SyncProvider,
@@ -50,8 +51,11 @@ internal fun planTrackerImport(
     localProgress: List<ContinueWatchingItem>,
     localWatched: Set<WatchedTitle>,
     remotePausedAt: Map<Pair<MediaType, Int>, Long>,
-    remoteWatched: Map<WatchedTitle, Long>
+    remoteWatched: Map<WatchedTitle, Long>,
+    sent: Set<WatchedTitle> = emptySet()
 ): TrackerImportPlan {
+    val remotePlayedAt = (remoteWatched - sent).entries.groupingBy { it.key.mediaType to it.key.id }
+        .fold(0L) { newest, entry -> maxOf(newest, entry.value) }
     val inProgress = localProgress.filter { item ->
         val progress = resumePercent(item)
         item.id > 0 && item.addonNativeId.isNullOrBlank() && !item.isHomeServerProgress && !item.isUpNext &&
@@ -59,7 +63,7 @@ internal fun planTrackerImport(
             (item.progress >= Constants.MIN_PROGRESS_THRESHOLD || item.resumePositionSeconds >= 60L) &&
             progress >= 1f && progress < Constants.WATCHED_THRESHOLD &&
             // Trackers report a few moments late what was played here.
-            item.updatedAtMs > (remoteWatched.watchedAt(item.watchedTitle()) ?: 0L) + PLAYBACK_REPORT_LAG_MS &&
+            item.updatedAtMs > (remotePlayedAt[item.mediaType to item.id] ?: 0L) + PLAYBACK_REPORT_LAG_MS &&
             item.updatedAtMs > (remotePausedAt[item.mediaType to item.id] ?: 0L) + PLAYBACK_REPORT_LAG_MS
     }.sortedByDescending { it.updatedAtMs }
         // shortcut: Simkl takes one position every 20 seconds, so this is over a minute of waiting; the
@@ -79,7 +83,7 @@ internal fun planTrackerImport(
         inProgress = inProgress,
         rewatches = inProgress.map { it.watchedTitle() }
             .filterTo(mutableSetOf()) { it in localWatched || remoteWatched.watchedAt(it) != null },
-        watched = localWatched.filter { (it.mediaType to it.id) !in heldBack && remoteWatched.watchedAt(it) == null }
+        watched = (localWatched - sent).filter { (it.mediaType to it.id) !in heldBack && remoteWatched.watchedAt(it) == null }
             .sortedWith(compareBy({ it.mediaType }, { it.id }, { it.season }, { it.episode }))
     )
 }
@@ -118,7 +122,7 @@ class TrackerHistoryImport @Inject constructor(
         writing.withLock { }
         val profileId = profileManager.getProfileIdSync()
         val remote = remoteSyncManager.connectedProvider(provider) ?: return null
-        val localWatched = traktRepository.getLocalWatchedTitles() - sent[profileId to provider].orEmpty()
+        val localWatched = traktRepository.getLocalWatchedTitles()
         val localProgress = traktRepository.filterDismissedContinueWatchingItems(
             traktRepository.getLocalContinueWatchingSnapshot()
         )
@@ -128,7 +132,8 @@ class TrackerHistoryImport @Inject constructor(
         val plan = planTrackerImport(
             provider, profileId, localProgress, localWatched,
             remotePausedAt = remote.getPausedAt(),
-            remoteWatched = remote.getWatchDates(forceRefresh = true)
+            remoteWatched = remote.getWatchDates(forceRefresh = true),
+            sent = sent[profileId to provider].orEmpty()
         )
         check(profileManager.getProfileIdSync() == profileId) { "Profile changed" }
         return plan
