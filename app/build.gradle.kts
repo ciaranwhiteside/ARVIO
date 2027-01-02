@@ -407,7 +407,7 @@ ksp {
     implementation("com.google.android.gms:play-services-cast-framework:22.2.0")
 
     // Core library desugaring for Java 8+ APIs
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 
     // Nullness annotations used by the vendored media3 Matroska extractor (src/main/dvmkv-java).
     compileOnly("org.checkerframework:checker-qual:3.43.0")
@@ -448,8 +448,8 @@ ksp {
     // Hilt for DI — 2.57 (last stable for AGP 8.x). 2.59's Gradle plugin demands
     // AGP 9 + Gradle 9.1 and is broken there (dagger#5099). androidx.hilt is held at
     // stable 1.2.0 below so hilt-work doesn't drag dagger back up to 2.59.
-    implementation("com.google.dagger:hilt-android:2.57")
-    ksp("com.google.dagger:hilt-compiler:2.57")
+    implementation("com.google.dagger:hilt-android:2.57.2")
+    ksp("com.google.dagger:hilt-compiler:2.57.2")
     implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
 
     // Leanback (TV compliance, browse fragments if needed)
@@ -480,8 +480,8 @@ ksp {
     implementation("org.jellyfin.media3:media3-ffmpeg-decoder:1.9.0+1")
 
     // Networking - Retrofit + OkHttp
-    implementation("com.squareup.retrofit2:retrofit:2.9.0")
-    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.squareup.retrofit2:retrofit:2.12.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.12.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.squareup.okhttp3:okhttp-dnsoverhttps:4.12.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
@@ -489,14 +489,14 @@ ksp {
     add("sideloadImplementation", "com.squareup.okhttp3:okhttp:5.3.2")
     add("sideloadImplementation", "com.squareup.okhttp3:logging-interceptor:5.3.2")
     add("sideloadImplementation", "com.squareup.okhttp3:okhttp-dnsoverhttps:5.3.2")
-    implementation("com.squareup.moshi:moshi:1.15.1")
-    implementation("com.squareup.moshi:moshi-kotlin:1.15.1")
+    implementation("com.squareup.moshi:moshi:1.15.2")
+    implementation("com.squareup.moshi:moshi-kotlin:1.15.2")
 
     // HTML parsing for catalog discovery.
-    implementation("org.jsoup:jsoup:1.17.2")
+    implementation("org.jsoup:jsoup:1.24.1")
 
     // XZ-compressed XMLTV guides (.xml.xz). XZ for Java, 0BSD licence.
-    implementation("org.tukaani:xz:1.10")
+    implementation("org.tukaani:xz:1.13")
 
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
@@ -506,11 +506,11 @@ ksp {
     implementation("io.coil-kt:coil-gif:2.7.0")
     implementation("io.coil-kt:coil-svg:2.7.0")
     implementation("androidx.palette:palette-ktx:1.0.0")
-    implementation("com.google.zxing:core:3.5.3")
+    implementation("com.google.zxing:core:3.6.0")
 
     // Supabase (optional - for cloud sync)
-    implementation("io.github.jan-tennert.supabase:postgrest-kt:2.0.4")
-    implementation("io.github.jan-tennert.supabase:gotrue-kt:2.0.4")
+    implementation("io.github.jan-tennert.supabase:postgrest-kt:2.6.1")
+    implementation("io.github.jan-tennert.supabase:gotrue-kt:2.6.1")
     // Ktor 2.3.12+ removes an internal-coroutines ABI dependency that crashes
     // the Telegram proxy with the coroutines version required by Firebase Sessions.
     implementation(platform("io.ktor:ktor-bom:2.3.13"))
@@ -543,7 +543,7 @@ ksp {
     implementation("androidx.profileinstaller:profileinstaller:1.3.1")
 
     // Performance instrumentation
-    implementation("androidx.metrics:metrics-performance:1.0.0-alpha04")
+    implementation("androidx.metrics:metrics-performance:1.0.0")
     implementation("androidx.tracing:tracing-ktx:1.2.0")
 
     // Debug tools
@@ -560,7 +560,7 @@ ksp {
     baselineProfile(project(":benchmark"))
 
     // YouTube player for the Home billboard trailer (official IFrame API wrapper)
-    implementation("com.pierfrancescosoffritti.androidyoutubeplayer:core:13.0.0") {
+    implementation("com.pierfrancescosoffritti.androidyoutubeplayer:core:13.1.0") {
         exclude(group = "androidx.lifecycle")
     }
 
@@ -569,16 +569,16 @@ ksp {
 
     // Plugin system dependencies (Sideload flavor only)
     add("sideloadImplementation", files("libs/quickjs-kt-android-1.0.5-arvio.aar"))
-    add("sideloadImplementation", "com.fasterxml.jackson.core:jackson-databind:2.17.0")
-    add("sideloadImplementation", "com.fasterxml.jackson.module:jackson-module-kotlin:2.17.0")
+    add("sideloadImplementation", "com.fasterxml.jackson.core:jackson-databind:2.23.1")
+    add("sideloadImplementation", "com.fasterxml.jackson.module:jackson-module-kotlin:2.23.1")
     add("sideloadImplementation", "com.github.Blatzar:NiceHttp:0.4.11")
     // The 2.5.3 ARM64 binary has a 4 KB RELRO boundary inside a writable segment.
-    add("sideloadImplementation", "org.conscrypt:conscrypt-android:2.6.3")
+    add("sideloadImplementation", "org.conscrypt:conscrypt-android:2.10.0")
     add("sideloadImplementation", "com.github.recloudstream.cloudstream:library-android:v4.7.0") {
         exclude(group = "org.mozilla", module = "rhino")
     }
-    add("sideloadImplementation", "org.mozilla:rhino:1.8.1")
-    add("sideloadImplementation", "com.google.re2j:re2j:1.8")
+    add("sideloadImplementation", "org.mozilla:rhino:1.9.3")
+    add("sideloadImplementation", "com.google.re2j:re2j:1.9")
     add("sideloadImplementation", "org.webjars.npm:crypto-js:4.2.0")
 
     // Unit Testing
@@ -586,9 +586,9 @@ ksp {
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     add("testSideloadImplementation", "com.squareup.okhttp3:mockwebserver:5.3.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
-    testImplementation("io.mockk:mockk:1.13.8")
-    testImplementation("app.cash.turbine:turbine:1.0.0")  // Flow testing
-    testImplementation("com.google.truth:truth:1.1.5")    // Better assertions
+    testImplementation("io.mockk:mockk:1.14.13")
+    testImplementation("app.cash.turbine:turbine:1.2.1")  // Flow testing
+    testImplementation("com.google.truth:truth:1.4.5")    // Better assertions
     testImplementation("org.robolectric:robolectric:4.11.1")  // Android mocking
     // Compose UI tests on the JVM (Robolectric) for D-pad focus and scrolling.
     testImplementation(platform("androidx.compose:compose-bom:2026.05.01"))
@@ -603,7 +603,7 @@ ksp {
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     androidTestImplementation("androidx.test.uiautomator:uiautomator:2.2.0")
-    androidTestImplementation("io.mockk:mockk-android:1.13.8")
+    androidTestImplementation("io.mockk:mockk-android:1.14.13")
     androidTestImplementation("com.squareup.okhttp3:mockwebserver:5.3.2")
     androidTestImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
 }
@@ -746,8 +746,8 @@ dependencies {
 
     // Plugin system dependencies (Sideload flavor only)
     add("sideloadImplementation", files("libs/quickjs-kt-android-1.0.5-arvio.aar"))
-    add("sideloadImplementation", "com.fasterxml.jackson.core:jackson-databind:2.17.0")
-    add("sideloadImplementation", "com.fasterxml.jackson.module:jackson-module-kotlin:2.17.0")
+    add("sideloadImplementation", "com.fasterxml.jackson.core:jackson-databind:2.23.1")
+    add("sideloadImplementation", "com.fasterxml.jackson.module:jackson-module-kotlin:2.23.1")
     add("sideloadImplementation", "com.github.Blatzar:NiceHttp:0.4.11")
     add("sideloadImplementation", "com.github.recloudstream.cloudstream:library-android:v4.7.0") {
         exclude(group = "org.mozilla", module = "rhino")
@@ -755,8 +755,8 @@ dependencies {
     add("sideloadImplementation", "org.webjars.npm:crypto-js:4.2.0")
     
     // Runtime helpers used by the sideload plugin extractor stack.
-    add("sideloadImplementation", "org.mozilla:rhino:1.8.1")
-    add("sideloadImplementation", "com.google.re2j:re2j:1.8")
+    add("sideloadImplementation", "org.mozilla:rhino:1.9.3")
+    add("sideloadImplementation", "com.google.re2j:re2j:1.9")
 }
 
 
