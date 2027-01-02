@@ -15,11 +15,11 @@
   },
   "dependencies": {
     "@fontsource-variable/roboto": "^6.0.1",
-    "@tanstack/react-virtual": "^3.15.5",
+    "@tanstack/react-virtual": "^3.15.6",
     "core-js": "^3.52.0",
     "fflate": "^0.8.4",
     "ipaddr.js": "^2.5.0",
-    "lucide-react": "^0.468.0",
+    "lucide-react": "^0.577.0",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
