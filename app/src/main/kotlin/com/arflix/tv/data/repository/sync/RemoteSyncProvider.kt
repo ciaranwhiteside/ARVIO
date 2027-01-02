@@ -92,7 +92,7 @@ interface RemoteSyncProvider {
      * When each title was last paused, read from the provider now. Throws when that failed.
      * [getContinueWatching] is the row for Home: shortened, and saved rows stand in for a failed read.
      */
-    suspend fun getPausedAt(): Map<Pair<MediaType, Int>, Long>
+    suspend fun getPausedAt(): Map<WatchedTitle, Long>
 
     /** Adds watched titles, undated where the provider can do that. Throws when they were not taken. */
     suspend fun addWatchHistory(titles: List<WatchedTitle>)

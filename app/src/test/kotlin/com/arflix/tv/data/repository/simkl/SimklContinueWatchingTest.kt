@@ -56,7 +56,16 @@ class SimklContinueWatchingTest {
             episode = SimklPlaybackEpisode(season = 1, number = 3)))
         coEvery { tmdb.findByExternalId("77", any(), "tvdb_id") } returns TmdbFindResponse(tvResults = listOf(TmdbFindItem(id = 200)))
         sync.getWatchDates(true)
-        assertEquals(mapOf((MediaType.TV to 200) to java.time.Instant.parse(watchedAt).toEpochMilli()), sync.getPausedAt())
+        assertEquals(mapOf(WatchedTitle(MediaType.TV, 200, 1, 3) to java.time.Instant.parse(watchedAt).toEpochMilli()), sync.getPausedAt())
+    }
+
+    @Test fun aSavedHistoryDoesNotStandInForAFailedReadWhenTryingAgain() = runBlocking {
+        library()
+        sync.getWatchDates(true)
+        sync.elapsedRealtimeMs = { 1_100_000L }
+        coEvery { api.getActivities(any(), any()) } throws java.io.IOException("offline")
+        repeat(2) { assertTrue(runCatching { sync.getWatchDates(true) }.isFailure) }
+        assertFalse("Home keeps what it has", sync.getWatchDates().isEmpty())
     }
 
     @Test fun importedHistoryIsSentWithSimklsUnknownDate() = runBlocking {

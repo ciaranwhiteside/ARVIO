@@ -43,7 +43,7 @@ class TrackerHistoryImportTest {
 
     private fun plan(
         progress: List<ContinueWatchingItem> = emptyList(), seen: Set<WatchedTitle> = emptySet(),
-        pausedAt: Map<Pair<MediaType, Int>, Long> = emptyMap(), remoteSeen: Map<WatchedTitle, Long> = emptyMap(),
+        pausedAt: Map<WatchedTitle, Long> = emptyMap(), remoteSeen: Map<WatchedTitle, Long> = emptyMap(),
         provider: SyncProvider = SyncProvider.TRAKT, sent: Set<WatchedTitle> = emptySet()
     ) = planTrackerImport(provider, "p", progress, seen, pausedAt, remoteSeen, sent)
 
@@ -78,7 +78,7 @@ class TrackerHistoryImportTest {
         val mine = listOf(episode(1, 5 * hour), episode(2, 5 * hour), episode(3, 5 * hour))
         val result = plan(
             mine, remoteSeen = mapOf(watched(1) to 6 * hour),
-            pausedAt = mapOf((MediaType.TV to 2) to 6 * hour, (MediaType.TV to 3) to hour)
+            pausedAt = mapOf(watched(2).copy(episode = 5) to 6 * hour, watched(3) to hour)
         )
         assertEquals(listOf(3), result.inProgress.map { it.id })
     }
@@ -90,6 +90,15 @@ class TrackerHistoryImportTest {
         assertEquals(listOf(2, 3), sent(SyncProvider.MDBLIST))
         assertEquals(listOf(2, 3), sent(SyncProvider.WETRAKR))
         assertEquals(listOf(1, 1, 2, 3), sent(SyncProvider.TRAKT))
+    }
+
+    @Test fun aRewatchGoingOnInAnotherAppIsNotEnded() {
+        val next = watched(1).copy(episode = 2)
+        fun sent(provider: SyncProvider) =
+            plan(seen = setOf(watched(1), next, movie(5)), pausedAt = mapOf(next to hour, movie(5) to hour), provider = provider).watched
+        assertEquals(listOf(watched(1)), sent(SyncProvider.WETRAKR))
+        assertEquals(listOf(watched(1)), sent(SyncProvider.MDBLIST))
+        assertEquals(3, sent(SyncProvider.TRAKT).size)
     }
 
     @Test fun aLaterEpisodeWatchedElsewhereIsNewerThanAnOldPosition() {

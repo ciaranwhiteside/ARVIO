@@ -94,7 +94,7 @@ class SimklRemoteProvider @Inject constructor(
     override suspend fun getWatchDates(forceRefresh: Boolean, withMovies: Boolean): Map<WatchedTitle, Long> =
         syncService.getWatchDates(forceRefresh)
 
-    override suspend fun getPausedAt(): Map<Pair<MediaType, Int>, Long> = syncService.getPausedAt()
+    override suspend fun getPausedAt(): Map<WatchedTitle, Long> = syncService.getPausedAt()
 
     override suspend fun addWatchHistory(titles: List<WatchedTitle>) = syncService.addWatchHistory(titles)
 

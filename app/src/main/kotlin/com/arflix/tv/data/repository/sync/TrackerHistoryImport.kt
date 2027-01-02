@@ -52,12 +52,14 @@ internal fun planTrackerImport(
     profileId: String,
     localProgress: List<ContinueWatchingItem>,
     localWatched: Set<WatchedTitle>,
-    remotePausedAt: Map<Pair<MediaType, Int>, Long>,
+    remotePausedAt: Map<WatchedTitle, Long>,
     remoteWatched: Map<WatchedTitle, Long>,
     sent: Set<WatchedTitle> = emptySet()
 ): TrackerImportPlan {
-    val remotePlayedAt = (remoteWatched - sent).entries.groupingBy { it.key.mediaType to it.key.id }
+    fun newestPerTitle(dates: Map<WatchedTitle, Long>) = dates.entries.groupingBy { it.key.mediaType to it.key.id }
         .fold(0L) { newest, entry -> maxOf(newest, entry.value) }
+    val playedAt = newestPerTitle(remoteWatched - sent)
+    val pausedAt = newestPerTitle(remotePausedAt)
     val inProgress = localProgress.filter { item ->
         val progress = resumePercent(item)
         item.id > 0 && item.addonNativeId.isNullOrBlank() && !item.isHomeServerProgress && !item.isUpNext &&
@@ -65,15 +67,16 @@ internal fun planTrackerImport(
             (item.progress >= Constants.MIN_PROGRESS_THRESHOLD || item.resumePositionSeconds >= 60L) &&
             progress >= 1f && progress < Constants.WATCHED_THRESHOLD &&
             // Trackers report a few moments late what was played here.
-            item.updatedAtMs > (remotePlayedAt[item.mediaType to item.id] ?: 0L) + PLAYBACK_REPORT_LAG_MS &&
-            item.updatedAtMs > (remotePausedAt[item.mediaType to item.id] ?: 0L) + PLAYBACK_REPORT_LAG_MS
+            item.updatedAtMs > (playedAt[item.mediaType to item.id] ?: 0L) + PLAYBACK_REPORT_LAG_MS &&
+            item.updatedAtMs > (pausedAt[item.mediaType to item.id] ?: 0L) + PLAYBACK_REPORT_LAG_MS
     }.sortedByDescending { it.updatedAtMs }
         // shortcut: Simkl takes one position every 20 seconds, so this is over a minute of waiting; the
         // next import offers the rest. Lift it when an import can go on in the background.
         .take(if (provider == SyncProvider.SIMKL) 5 else Int.MAX_VALUE)
     // These two may take today as the date, which is later than a rewatch that is going on: the
     // tracker would call it finished. Such a title waits for an import after the rewatch.
-    val heldBack = if (provider == SyncProvider.MDBLIST || provider == SyncProvider.WETRAKR) {
+    val mayDateToday = provider == SyncProvider.MDBLIST || provider == SyncProvider.WETRAKR
+    val heldBack = if (mayDateToday) {
         localProgress.filter { it.progress < Constants.WATCHED_THRESHOLD && it.watchedTitle() in localWatched }
             .mapTo(hashSetOf()) { it.mediaType to it.id }
     } else {
@@ -85,8 +88,11 @@ internal fun planTrackerImport(
         inProgress = inProgress,
         rewatches = inProgress.map { it.watchedTitle() }
             .filterTo(mutableSetOf()) { it in localWatched || remoteWatched.watchedAt(it) != null },
-        watched = (localWatched - sent).filter { (it.mediaType to it.id) !in heldBack && remoteWatched.watchedAt(it) == null }
-            .sortedWith(compareBy({ it.mediaType }, { it.id }, { it.season }, { it.episode }))
+        watched = (localWatched - sent).filter {
+            (it.mediaType to it.id) !in heldBack && remoteWatched.watchedAt(it) == null &&
+                // Paused there and not here: the rewatch goes on in another app.
+                !(mayDateToday && remotePausedAt.watchedAt(it) != null)
+        }.sortedWith(compareBy({ it.mediaType }, { it.id }, { it.season }, { it.episode }))
     )
 }
 

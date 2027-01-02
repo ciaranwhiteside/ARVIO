@@ -1081,9 +1081,10 @@ class MdbListRepository @Inject constructor(
         } ?: emptyList()
 
     /** When each title was last paused on MDBList. Throws when it cannot be read. */
-    suspend fun getPausedAt(): Map<Pair<MediaType, Int>, Long> = withContext(Dispatchers.IO) {
+    suspend fun getPausedAt(): Map<WatchedTitle, Long> = withContext(Dispatchers.IO) {
         readPlayback(profileManager.getProfileIdSync()).mapNotNull { row ->
-            val title = row.movie?.ids?.tmdb?.let { MediaType.MOVIE to it } ?: row.show?.ids?.tmdb?.let { MediaType.TV to it }
+            val title = row.movie?.ids?.tmdb?.let { WatchedTitle(MediaType.MOVIE, it) }
+                ?: row.show?.ids?.tmdb?.let { WatchedTitle(MediaType.TV, it, row.episode?.season, row.episode?.number) }
             title?.let { it to playbackTimeMs(row) }
         }.sortedBy { it.second }.toMap()
     }

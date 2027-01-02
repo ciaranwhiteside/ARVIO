@@ -536,9 +536,10 @@ class TraktRepository @Inject constructor(
     }
 
     /** When each title was last paused on Trakt, whichever tracker Continue Watching is read from. */
-    suspend fun getPausedAt(): Map<Pair<MediaType, Int>, Long> = traktSession.authorized { auth ->
+    suspend fun getPausedAt(): Map<WatchedTitle, Long> = traktSession.authorized { auth ->
         getAllPlaybackProgress(auth).mapNotNull { row ->
-            val title = row.movie?.ids?.tmdb?.let { MediaType.MOVIE to it } ?: row.show?.ids?.tmdb?.let { MediaType.TV to it }
+            val title = row.movie?.ids?.tmdb?.let { WatchedTitle(MediaType.MOVIE, it) }
+                ?: row.show?.ids?.tmdb?.let { WatchedTitle(MediaType.TV, it, row.episode?.season, row.episode?.number) }
             title?.let { it to traktDateMs(row.pausedAt) }
         }.sortedBy { it.second }.toMap()
     }

@@ -178,7 +178,7 @@ class TraktContinueWatchingRefreshTest {
                 TraktPlaybackItem(1L, 95f, it, "episode", null, TraktEpisodeInfo(1, 1, "Pilot", TraktIds(), 60), show)
             } else emptyList()
         }
-        assertEquals(mapOf((MediaType.TV to 10) to java.time.Instant.parse("2026-09-22T10:00:00Z").toEpochMilli()), repository.getPausedAt())
+        assertEquals(mapOf(WatchedTitle(MediaType.TV, 10, 1, 1) to java.time.Instant.parse("2026-09-22T10:00:00Z").toEpochMilli()), repository.getPausedAt())
         coEvery { api.getPlaybackProgress(any(), any(), any(), any(), any(), any(), any()) } throws java.io.IOException("offline")
         try {
             repository.getPausedAt()

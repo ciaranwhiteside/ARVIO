@@ -94,7 +94,7 @@ class TraktRemoteProvider @Inject constructor(
     override suspend fun getWatchDates(forceRefresh: Boolean, withMovies: Boolean): Map<WatchedTitle, Long> =
         traktRepository.getWatchDates(forceRefresh, withMovies)
 
-    override suspend fun getPausedAt(): Map<Pair<MediaType, Int>, Long> = traktRepository.getPausedAt()
+    override suspend fun getPausedAt(): Map<WatchedTitle, Long> = traktRepository.getPausedAt()
 
     override suspend fun addWatchHistory(titles: List<WatchedTitle>) = traktRepository.addWatchHistory(titles)
 
