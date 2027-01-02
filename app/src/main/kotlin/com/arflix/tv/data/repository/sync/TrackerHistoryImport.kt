@@ -154,8 +154,10 @@ class TrackerHistoryImport @Inject constructor(
     }
 
     /** Watched marks the next sync sends by itself; from here too they would count as two plays. */
-    private suspend fun waitingFor(provider: SyncProvider): Set<WatchedTitle> =
-        outbox.loadAll().filter { it.provider.equals(provider.name, ignoreCase = true) }.mapNotNullTo(mutableSetOf()) {
+    private suspend fun waitingFor(provider: SyncProvider): Set<WatchedTitle> {
+        // Only the Trakt sync sends them, those for MDBList too.
+        if (remoteSyncManager.connectedProvider(SyncProvider.TRAKT) == null) return emptySet()
+        return outbox.loadAll().filter { it.provider.equals(provider.name, ignoreCase = true) }.mapNotNullTo(mutableSetOf()) {
             val id = it.tmdbId ?: return@mapNotNullTo null
             when (it.action) {
                 TraktOutboxAction.MARK_MOVIE_WATCHED -> WatchedTitle(MediaType.MOVIE, id)
@@ -163,6 +165,7 @@ class TrackerHistoryImport @Inject constructor(
                 TraktOutboxAction.REMOVE_PLAYBACK_ITEM -> null
             }
         }
+    }
 
     /**
      * Sends [plan], reporting 0..1. Throws when something did not arrive; what was sent stays,

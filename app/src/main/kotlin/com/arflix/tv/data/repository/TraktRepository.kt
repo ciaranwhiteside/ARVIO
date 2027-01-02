@@ -3317,7 +3317,8 @@ class TraktRepository @Inject constructor(
     /**
      * Takes over what home servers remember of this profile's viewing: titles finished there count
      * as watched, and what was left halfway goes into Continue Watching. Only kept on this device
-     * and in the profile's own cloud copy; trackers are not told of plays they did not see.
+     * and in the profile's own cloud copy; trackers are not told of plays they did not see,
+     * unless the user brings the history over (`TrackerHistoryImport`).
      * [isComplete] when every connected server answered. Returns whether anything changed.
      */
     suspend fun importHomeServerWatchState(state: HomeServerWatchState, isComplete: Boolean): Boolean {

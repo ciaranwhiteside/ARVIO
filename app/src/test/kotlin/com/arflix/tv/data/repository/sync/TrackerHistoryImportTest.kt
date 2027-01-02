@@ -141,6 +141,11 @@ class TrackerHistoryImportTest {
             TraktOutboxItem(action = TraktOutboxAction.MARK_EPISODE_WATCHED, tmdbId = 7, season = 1, episode = 1)
         )
         assertEquals(listOf(movie(1)), import.plan(SyncProvider.TRAKT)!!.watched)
+        coEvery { manager.connectedProvider(SyncProvider.MDBLIST) } returns remote
+        assertEquals(listOf(watched(7)), import.plan(SyncProvider.MDBLIST)!!.watched)
+        // Nothing sends the waiting marks then.
+        coEvery { manager.connectedProvider(SyncProvider.TRAKT) } returns null
+        assertEquals(listOf(movie(1), watched(7)), import.plan(SyncProvider.MDBLIST)!!.watched)
     }
 
     @Test fun withoutArvioHistoryThereIsNothingToOffer() = runTest {
