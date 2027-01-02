@@ -564,7 +564,8 @@ class TraktRepository @Inject constructor(
                 })
             }.ifEmpty { null }
         )
-        traktSession.authorized { auth -> traktApi.addToHistory(auth, clientId, "2", body) }
+        // A list sent twice would count every title as two plays.
+        traktSession.authorized { auth -> traktApi.addToHistory(auth, clientId, "2", body, com.arflix.tv.network.SendOnce) }
     }
 
     suspend fun getWatchedMovies(): Set<Int> {

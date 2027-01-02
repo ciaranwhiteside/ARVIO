@@ -9,6 +9,12 @@ import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.BufferedSink
 
+/** Tags a request that OkHttp must not send again by itself when the connection drops. */
+object SendOnce
+
+/** In the body when the protection in front of Trakt refused the request: Trakt never saw it. */
+internal const val TRAKT_BLOCKED = "trakt_upstream_blocked"
+
 /** An edge HTML denial is not an OAuth rejection. Never let it invalidate a saved token. */
 class TraktAvailabilityInterceptor : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
@@ -21,8 +27,7 @@ class TraktAvailabilityInterceptor : Interceptor {
                     header("trakt-api-version", "2")
                     Constants.TRAKT_CLIENT_ID.takeIf { it.isNotBlank() }?.let { header("trakt-api-key", it) }
                 }
-                // Trakt counts a title sent twice as two plays, and OkHttp sends again by itself when the connection drops.
-                if (original.method == "POST" && original.url.encodedPath == "/sync/history") post(original.body!!.oneShot())
+                if (original.tag(SendOnce::class.java) != null) original.body?.let { method(original.method, it.oneShot()) }
             }
             .build() else original
         val response = chain.proceed(request)
@@ -38,7 +43,7 @@ class TraktAvailabilityInterceptor : Interceptor {
             .removeHeader("Content-Encoding")
             .header("Content-Type", "application/json")
             .header("Cache-Control", "no-store")
-            .body("""{"error":"trakt_upstream_blocked"}""".toResponseBody("application/json".toMediaType()))
+            .body("""{"error":"$TRAKT_BLOCKED"}""".toResponseBody("application/json".toMediaType()))
             .build()
         response.close()
         return unavailable

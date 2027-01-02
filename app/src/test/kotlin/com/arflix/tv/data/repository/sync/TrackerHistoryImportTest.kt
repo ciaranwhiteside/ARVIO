@@ -178,12 +178,13 @@ class TrackerHistoryImportTest {
         assertEquals(0, offeredAfter(java.net.SocketTimeoutException()))
         assertEquals(0, offeredAfter(java.net.SocketException("Software caused connection abort")))
         assertEquals(0, offeredAfter(httpError(504)))
+        assertEquals("Blocked before Trakt", 2, offeredAfter(httpError(503, """{"error":"trakt_upstream_blocked"}""")))
         assertEquals("Refused, so none of it is there", 2, offeredAfter(httpError(429)))
         assertEquals(2, offeredAfter(java.net.UnknownHostException()))
         assertEquals("Never got through", 2, offeredAfter(java.net.SocketTimeoutException("failed to connect to api.trakt.tv")))
     }
 
-    private fun httpError(code: Int) = HttpException(Response.error<Any>(code, "".toResponseBody()))
+    private fun httpError(code: Int, body: String = "") = HttpException(Response.error<Any>(code, body.toResponseBody()))
 
     @Test fun historyGoesFirstThenPositionsOldestFirst() = runTest {
         coEvery { local.getLocalContinueWatchingSnapshot() } returns listOf(episode(8, 5 * hour), episode(9, 2 * hour))

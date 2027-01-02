@@ -12,6 +12,7 @@ import com.arflix.tv.data.repository.isHomeServerProgress
 import com.arflix.tv.data.repository.watchedAt
 import com.arflix.tv.data.repository.watchedTitle
 import com.arflix.tv.data.repository.wetrakr.WeTrakrError
+import com.arflix.tv.network.TRAKT_BLOCKED
 import com.arflix.tv.util.Constants
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
@@ -227,7 +228,8 @@ class TrackerHistoryImport @Inject constructor(
     private fun mayHaveArrived(e: Exception): Boolean =
         (e is IOException && e !is UnknownHostException && e !is SSLHandshakeException &&
             e.message?.startsWith("failed to connect", ignoreCase = true) != true) ||
-            (httpStatus(e) ?: 0) >= 500
+            ((httpStatus(e) ?: 0) >= 500 &&
+                (e as? HttpException)?.response()?.errorBody()?.string()?.contains(TRAKT_BLOCKED) != true)
 
     private fun httpStatus(e: Exception): Int? = (e as? HttpException)?.code() ?: (e as? WeTrakrError)?.status
 

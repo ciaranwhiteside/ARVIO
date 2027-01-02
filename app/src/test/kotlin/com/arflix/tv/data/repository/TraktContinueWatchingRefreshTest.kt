@@ -202,7 +202,7 @@ class TraktContinueWatchingRefreshTest {
 
     @Test fun importedHistoryIsSentWithoutADate() = runBlocking {
         val body = slot<TraktHistoryBody>()
-        coEvery { api.addToHistory(any(), any(), any(), capture(body)) } returns mockk(relaxed = true)
+        coEvery { api.addToHistory(any(), any(), any(), capture(body), com.arflix.tv.network.SendOnce) } returns mockk(relaxed = true)
         repository.addWatchHistory(listOf(
             WatchedTitle(MediaType.MOVIE, 5), WatchedTitle(MediaType.TV, 10, 1, 1),
             WatchedTitle(MediaType.TV, 10, 1, 2), WatchedTitle(MediaType.TV, 10, 2, 1)

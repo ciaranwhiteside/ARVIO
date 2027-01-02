@@ -69,7 +69,12 @@ class TraktAvailabilityInterceptorTest {
         }
     }
 
-    @Test fun historyIsNotSentAgainWhenTheConnectionDrops() {
+    @Test fun onlyATaggedRequestIsNotSentAgainWhenTheConnectionDrops() {
+        assertEquals(2, requestsWhenTheConnectionDrops(SendOnce))
+        assertEquals("Everything else is", 3, requestsWhenTheConnectionDrops(null))
+    }
+
+    private fun requestsWhenTheConnectionDrops(tag: SendOnce?): Int {
         val server = MockWebServer()
         // OkHttp only sends again on a connection that worked before.
         server.enqueue(MockResponse().setBody("{}"))
@@ -81,11 +86,11 @@ class TraktAvailabilityInterceptorTest {
                 .dns(object : Dns { override fun lookup(hostname: String) = listOf(InetAddress.getLoopbackAddress()) })
                 .addInterceptor(TraktAvailabilityInterceptor()).build()
             val request = Request.Builder().url("http://api.trakt.tv:${server.port}/sync/history")
-                .post("{}".toRequestBody("application/json".toMediaType())).build()
+                .post("{}".toRequestBody("application/json".toMediaType())).tag(SendOnce::class.java, tag).build()
             client.newCall(request).execute().close()
             val error = runCatching { client.newCall(request).execute().close() }.exceptionOrNull()
-            assertTrue("$error", error is IOException)
-            assertEquals(2, server.requestCount)
+            if (tag == null) assertNull(error) else assertTrue("$error", error is IOException)
+            return server.requestCount
         } finally {
             server.shutdown()
         }
