@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -67,7 +68,8 @@ internal fun TrackingIntegrationsPage(
         com.arflix.tv.data.repository.sync.TrackingReadMode
     ) -> Unit = { _, _ -> },
     onWriteTarget: (com.arflix.tv.data.repository.sync.SyncProvider, Boolean) -> Unit = { _, _ -> },
-    onForceSync: () -> Unit = {}
+    onForceSync: () -> Unit = {},
+    onTrackerImport: () -> Unit = {}
 ) {
     var showMdbListDisconnectConfirm by remember { mutableStateOf(false) }
     var showTraktDisconnectConfirm by remember { mutableStateOf(false) }
@@ -166,9 +168,22 @@ internal fun TrackingIntegrationsPage(
                 },
                 value = if (uiState.isSyncing) stringResource(R.string.settings_badge_syncing) else stringResource(R.string.settings_badge_sync),
                 isFocused = false,
-                showDivider = false,
+                showDivider = activeProviders.isNotEmpty(),
                 onClick = { if (!uiState.isSyncing) onForceSync() }
             )
+            if (activeProviders.isNotEmpty()) {
+                MobileSettingsRow(
+                    icon = Icons.Default.History,
+                    title = stringResource(R.string.tracker_import_row),
+                    subtitle = stringResource(
+                        if (uiState.isComparingTrackers) R.string.tracker_import_row_checking else R.string.tracker_import_row_desc
+                    ),
+                    value = stringResource(R.string.tracker_import_row_action),
+                    isFocused = false,
+                    showDivider = false,
+                    onClick = onTrackerImport
+                )
+            }
         }
 
         // Section 2: SERVICES

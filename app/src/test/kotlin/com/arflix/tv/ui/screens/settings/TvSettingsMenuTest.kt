@@ -45,9 +45,9 @@ class TvSettingsMenuTest {
         assertTrue(LINK_TELEGRAM_ROW in rows)
         assertTrue(LINK_USENET_ROW in rows)
 
-        // Accounts kept its rows, apart from Telegram and Usenet (11, 12); the profile picker joined it.
+        // Accounts kept its rows, apart from Telegram and Usenet (11, 12); the profile picker and the tracker import joined it.
         val account = listOf("accounts", UPDATES_SECTION, PRIVACY_SECTION).flatMap(::tvAccountRows)
-        assertEquals((0..22).toSet() - setOf(11, 12) + ACCOUNT_PROFILE_PICKER_ROW, account.toSet())
+        assertEquals((0..22).toSet() - setOf(11, 12) + ACCOUNT_PROFILE_PICKER_ROW + ACCOUNT_TRACKER_IMPORT_ROW, account.toSet())
         assertEquals(account.size, account.distinct().size)
     }
 

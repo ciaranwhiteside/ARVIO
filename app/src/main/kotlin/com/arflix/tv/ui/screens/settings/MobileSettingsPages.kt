@@ -264,7 +264,8 @@ internal fun MobileSettingsSubPage(
                     onWriteTarget = { provider, enabled ->
                         viewModel.setTrackingWriteTarget(provider, enabled)
                     },
-                    onForceSync = { viewModel.forceTraktSync() }
+                    onForceSync = { viewModel.forceTraktSync() },
+                    onTrackerImport = viewModel::openTrackerImport
                 )
             }
             "Privacy & Data" -> {

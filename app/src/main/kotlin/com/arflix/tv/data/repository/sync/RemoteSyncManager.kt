@@ -2,6 +2,10 @@ package com.arflix.tv.data.repository.sync
 
 import com.arflix.tv.data.model.MediaType
 import com.arflix.tv.data.repository.ContinueWatchingItem
+import com.arflix.tv.data.repository.PLAYBACK_REPORT_LAG_MS
+import com.arflix.tv.data.repository.isHomeServerProgress
+import com.arflix.tv.data.repository.watchedAt
+import com.arflix.tv.data.repository.watchedTitle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -41,6 +45,41 @@ class RemoteSyncManager @Inject constructor(
     /** The connected providers Continue Watching is read from. */
     suspend fun continueWatchingProviders(): Set<SyncProvider> =
         connected(store.readProviders(TrackingFeature.CONTINUE_WATCHING)).mapTo(mutableSetOf()) { it.provider }
+
+    /** [provider] itself, for a read or write the user asked for on exactly that account; null when not connected. */
+    suspend fun connectedProvider(provider: SyncProvider): RemoteSyncProvider? = connected(setOf(provider)).firstOrNull()
+
+    /**
+     * The titles whose newest entry in [localItems] was played here after the tracker had it as
+     * watched: a rewatch, in the middle of an episode or about to go on with the next one. The
+     * tracker leaves these out because they are watched, so Home keeps the entry of this device.
+     * Titles that [remoteItems] already has at the same place need no looking up.
+     */
+    suspend fun titlesRewatchedHere(
+        localItems: List<ContinueWatchingItem>,
+        remoteItems: List<ContinueWatchingItem>
+    ): Set<Pair<MediaType, Int>> {
+        val listed = remoteItems.mapTo(hashSetOf()) { it.watchedTitle() }
+        val newest = localItems
+            .filter { it.id > 0 && it.addonNativeId.isNullOrBlank() }
+            .groupBy { it.mediaType to it.id }
+            .mapNotNull { (_, entries) -> entries.maxByOrNull { it.updatedAtMs } }
+            .filterNot { it.isHomeServerProgress || it.watchedTitle() in listed }
+        if (newest.isEmpty()) return emptySet()
+        val histories = connected(store.readProviders(TrackingFeature.CONTINUE_WATCHING)).map { provider ->
+            try {
+                provider.getWatchDates()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                emptyMap()
+            }
+        }
+        return newest.filter { item ->
+            val watchedAt = histories.mapNotNull { it.watchedAt(item.watchedTitle()) }.maxOrNull()
+            watchedAt != null && item.updatedAtMs > watchedAt + PLAYBACK_REPORT_LAG_MS
+        }.mapTo(mutableSetOf()) { it.mediaType to it.id }
+    }
 
     /** The provider explicitly selected for this profile (may be NONE). */
     suspend fun selectedProvider(): SyncProvider = store.getProvider()

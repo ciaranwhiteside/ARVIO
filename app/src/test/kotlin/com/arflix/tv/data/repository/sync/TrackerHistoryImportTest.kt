@@ -1,0 +1,130 @@
+package com.arflix.tv.data.repository.sync
+
+import com.arflix.tv.data.model.MediaType
+import com.arflix.tv.data.repository.ContinueWatchingItem
+import com.arflix.tv.data.repository.ProfileManager
+import com.arflix.tv.data.repository.TraktRepository
+import com.arflix.tv.data.repository.WatchedTitle
+import io.mockk.coEvery
+import io.mockk.coVerify
+import io.mockk.coVerifyOrder
+import io.mockk.every
+import io.mockk.mockk
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import org.junit.Before
+import org.junit.Test
+
+class TrackerHistoryImportTest {
+    private val hour = 3_600_000L
+    private val manager = mockk<RemoteSyncManager>()
+    private val remote = mockk<RemoteSyncProvider>(relaxed = true)
+    private val local = mockk<TraktRepository>(relaxed = true)
+    private val profiles = mockk<ProfileManager>()
+    private val import = TrackerHistoryImport(manager, local, profiles)
+
+    private fun episode(id: Int, at: Long, progress: Int = 40) = ContinueWatchingItem(
+        id = id, title = "Show $id", mediaType = MediaType.TV, progress = progress, season = 1, episode = 1, updatedAtMs = at)
+    private fun watched(id: Int) = WatchedTitle(MediaType.TV, id, 1, 1)
+    private fun movie(id: Int) = WatchedTitle(MediaType.MOVIE, id)
+
+    private fun plan(
+        progress: List<ContinueWatchingItem> = emptyList(), seen: Set<WatchedTitle> = emptySet(),
+        remoteProgress: List<ContinueWatchingItem> = emptyList(), remoteSeen: Map<WatchedTitle, Long> = emptyMap()
+    ) = planTrackerImport(SyncProvider.TRAKT, "p", progress, seen, remoteProgress, remoteSeen)
+
+    @Before fun setUp() {
+        every { profiles.getProfileIdSync() } returns "p"
+        coEvery { manager.connectedProvider(SyncProvider.TRAKT) } returns remote
+        coEvery { local.filterDismissedContinueWatchingItems(any()) } answers { firstArg() }
+        coEvery { local.getLocalContinueWatchingSnapshot() } returns emptyList()
+        coEvery { local.getLocalWatchedSnapshot() } returns (setOf(1, 2) to setOf("show_tmdb:7:1:1"))
+        coEvery { remote.getContinueWatching(any()) } returns emptyList()
+        coEvery { remote.getWatchDates(any()) } returns mapOf(movie(2) to hour)
+    }
+
+    @Test fun onlyWhatTheTrackerMissesIsAdded() {
+        val result = plan(
+            seen = setOf(movie(1), movie(2), watched(3), watched(4)),
+            // 2 has no date; 4 is a show the tracker lists as completed without its episodes.
+            remoteSeen = mapOf(movie(2) to 0L, WatchedTitle(MediaType.TV, 4) to hour)
+        )
+        assertEquals(listOf(movie(1), watched(3)), result.watched)
+        assertEquals(1, result.movieCount)
+        assertEquals(1, result.episodeCount)
+    }
+
+    @Test fun aRewatchIsBroughtAlongAndMarkedAsOne() {
+        val result = plan(listOf(episode(1, 5 * hour), episode(2, 6 * hour)), remoteSeen = mapOf(watched(1) to hour))
+        assertEquals(listOf(2, 1), result.inProgress.map { it.id })
+        assertEquals(setOf(watched(1)), result.rewatches)
+    }
+
+    @Test fun theNewerSideWins() {
+        val mine = listOf(episode(1, 5 * hour), episode(2, 5 * hour), episode(3, 5 * hour))
+        val result = plan(
+            mine, remoteSeen = mapOf(watched(1) to 6 * hour),
+            remoteProgress = listOf(episode(2, 6 * hour), episode(3, hour))
+        )
+        assertEquals(listOf(3), result.inProgress.map { it.id })
+    }
+
+    @Test fun finishedUntouchedAndNextEpisodesAreNotPositions() {
+        val result = plan(listOf(
+            episode(1, hour, progress = 97), episode(2, hour, progress = 0), episode(3, hour).copy(isUpNext = true)
+        ))
+        assertTrue(result.isEmpty)
+    }
+
+    @Test fun anUnreadableHistoryOffersNothing() = runTest {
+        coEvery { remote.getWatchDates(any()) } throws java.io.IOException("offline")
+        try {
+            import.plan(SyncProvider.TRAKT)
+            fail("A plan from half a history adds plays twice")
+        } catch (_: java.io.IOException) { }
+    }
+
+    @Test fun historyGoesFirstThenPositionsOldestFirst() = runTest {
+        coEvery { local.getLocalContinueWatchingSnapshot() } returns listOf(episode(8, 5 * hour), episode(9, 2 * hour))
+        val progress = mutableListOf<Float>()
+        import.send(import.plan(SyncProvider.TRAKT)!!) { progress += it }
+        coVerifyOrder {
+            remote.addWatchHistory(listOf(movie(1), watched(7)))
+            remote.saveResumePoint(match { it.id == 9 }, 40f)
+            remote.saveResumePoint(match { it.id == 8 }, 40f)
+        }
+        assertEquals(1f, progress.last())
+    }
+
+    @Test fun aSecondImportDoesNotAddTheSameTitlesAgain() = runTest {
+        // The tracker still answers as before the import.
+        import.send(import.plan(SyncProvider.TRAKT)!!) { }
+        assertTrue(import.plan(SyncProvider.TRAKT)!!.isEmpty)
+        import.onConnected(SyncProvider.TRAKT)
+        assertEquals(2, import.plan(SyncProvider.TRAKT)!!.watched.size)
+    }
+
+    @Test fun aFailedPositionEndsTheImportAsFailedAndKeepsWhatArrived() = runTest {
+        coEvery { local.getLocalContinueWatchingSnapshot() } returns listOf(episode(8, 5 * hour))
+        coEvery { remote.saveResumePoint(any(), any()) } throws java.io.IOException("offline")
+        try {
+            import.send(import.plan(SyncProvider.TRAKT)!!) { }
+            fail("The screen would say that all arrived")
+        } catch (_: java.io.IOException) { }
+        val rest = import.plan(SyncProvider.TRAKT)!!
+        assertTrue(rest.watched.isEmpty())
+        assertEquals(listOf(8), rest.inProgress.map { it.id })
+    }
+
+    @Test fun aProfileSwitchStopsTheImport() = runTest {
+        val plan = import.plan(SyncProvider.TRAKT)!!
+        every { profiles.getProfileIdSync() } returns "other"
+        try {
+            import.send(plan) { }
+            fail("The write would reach the account of the other profile")
+        } catch (_: IllegalStateException) { }
+        coVerify(exactly = 0) { remote.addWatchHistory(any()) }
+    }
+}

@@ -5483,7 +5483,8 @@ class HomeViewModel @Inject constructor(
                 remoteItems = remoteItems,
                 localItems = localItems,
                 historyItems = historyItems,
-                untrackedTitles = titlesTheTrackerCannotRecord(remoteItems, localItems + historyItems)
+                untrackedTitles = titlesTheTrackerCannotRecord(remoteItems, localItems + historyItems),
+                rewatchedTitles = remoteSyncManager.titlesRewatchedHere(localItems + historyItems, remoteItems)
             )
         } else {
             val historyItems = loadContinueWatchingFromHistoryStable()

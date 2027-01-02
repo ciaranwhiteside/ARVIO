@@ -4,6 +4,7 @@ import com.arflix.tv.data.model.MediaType
 import com.arflix.tv.data.repository.ContinueWatchingItem
 import com.arflix.tv.data.repository.MdbListRepository
 import com.arflix.tv.data.repository.TraktRepository
+import com.arflix.tv.data.repository.WatchedTitle
 import javax.inject.Inject
 import javax.inject.Provider
 import javax.inject.Singleton
@@ -39,6 +40,9 @@ class MdbListRemoteProvider @Inject constructor(
         mediaType: MediaType, tmdbId: Int, progress: Float, season: Int?, episode: Int?, isAnime: Boolean
     ) = repository.scrobble("pause", mediaType, tmdbId, progress, season, episode)
 
+    override suspend fun saveResumePoint(item: ContinueWatchingItem, progress: Float) =
+        repository.scrobble("pause", item.mediaType, item.id, progress, item.season, item.episode, throwOnFailure = true)
+
     override suspend fun scrobbleProgress(
         mediaType: MediaType, tmdbId: Int, progress: Float, season: Int?, episode: Int?, isAnime: Boolean
     ) =
@@ -57,6 +61,10 @@ class MdbListRemoteProvider @Inject constructor(
     override suspend fun getWatchedMovies(): Set<Int> = repository.getWatchedMovies()
 
     override suspend fun getWatchedEpisodes(): Set<String> = repository.getWatchedEpisodes()
+
+    override suspend fun getWatchDates(forceRefresh: Boolean): Map<WatchedTitle, Long> = repository.getWatchDates()
+
+    override suspend fun addWatchHistory(titles: List<WatchedTitle>) = repository.addWatchHistory(titles)
 
     // Paused sessions plus the next episode of shows in progress. Reading only the paused
     // sessions here left MDBList profiles without next-episode cards: a finished episode's show

@@ -1395,6 +1395,7 @@ fun SettingsScreen(
                                                 }
                                                 14 -> viewModel.forceCloudSyncNow()
                                                 15 -> viewModel.forceTraktSync()
+                                                ACCOUNT_TRACKER_IMPORT_ROW -> viewModel.openTrackerImport()
                                                 16 -> {
                                                     val status = uiState.updateStatus
                                                     when {
@@ -1948,6 +1949,7 @@ fun SettingsScreen(
                             onTrackingWriteTarget = viewModel::setTrackingWriteTarget,
                             onForceCloudSync = { viewModel.forceCloudSyncNow() },
                             onForceTraktSync = { viewModel.forceTraktSync() },
+                            onTrackerImport = viewModel::openTrackerImport,
                             onSwitchProfile = onSwitchProfile,
                             onCheckUpdates = { viewModel.checkForAppUpdates(force = true, showNoUpdateFeedback = true) },
                             onInstallUpdate = { viewModel.installAppUpdateOrRequestPermission() },
@@ -2464,6 +2466,22 @@ fun SettingsScreen(
                 outcome = uiState.traktAuthOutcome,
                 onRetry = { viewModel.startTraktAuth() },
                 onDismiss = { viewModel.cancelTraktAuth() }
+            )
+        }
+
+        // The activation dialog stays a moment to report its success; this one follows it.
+        uiState.trackerImport?.takeIf { uiState.traktCode == null && uiState.weTrakrCode == null }?.let { state ->
+            TrackerImportDialog(
+                state = state,
+                username = when (state.plan.provider) {
+                    com.arflix.tv.data.repository.sync.SyncProvider.TRAKT -> uiState.traktUsername
+                    com.arflix.tv.data.repository.sync.SyncProvider.MDBLIST -> uiState.mdbListUsername
+                    com.arflix.tv.data.repository.sync.SyncProvider.SIMKL -> uiState.simklUsername
+                    else -> null
+                },
+                onSend = viewModel::sendTrackerImport,
+                onRetry = viewModel::retryTrackerImport,
+                onDismiss = viewModel::dismissTrackerImport
             )
         }
 

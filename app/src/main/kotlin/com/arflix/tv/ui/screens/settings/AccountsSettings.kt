@@ -147,6 +147,7 @@ internal fun AccountsSettings(
     onDisconnectTrakt: () -> Unit,
     onForceCloudSync: () -> Unit,
     onForceTraktSync: () -> Unit = {},
+    onTrackerImport: () -> Unit = {},
     onSwitchProfile: () -> Unit,
     onCheckUpdates: () -> Unit,
     onInstallUpdate: () -> Unit,
@@ -395,6 +396,18 @@ internal fun AccountsSettings(
                             actionLabel = if (trackingUiState.isSyncing) stringResource(R.string.settings_badge_syncing) else stringResource(R.string.settings_badge_sync),
                             isFocused = focusedIndex == index,
                             onClick = { if (!trackingUiState.isSyncing) onForceTraktSync() },
+                            modifier = Modifier.settingsFocusSlot(index)
+                        )
+                    }
+                    ACCOUNT_TRACKER_IMPORT_ROW -> {
+                        SettingsActionRow(
+                            title = stringResource(R.string.tracker_import_row),
+                            description = stringResource(
+                                if (trackingUiState.isComparingTrackers) R.string.tracker_import_row_checking else R.string.tracker_import_row_desc
+                            ),
+                            actionLabel = stringResource(R.string.tracker_import_row_action),
+                            isFocused = focusedIndex == index,
+                            onClick = onTrackerImport,
                             modifier = Modifier.settingsFocusSlot(index)
                         )
                     }

@@ -180,13 +180,18 @@ data class SimklMovieRef(
     @SerializedName("year") val year: Int? = null,
     @SerializedName("ids") val ids: SimklIds,
     @SerializedName("runtime") val runtime: Int? = null,
-    @SerializedName("poster") val poster: String? = null
+    @SerializedName("poster") val poster: String? = null,
+    @SerializedName("watched_at") val watchedAt: String? = null
 )
+
+/** For `watched_at`: watched, but not known when. Simkl takes the time of the request without it. */
+const val SIMKL_UNKNOWN_DATE = "1970-01-01T00:00:01Z"
 
 data class SimklEpisodeRef(
     @SerializedName("season") val season: Int? = null,
     @SerializedName(value = "number", alternate = ["episode"]) val number: Int? = null,
-    @SerializedName("ids") val ids: SimklIds? = null
+    @SerializedName("ids") val ids: SimklIds? = null,
+    @SerializedName("watched_at") val watchedAt: String? = null
 )
 
 data class SimklShowRef(

@@ -3,6 +3,7 @@ package com.arflix.tv.data.repository.sync
 import com.arflix.tv.data.model.MediaType
 import com.arflix.tv.data.repository.ContinueWatchingItem
 import com.arflix.tv.data.repository.TraktRepository
+import com.arflix.tv.data.repository.WatchedTitle
 import com.arflix.tv.data.repository.simkl.SimklAuthManager
 import com.arflix.tv.data.repository.simkl.SimklScrobbler
 import com.arflix.tv.data.repository.simkl.SimklSyncService
@@ -86,6 +87,10 @@ class SimklRemoteProvider @Inject constructor(
     override suspend fun getWatchedMovies(): Set<Int> = syncService.getWatchedMovies()
 
     override suspend fun getWatchedEpisodes(): Set<String> = syncService.getWatchedEpisodes()
+
+    override suspend fun getWatchDates(forceRefresh: Boolean): Map<WatchedTitle, Long> = syncService.getWatchDates(forceRefresh)
+
+    override suspend fun addWatchHistory(titles: List<WatchedTitle>) = syncService.addWatchHistory(titles)
 
     override suspend fun getContinueWatching(forceRefresh: Boolean): List<ContinueWatchingItem> {
         val (movies, episodes) = traktRepository.getLocalWatchedSnapshot()

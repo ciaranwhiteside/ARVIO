@@ -15,11 +15,34 @@ internal fun isRewatchInProgress(watchedAtMs: Long?, pausedAtMs: Long, progress:
     watchedAtMs != null && watchedAtMs > 0L && pausedAtMs > watchedAtMs &&
         progress in Constants.MIN_PROGRESS_THRESHOLD until Constants.WATCHED_THRESHOLD
 
+/** A movie, or one episode of a show. */
+data class WatchedTitle(val mediaType: MediaType, val id: Int, val season: Int? = null, val episode: Int? = null)
+
+internal fun ContinueWatchingItem.watchedTitle(): WatchedTitle =
+    if (mediaType == MediaType.MOVIE) WatchedTitle(mediaType, id) else WatchedTitle(mediaType, id, season, episode)
+
+/** The title a stored episode key ("show_tmdb:1399:1:4") stands for; null for any other kind of key. */
+internal fun watchedEpisodeTitle(key: String): WatchedTitle? {
+    val parts = key.split(':')
+    if (parts.size != 4 || parts[0] != "show_tmdb") return null
+    val (id, season, episode) = parts.drop(1).map { it.toIntOrNull() ?: return null }
+    return WatchedTitle(MediaType.TV, id, season, episode).takeIf { id > 0 && season >= 0 && episode > 0 }
+}
+
+/** The episodes of this list by show id, then season. */
+internal fun List<WatchedTitle>.episodesByShow(): Map<Int, Map<Int, List<Int>>> =
+    filter { it.season != null && it.episode != null }.groupBy { it.id }
+        .mapValues { (_, show) -> show.groupBy({ it.season!! }, { it.episode!! }) }
+
+/** When [title] was last watched (0 without a date), null when it was not. A show key stands for all its episodes. */
+internal fun Map<WatchedTitle, Long>.watchedAt(title: WatchedTitle): Long? =
+    this[title] ?: this[title.copy(season = null, episode = null)]
+
 /** Kept where the source goes: these entries were watched on the server itself, not played by ARVIO. */
 private const val HOME_SERVER_PROGRESS_KEY = "home_server_progress"
 
 /** Says nothing new about an entry of this device when it is this little later: ARVIO reports its own plays. */
-private const val HOME_SERVER_LAG_MS = 2 * 60_000L
+internal const val PLAYBACK_REPORT_LAG_MS = 2 * 60_000L
 
 /** An entry that mirrors what a home server remembers, see `HomeServerWatchSync`. */
 internal val ContinueWatchingItem.isHomeServerProgress: Boolean get() = streamKey == HOME_SERVER_PROGRESS_KEY
@@ -63,12 +86,15 @@ internal object ContinueWatchingMerge {
      * [untrackedTitles] are titles the tracker has no record of at all (see
      * `TraktRepository.titlesUnknownToTrakt`): it accepts no progress for them and will never
      * list them, so this device's saved progress is kept for them like for IPTV VOD.
+     * [rewatchedTitles] were started again here after the tracker had them as watched (see
+     * `RemoteSyncManager.titlesRewatchedHere`): it does not list those either.
      */
     fun merge(
         remoteItems: List<ContinueWatchingItem>,
         localItems: List<ContinueWatchingItem>,
         historyItems: List<ContinueWatchingItem> = emptyList(),
-        untrackedTitles: Set<Pair<MediaType, Int>> = emptySet()
+        untrackedTitles: Set<Pair<MediaType, Int>> = emptySet(),
+        rewatchedTitles: Set<Pair<MediaType, Int>> = emptySet()
     ): List<ContinueWatchingItem> {
         val freshestLocal = (localItems + historyItems)
             .groupBy { it.exactKey() }
@@ -105,10 +131,18 @@ internal object ContinueWatchingMerge {
         // know. Keep these saved sessions, but never replace a tracker's next-episode pointer
         // with an older episode.
         val remoteShows = remoteItems.mapTo(hashSetOf()) { it.showKey() }
-        val localVod = freshestLocal.values.groupBy { it.showKey() }.values
+        val newestLocal = freshestLocal.values.groupBy { it.showKey() }.values
             .map { it.maxWithOrNull(localRecency)!! }
+        fun unfinished(item: ContinueWatchingItem) =
+            item.progress < Constants.WATCHED_THRESHOLD &&
+                (item.durationSeconds <= 0L ||
+                    item.resumePositionSeconds.toDouble() / item.durationSeconds < Constants.WATCHED_THRESHOLD / 100.0)
+        fun started(item: ContinueWatchingItem) =
+            item.progress >= Constants.MIN_PROGRESS_THRESHOLD || item.resumePositionSeconds >= 60L
+        val localVod = newestLocal
             .filter { item ->
-                val untracked = (item.mediaType to item.id) in untrackedTitles
+                val title = item.mediaType to item.id
+                val untracked = title in untrackedTitles || title in rewatchedTitles
                 val addonNative = !item.addonNativeId.isNullOrBlank()
                 // A tracker does not hear of what was watched on the server itself.
                 val onServer = item.isHomeServerProgress
@@ -119,22 +153,23 @@ internal object ContinueWatchingMerge {
                         streamAddonId = item.streamAddonId, title = item.title,
                         isAddonNative = !item.addonNativeId.isNullOrBlank()
                     ) &&
-                    item.progress < Constants.WATCHED_THRESHOLD &&
-                    (item.durationSeconds <= 0L ||
-                        item.resumePositionSeconds.toDouble() / item.durationSeconds < Constants.WATCHED_THRESHOLD / 100.0) &&
-                    (item.progress >= Constants.MIN_PROGRESS_THRESHOLD || item.resumePositionSeconds >= 60L ||
-                        (item.isUpNext && (addonNative || untracked || onServer)))
+                    unfinished(item) && (started(item) || (item.isUpNext && (addonNative || untracked || onServer)))
             }
-        // Watched further on the server than the tracker knows: that episode is where they are.
-        val aheadOnServer = freshestLocal.values
+        // Watched further on the server than the tracker knows, or an earlier episode watched again
+        // here while the tracker points at the next new one: that episode is where they are.
+        val rewatchedHere = newestLocal.filter {
+            (it.mediaType to it.id) in rewatchedTitles && unfinished(it) && (started(it) || it.isUpNext)
+        }
+        val aheadOfTracker = (freshestLocal.values.filter { it.isHomeServerProgress } + rewatchedHere)
             .filter { item ->
-                item.isHomeServerProgress && item.showKey() in remoteShows && remoteItems.none { remote ->
+                item.showKey() in remoteShows && remoteItems.none { remote ->
                     remote.showKey() == item.showKey() &&
-                        (remote.exactKey() == item.exactKey() || remote.updatedAtMs + HOME_SERVER_LAG_MS >= item.updatedAtMs)
+                        (remote.exactKey() == item.exactKey() || remote.updatedAtMs + PLAYBACK_REPORT_LAG_MS >= item.updatedAtMs)
                 }
             }
+            .sortedBy { it.updatedAtMs }
             .associateBy { it.showKey() }
-        return (mergedRemote.filterNot { it.showKey() in aheadOnServer } + aheadOnServer.values + localVod)
+        return (mergedRemote.filterNot { it.showKey() in aheadOfTracker } + aheadOfTracker.values + localVod)
             .sortedByDescending { it.updatedAtMs }
     }
 
@@ -160,7 +195,7 @@ internal object ContinueWatchingMerge {
             val existing = merged[item.showKey()]
             if (existing == null || existing.isHomeServerProgress) {
                 merged[item.showKey()] = if (existing?.exactKey() == item.exactKey()) mergeVisuals(item, existing) else item
-            } else if (item.updatedAtMs > existing.updatedAtMs + HOME_SERVER_LAG_MS) {
+            } else if (item.updatedAtMs > existing.updatedAtMs + PLAYBACK_REPORT_LAG_MS) {
                 merged[item.showKey()] = if (existing.exactKey() != item.exactKey()) item else mergeVisuals(
                     // Resuming goes on with the source it was started with here.
                     preferred = item.copy(
@@ -175,8 +210,6 @@ internal object ContinueWatchingMerge {
         if (merged.values.toList() == local) return local
         return merged.values.sortedByDescending { it.updatedAtMs }.take(Constants.MAX_CONTINUE_WATCHING)
     }
-
-    data class WatchedTitle(val mediaType: MediaType, val id: Int, val season: Int?, val episode: Int?)
 
     /**
      * The row Home paints at startup. [savedRow] is the row it last showed, written to disk at

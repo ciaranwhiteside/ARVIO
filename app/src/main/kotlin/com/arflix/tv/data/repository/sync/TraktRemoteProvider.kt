@@ -3,6 +3,7 @@ package com.arflix.tv.data.repository.sync
 import com.arflix.tv.data.model.MediaType
 import com.arflix.tv.data.repository.ContinueWatchingItem
 import com.arflix.tv.data.repository.TraktRepository
+import com.arflix.tv.data.repository.WatchedTitle
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -58,6 +59,12 @@ class TraktRemoteProvider @Inject constructor(
         traktRepository.scrobblePauseImmediate(mediaType, tmdbId, progress, season, episode)
     }
 
+    override suspend fun saveResumePoint(item: ContinueWatchingItem, progress: Float) {
+        checkNotNull(traktRepository.scrobblePauseImmediate(item.mediaType, item.id, progress, item.season, item.episode)) {
+            "Trakt did not take the position"
+        }
+    }
+
     override suspend fun scrobbleProgress(
         mediaType: MediaType,
         tmdbId: Int,
@@ -86,6 +93,10 @@ class TraktRemoteProvider @Inject constructor(
     override suspend fun getWatchedMovies(): Set<Int> = traktRepository.getWatchedMovies()
 
     override suspend fun getWatchedEpisodes(): Set<String> = traktRepository.getWatchedEpisodes()
+
+    override suspend fun getWatchDates(forceRefresh: Boolean): Map<WatchedTitle, Long> = traktRepository.getWatchDates(forceRefresh)
+
+    override suspend fun addWatchHistory(titles: List<WatchedTitle>) = traktRepository.addWatchHistory(titles)
 
     override suspend fun getContinueWatching(forceRefresh: Boolean): List<ContinueWatchingItem> =
         traktRepository.getContinueWatching(forceRefresh)

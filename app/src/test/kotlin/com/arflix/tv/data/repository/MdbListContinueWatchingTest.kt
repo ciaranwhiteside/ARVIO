@@ -61,6 +61,16 @@ class MdbListContinueWatchingTest {
         assertEquals(mapOf(9 to java.time.Instant.parse("2026-09-02T00:00:00Z").toEpochMilli()), repository.getMovieWatchDates())
     }
 
+    @Test fun `the last date an episode was watched is kept with the history`() = runTest {
+        fun row(date: String) = MdbWatchedEpisodeRow(date, MdbEpisodeInfo(season = 1, number = 2, show = MdbShowInfo("Show", 2026, MdbIds(tmdb = 7))))
+        coEvery { api.getWatched(any(), any(), any(), any(), any()) } returns
+            MdbWatchedResponse(episodes = listOf(row("2026-09-02T00:00:00Z"), row("2026-09-01T00:00:00Z")))
+        assertEquals(
+            mapOf(WatchedTitle(com.arflix.tv.data.model.MediaType.TV, 7, 1, 2) to java.time.Instant.parse("2026-09-02T00:00:00Z").toEpochMilli()),
+            repository.getWatchDates()
+        )
+    }
+
     @Test fun `paused sessions never come from the HTTP cache`() = runTest {
         repository.getContinueWatching()
         coVerify { api.getPlayback(null, "key", "no-cache") }

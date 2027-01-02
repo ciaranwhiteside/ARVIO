@@ -1,6 +1,7 @@
 package com.arflix.tv.data.repository.wetrakr
 
 import com.arflix.tv.data.model.MediaType
+import com.arflix.tv.data.repository.WatchedTitle
 import com.google.gson.JsonParser
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -44,6 +45,26 @@ class WeTrakrRemoteProviderTest {
             row("""{"ids":{"tmdb":3},"next_watching_episode":{"season_number":2,"number":1,"air_date":"2099-01-01"}}"""))
         val result = provider.getContinueWatching(true)
         assertEquals(1, result.size); assertEquals(3, result.single().episode); assertTrue(result.single().isUpNext)
+    }
+    @Test fun anEpisodeStartedAgainAfterItWasWatchedComesBack() = runBlocking {
+        every { api.profileId() } returns "profile"
+        coEvery { api.list(any(), any(), any(), "profile") } returns emptyList()
+        coEvery { api.list("watched", "episodes", any(), "profile") } returns listOf(
+            row("""{"show":{"ids":{"tmdb":1396}},"season_number":1,"number":2,"tracked_at":"2026-09-01T10:00:00Z"}"""))
+        coEvery { api.list("playing", "all", any(), "profile") } returns listOf(
+            row("""{"type":"episode","show":{"ids":{"tmdb":1396},"title":"Example"},"season_number":1,"number":2,"playback":{"progress_percent":30,"tracked_at":"2026-09-05T10:00:00Z"}}"""))
+        assertEquals(2, provider.getContinueWatching(true).single().episode)
+    }
+    @Test fun importedHistoryGroupsEpisodesAndSkipsTitlesWeTrakrDoesNotKnow() = runBlocking {
+        val body = row(com.google.gson.Gson().toJson(weTrakrHistoryBody(listOf(WatchedTitle(MediaType.MOVIE, 5),
+            WatchedTitle(MediaType.TV, 1396, 1, 1), WatchedTitle(MediaType.TV, 1396, 1, 2)))))
+        assertEquals(1, body.getAsJsonArray("movies").size())
+        val season = body.getAsJsonArray("shows").single().asJsonObject.getAsJsonArray("seasons").single().asJsonObject
+        assertEquals(listOf(1, 2), season.getAsJsonArray("episodes").map { it.asJsonObject.int("number") })
+        assertFalse(body.get("allow_rewatch").asBoolean)
+        coEvery { api.request("/sync/tracking", "POST", any(), any()) } returns
+            (row("""{"notFound":{"movies":[{"ids":{"tmdb":5}}]}}""") to emptyMap())
+        provider.addWatchHistory(listOf(WatchedTitle(MediaType.MOVIE, 5)))
     }
     @Test fun cancellationSpecifiesTheTitleAndNeverClearsAnotherPlaybackSession() = runBlocking {
         coEvery { api.request(any(), any(), any(), any()) } returns (row("""{"action":"cancel"}""") to emptyMap())

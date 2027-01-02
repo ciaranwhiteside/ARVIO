@@ -1,7 +1,10 @@
 package com.arflix.tv.data.repository.simkl
 
 import com.arflix.tv.data.api.*
+import com.arflix.tv.data.model.MediaType
+import com.arflix.tv.data.repository.WatchedTitle
 import com.arflix.tv.data.repository.sync.SyncProviderStore
+import com.arflix.tv.data.repository.watchedAt
 import com.google.gson.JsonParser
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -39,6 +42,22 @@ class SimklContinueWatchingTest {
         coEvery { api.getPlayback(any(), any()) } returns listOf(SimklPlaybackItem(
             progress = 40f, pausedAt = at, show = SimklShowRef(ids = SimklIds(tmdb = 200)),
             episode = SimklPlaybackEpisode(season = 1, number = episode)))
+    }
+
+    @Test fun watchDatesCoverACompletedShowWithoutItsEpisodes() = runBlocking {
+        library(status = "completed", next = null, episodes = emptyList())
+        assertEquals(java.time.Instant.parse(watchedAt).toEpochMilli(),
+            sync.getWatchDates(true).watchedAt(WatchedTitle(MediaType.TV, 200, 1, 4)))
+    }
+
+    @Test fun importedHistoryIsSentWithSimklsUnknownDate() = runBlocking {
+        val body = io.mockk.slot<SimklSyncHistoryBody>()
+        coEvery { api.addToHistory(any(), any(), capture(body)) } returns retrofit2.Response.success(null)
+        sync.addWatchHistory(listOf(WatchedTitle(MediaType.MOVIE, 5), WatchedTitle(MediaType.TV, 200, 1, 2)))
+        assertEquals("1970-01-01T00:00:01Z", body.captured.movies!!.single().watchedAt)
+        val episode = body.captured.shows!!.single().seasons!!.single().episodes!!.single()
+        assertEquals(2, episode.number)
+        assertEquals("1970-01-01T00:00:01Z", episode.watchedAt)
     }
 
     @Test fun importedPauseWithoutRuntimeGetsAPlayableResumePosition() = runBlocking {
