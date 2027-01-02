@@ -8,7 +8,6 @@ import com.arflix.tv.data.repository.TraktRepository
 import com.arflix.tv.data.repository.WatchedTitle
 import com.arflix.tv.data.repository.isHomeServerProgress
 import com.arflix.tv.data.repository.watchedAt
-import com.arflix.tv.data.repository.watchedEpisodeTitle
 import com.arflix.tv.data.repository.watchedTitle
 import com.arflix.tv.data.repository.wetrakr.WeTrakrError
 import com.arflix.tv.util.Constants
@@ -56,7 +55,7 @@ internal fun planTrackerImport(
         item.id > 0 && item.addonNativeId.isNullOrBlank() && !item.isHomeServerProgress && !item.isUpNext &&
             (item.mediaType == MediaType.MOVIE || (item.season != null && item.episode != null)) &&
             (item.progress >= Constants.MIN_PROGRESS_THRESHOLD || item.resumePositionSeconds >= 60L) &&
-            progress > 0f && progress < Constants.WATCHED_THRESHOLD &&
+            progress >= 1f && progress < Constants.WATCHED_THRESHOLD &&
             // Trackers report a few moments late what was played here.
             item.updatedAtMs > (remoteWatched.watchedAt(item.watchedTitle()) ?: 0L) + PLAYBACK_REPORT_LAG_MS &&
             item.updatedAtMs > (remotePausedAt[item.mediaType to item.id] ?: 0L) + PLAYBACK_REPORT_LAG_MS
@@ -64,13 +63,21 @@ internal fun planTrackerImport(
         // shortcut: Simkl takes one position every 20 seconds, so this is over a minute of waiting; the
         // next import offers the rest. Lift it when an import can go on in the background.
         .take(if (provider == SyncProvider.SIMKL) 5 else Int.MAX_VALUE)
+    // These two may take today as the date, which is later than a rewatch that is going on: the
+    // tracker would call it finished. Such a title waits for an import after the rewatch.
+    val heldBack = if (provider == SyncProvider.MDBLIST || provider == SyncProvider.WETRAKR) {
+        localProgress.filter { it.progress < Constants.WATCHED_THRESHOLD && it.watchedTitle() in localWatched }
+            .mapTo(hashSetOf()) { it.mediaType to it.id }
+    } else {
+        emptySet()
+    }
     return TrackerImportPlan(
         provider = provider,
         profileId = profileId,
         inProgress = inProgress,
         rewatches = inProgress.map { it.watchedTitle() }
             .filterTo(mutableSetOf()) { it in localWatched || remoteWatched.watchedAt(it) != null },
-        watched = localWatched.filter { remoteWatched.watchedAt(it) == null }
+        watched = localWatched.filter { (it.mediaType to it.id) !in heldBack && remoteWatched.watchedAt(it) == null }
             .sortedWith(compareBy({ it.mediaType }, { it.id }, { it.season }, { it.episode }))
     )
 }
@@ -105,11 +112,7 @@ class TrackerHistoryImport @Inject constructor(
     suspend fun plan(provider: SyncProvider): TrackerImportPlan? {
         val profileId = profileManager.getProfileIdSync()
         val remote = remoteSyncManager.connectedProvider(provider) ?: return null
-        val (movies, episodes) = traktRepository.getLocalWatchedSnapshot()
-        val localWatched = buildSet {
-            movies.filter { it > 0 }.forEach { add(WatchedTitle(MediaType.MOVIE, it)) }
-            episodes.forEach { key -> watchedEpisodeTitle(key)?.let(::add) }
-        } - sent[profileId to provider].orEmpty()
+        val localWatched = traktRepository.getLocalWatchedTitles() - sent[profileId to provider].orEmpty()
         val localProgress = traktRepository.filterDismissedContinueWatchingItems(
             traktRepository.getLocalContinueWatchingSnapshot()
         )
@@ -152,7 +155,7 @@ class TrackerHistoryImport @Inject constructor(
                         remote.addWatchHistory(chunk)
                     } catch (e: Exception) {
                         // No answer does not mean no effect. Sending it again could count every play twice.
-                        if (e is InterruptedIOException || (e is HttpException && e.code() >= 500)) remember()
+                        if (mayHaveArrived(e)) remember()
                         throw e
                     }
                     remember()
@@ -179,8 +182,14 @@ class TrackerHistoryImport @Inject constructor(
         }
     }
 
-    private fun isAboutTheTitle(e: Exception): Boolean =
-        ((e as? HttpException)?.code() ?: (e as? WeTrakrError)?.status) in setOf(404, 422)
+    private fun isAboutTheTitle(e: Exception): Boolean = httpStatus(e) in setOf(404, 422)
+
+    /** A timeout while still connecting, which Android words like this, sent nothing. */
+    private fun mayHaveArrived(e: Exception): Boolean =
+        (e is InterruptedIOException && e.message?.startsWith("failed to connect", ignoreCase = true) != true) ||
+            (httpStatus(e) ?: 0) >= 500
+
+    private fun httpStatus(e: Exception): Int? = (e as? HttpException)?.code() ?: (e as? WeTrakrError)?.status
 
     private companion object {
         const val CHUNK_SIZE = 100

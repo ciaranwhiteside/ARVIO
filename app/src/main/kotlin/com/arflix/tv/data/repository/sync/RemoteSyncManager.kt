@@ -4,6 +4,7 @@ import com.arflix.tv.data.model.MediaType
 import com.arflix.tv.data.repository.ContinueWatchingItem
 import com.arflix.tv.data.repository.PLAYBACK_REPORT_LAG_MS
 import com.arflix.tv.data.repository.isHomeServerProgress
+import com.arflix.tv.data.repository.WatchedTitle
 import com.arflix.tv.data.repository.watchedAt
 import com.arflix.tv.data.repository.watchedTitle
 import kotlinx.coroutines.CancellationException
@@ -54,10 +55,12 @@ class RemoteSyncManager @Inject constructor(
      * watched: a rewatch, in the middle of an episode or about to go on with the next one. The
      * tracker leaves these out because they are watched, so Home keeps the entry of this device.
      * Titles that [remoteItems] already has at the same place need no looking up.
+     * [watchedHere] tells a rewatch the tracker was never told of from a first watch.
      */
     suspend fun titlesRewatchedHere(
         localItems: List<ContinueWatchingItem>,
-        remoteItems: List<ContinueWatchingItem>
+        remoteItems: List<ContinueWatchingItem>,
+        watchedHere: Set<WatchedTitle>
     ): Set<Pair<MediaType, Int>> {
         val listed = remoteItems.mapTo(hashSetOf()) { it.watchedTitle() }
         val newest = localItems
@@ -72,12 +75,14 @@ class RemoteSyncManager @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                emptyMap()
+                null
             }
         }
+        val allRead = histories.isNotEmpty() && null !in histories
         return newest.filter { item ->
-            val watchedAt = histories.mapNotNull { it.watchedAt(item.watchedTitle()) }.maxOrNull()
-            watchedAt != null && item.updatedAtMs > watchedAt + PLAYBACK_REPORT_LAG_MS
+            val watchedAt = histories.mapNotNull { it?.watchedAt(item.watchedTitle()) }.maxOrNull()
+            if (watchedAt == null) allRead && item.watchedTitle() in watchedHere
+            else item.updatedAtMs > watchedAt + PLAYBACK_REPORT_LAG_MS
         }.mapTo(mutableSetOf()) { it.mediaType to it.id }
     }
 

@@ -35,15 +35,16 @@ class TrackerHistoryImportTest {
 
     private fun plan(
         progress: List<ContinueWatchingItem> = emptyList(), seen: Set<WatchedTitle> = emptySet(),
-        pausedAt: Map<Pair<MediaType, Int>, Long> = emptyMap(), remoteSeen: Map<WatchedTitle, Long> = emptyMap()
-    ) = planTrackerImport(SyncProvider.TRAKT, "p", progress, seen, pausedAt, remoteSeen)
+        pausedAt: Map<Pair<MediaType, Int>, Long> = emptyMap(), remoteSeen: Map<WatchedTitle, Long> = emptyMap(),
+        provider: SyncProvider = SyncProvider.TRAKT
+    ) = planTrackerImport(provider, "p", progress, seen, pausedAt, remoteSeen)
 
     @Before fun setUp() {
         every { profiles.getProfileIdSync() } returns "p"
         coEvery { manager.connectedProvider(SyncProvider.TRAKT) } returns remote
         coEvery { local.filterDismissedContinueWatchingItems(any()) } answers { firstArg() }
         coEvery { local.getLocalContinueWatchingSnapshot() } returns emptyList()
-        coEvery { local.getLocalWatchedSnapshot() } returns (setOf(1, 2) to setOf("show_tmdb:7:1:1"))
+        coEvery { local.getLocalWatchedTitles() } returns setOf(movie(1), movie(2), watched(7))
         coEvery { remote.getPausedAt() } returns emptyMap()
         coEvery { remote.getWatchDates(any(), any()) } returns mapOf(movie(2) to hour)
     }
@@ -72,6 +73,15 @@ class TrackerHistoryImportTest {
             pausedAt = mapOf((MediaType.TV to 2) to 6 * hour, (MediaType.TV to 3) to hour)
         )
         assertEquals(listOf(3), result.inProgress.map { it.id })
+    }
+
+    @Test fun aShowBeingRewatchedIsNotDatedTodayOnATrackerWithoutUnknownDates() {
+        val seen = setOf(watched(1), WatchedTitle(MediaType.TV, 1, 1, 2), watched(2), watched(3))
+        val mine = listOf(episode(1, hour, progress = 0).copy(episode = 2, isUpNext = true), episode(2, hour, progress = 97))
+        fun sent(provider: SyncProvider) = plan(mine, seen, provider = provider).watched.map { it.id }
+        assertEquals(listOf(2, 3), sent(SyncProvider.MDBLIST))
+        assertEquals(listOf(2, 3), sent(SyncProvider.WETRAKR))
+        assertEquals(listOf(1, 1, 2, 3), sent(SyncProvider.TRAKT))
     }
 
     @Test fun finishedUntouchedAndNextEpisodesAreNotPositions() {
@@ -119,6 +129,7 @@ class TrackerHistoryImportTest {
         assertEquals(0, offeredAfter(httpError(504)))
         assertEquals("Refused, so none of it is there", 2, offeredAfter(httpError(429)))
         assertEquals(2, offeredAfter(java.net.UnknownHostException()))
+        assertEquals("Never got through", 2, offeredAfter(java.net.SocketTimeoutException("failed to connect to api.trakt.tv")))
     }
 
     private fun httpError(code: Int) = HttpException(Response.error<Any>(code, "".toResponseBody()))

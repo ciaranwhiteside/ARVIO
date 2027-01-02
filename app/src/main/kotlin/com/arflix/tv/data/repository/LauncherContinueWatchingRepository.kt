@@ -156,7 +156,9 @@ class LauncherContinueWatchingRepository @Inject constructor(
             .distinctBy { "${it.mediaType}:${it.id}" }
         val mergedItems = ContinueWatchingMerge.merge(
             filteredPrimary.ifEmpty { historyItems.ifEmpty { localItems } }, localItems, historyItems,
-            rewatchedTitles = remoteSyncManager.titlesRewatchedHere(localItems + historyItems, filteredPrimary)
+            rewatchedTitles = remoteSyncManager.titlesRewatchedHere(
+                localItems + historyItems, filteredPrimary, traktRepository.getLocalWatchedTitles()
+            )
         ).filterNot { item ->
             SportsAddonCapabilities.isLiveStreamOrSportsItem(
                 mediaType = item.mediaType,

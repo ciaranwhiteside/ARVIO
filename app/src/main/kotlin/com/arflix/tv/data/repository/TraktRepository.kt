@@ -3391,6 +3391,13 @@ class TraktRepository @Inject constructor(
         return loadLocalWatchedSnapshotForCurrentProfile()
     }
 
+    /** Everything watched in ARVIO, whatever a tracker knows of it. */
+    suspend fun getLocalWatchedTitles(): Set<WatchedTitle> {
+        val (movies, episodes) = getLocalWatchedSnapshot()
+        return movies.filter { it > 0 }.mapTo(mutableSetOf()) { WatchedTitle(MediaType.MOVIE, it) } +
+            episodes.mapNotNull(::watchedEpisodeTitle)
+    }
+
     private fun decodeContinueWatchingList(json: String): List<ContinueWatchingItem> {
         return decodeContinueWatchingCache(json, gson)
     }
