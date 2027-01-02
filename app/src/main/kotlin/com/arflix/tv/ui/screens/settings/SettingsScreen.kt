@@ -2470,7 +2470,10 @@ fun SettingsScreen(
         }
 
         // The activation dialog stays a moment to report its success; this one follows it.
-        uiState.trackerImport?.takeIf { uiState.traktCode == null && uiState.weTrakrCode == null }?.let { state ->
+        uiState.trackerImport?.takeIf {
+            uiState.traktCode == null && uiState.weTrakrCode == null && uiState.simklUserCode == null &&
+                uiState.mdbListCode == null && !uiState.showMdbListApiKeyDialog
+        }?.let { state ->
             TrackerImportDialog(
                 state = state,
                 username = when (state.plan.provider) {

@@ -6174,9 +6174,16 @@ class SettingsViewModel @Inject constructor(
     private var trackerImportJob: Job? = null
 
     /** Right after connecting: only speaks up when the tracker misses something. */
-    private fun offerTrackerImport(provider: com.arflix.tv.data.repository.sync.SyncProvider) {
+    internal fun offerTrackerImport(provider: com.arflix.tv.data.repository.sync.SyncProvider) {
         trackerHistoryImport.onConnected(provider)
-        compareTrackers(listOf(provider), quiet = true)
+        viewModelScope.launch {
+            // Another tracker may still be compared or sent to. Trying again clears the window for a moment.
+            do {
+                trackerImportJob?.join()
+                _uiState.first { it.trackerImport == null }
+            } while (trackerImportJob?.isActive == true)
+            compareTrackers(listOf(provider), quiet = true)
+        }
     }
 
     /** From Settings: goes through every connected tracker and always answers. */
