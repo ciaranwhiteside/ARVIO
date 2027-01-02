@@ -1005,6 +1005,16 @@ class SimklSyncService @Inject constructor(
         }
     }
 
+    /** When each title was last paused on Simkl. Throws when it cannot be read. */
+    suspend fun getPausedAt(): Map<Pair<MediaType, Int>, Long> {
+        val token = checkNotNull(authManager.getAccessToken()) { "SIMKL is not connected" }
+        return simklApi.getPlayback("Bearer $token", clientId).mapNotNull { row ->
+            val title = row.movie?.let { resolvedTmdbId(it.ids, MediaType.MOVIE, it.title, it.year)?.let { id -> MediaType.MOVIE to id } }
+                ?: (row.show ?: row.anime)?.let { resolvedTmdbId(it.ids, MediaType.TV, it.title, it.year)?.let { id -> MediaType.TV to id } }
+            title?.let { it to parseTimestamp(row.pausedAt) }
+        }.sortedBy { it.second }.toMap()
+    }
+
     /** Adds [titles] to the watch history without a date. Throws when Simkl did not take them. */
     suspend fun addWatchHistory(titles: List<WatchedTitle>) {
         val token = checkNotNull(authManager.getAccessToken()) { "SIMKL is not connected" }

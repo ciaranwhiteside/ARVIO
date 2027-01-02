@@ -100,7 +100,13 @@ class WeTrakrRemoteProvider @Inject constructor(private val api: WeTrakrReposito
     }
     override suspend fun getWatchedMovies() = api.list("watched", "movies").mapNotNull { it.tmdb() }.toSet()
     override suspend fun getWatchedEpisodes() = api.list("watched", "episodes").mapNotNull(::weTrakrEpisodeKey).toSet()
-    override suspend fun getWatchDates(forceRefresh: Boolean): Map<WatchedTitle, Long> = watchDates(forceRefresh, api.profileId())
+    override suspend fun getWatchDates(forceRefresh: Boolean, withMovies: Boolean): Map<WatchedTitle, Long> =
+        watchDates(forceRefresh, api.profileId())
+    override suspend fun getPausedAt(): Map<Pair<MediaType, Int>, Long> = api.list("playing", "all", true).mapNotNull { row ->
+        val isMovie = row.text("type") == "movie"
+        val id = (if (isMovie) row else row.obj("show")).tmdb() ?: return@mapNotNull null
+        (if (isMovie) MediaType.MOVIE else MediaType.TV) to id to weTrakrDate(row.obj("playback").text("tracked_at") ?: row.text("tracked_at"))
+    }.sortedBy { it.second }.toMap()
     private suspend fun watchDates(force: Boolean, profile: String): Map<WatchedTitle, Long> = buildMap {
         suspend fun add(target: String, title: (JsonObject) -> WatchedTitle?) = api.list("watched", target, force, profile).forEach { row ->
             title(row)?.let { put(it, maxOf(get(it) ?: 0L, weTrakrDate(row.text("tracked_at")))) }

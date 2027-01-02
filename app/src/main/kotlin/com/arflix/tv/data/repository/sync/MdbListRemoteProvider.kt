@@ -62,7 +62,10 @@ class MdbListRemoteProvider @Inject constructor(
 
     override suspend fun getWatchedEpisodes(): Set<String> = repository.getWatchedEpisodes()
 
-    override suspend fun getWatchDates(forceRefresh: Boolean): Map<WatchedTitle, Long> = repository.getWatchDates()
+    override suspend fun getWatchDates(forceRefresh: Boolean, withMovies: Boolean): Map<WatchedTitle, Long> =
+        repository.getWatchDates()
+
+    override suspend fun getPausedAt(): Map<Pair<MediaType, Int>, Long> = repository.getPausedAt()
 
     override suspend fun addWatchHistory(titles: List<WatchedTitle>) = repository.addWatchHistory(titles)
 

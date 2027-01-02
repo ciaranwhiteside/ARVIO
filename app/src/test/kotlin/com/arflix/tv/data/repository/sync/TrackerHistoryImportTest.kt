@@ -11,11 +11,14 @@ import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
+import retrofit2.HttpException
+import retrofit2.Response
 
 class TrackerHistoryImportTest {
     private val hour = 3_600_000L
@@ -32,8 +35,8 @@ class TrackerHistoryImportTest {
 
     private fun plan(
         progress: List<ContinueWatchingItem> = emptyList(), seen: Set<WatchedTitle> = emptySet(),
-        remoteProgress: List<ContinueWatchingItem> = emptyList(), remoteSeen: Map<WatchedTitle, Long> = emptyMap()
-    ) = planTrackerImport(SyncProvider.TRAKT, "p", progress, seen, remoteProgress, remoteSeen)
+        pausedAt: Map<Pair<MediaType, Int>, Long> = emptyMap(), remoteSeen: Map<WatchedTitle, Long> = emptyMap()
+    ) = planTrackerImport(SyncProvider.TRAKT, "p", progress, seen, pausedAt, remoteSeen)
 
     @Before fun setUp() {
         every { profiles.getProfileIdSync() } returns "p"
@@ -41,8 +44,8 @@ class TrackerHistoryImportTest {
         coEvery { local.filterDismissedContinueWatchingItems(any()) } answers { firstArg() }
         coEvery { local.getLocalContinueWatchingSnapshot() } returns emptyList()
         coEvery { local.getLocalWatchedSnapshot() } returns (setOf(1, 2) to setOf("show_tmdb:7:1:1"))
-        coEvery { remote.getContinueWatching(any()) } returns emptyList()
-        coEvery { remote.getWatchDates(any()) } returns mapOf(movie(2) to hour)
+        coEvery { remote.getPausedAt() } returns emptyMap()
+        coEvery { remote.getWatchDates(any(), any()) } returns mapOf(movie(2) to hour)
     }
 
     @Test fun onlyWhatTheTrackerMissesIsAdded() {
@@ -66,7 +69,7 @@ class TrackerHistoryImportTest {
         val mine = listOf(episode(1, 5 * hour), episode(2, 5 * hour), episode(3, 5 * hour))
         val result = plan(
             mine, remoteSeen = mapOf(watched(1) to 6 * hour),
-            remoteProgress = listOf(episode(2, 6 * hour), episode(3, hour))
+            pausedAt = mapOf((MediaType.TV to 2) to 6 * hour, (MediaType.TV to 3) to hour)
         )
         assertEquals(listOf(3), result.inProgress.map { it.id })
     }
@@ -78,13 +81,47 @@ class TrackerHistoryImportTest {
         assertTrue(result.isEmpty)
     }
 
-    @Test fun anUnreadableHistoryOffersNothing() = runTest {
-        coEvery { remote.getWatchDates(any()) } throws java.io.IOException("offline")
+    private suspend fun assertNoPlan() {
         try {
             import.plan(SyncProvider.TRAKT)
-            fail("A plan from half a history adds plays twice")
+            fail("A plan from half the data adds plays twice or sends an old position")
         } catch (_: java.io.IOException) { }
     }
+
+    @Test fun anUnreadableHistoryOffersNothing() = runTest {
+        coEvery { remote.getWatchDates(any(), any()) } throws java.io.IOException("offline")
+        assertNoPlan()
+    }
+
+    @Test fun unreadablePositionsOfferNothing() = runTest {
+        coEvery { remote.getPausedAt() } throws java.io.IOException("offline")
+        assertNoPlan()
+    }
+
+    @Test fun aTitleTheTrackerDoesNotKnowDoesNotHoldUpTheNewerOnes() = runTest {
+        coEvery { local.getLocalContinueWatchingSnapshot() } returns listOf(episode(8, 5 * hour), episode(9, 2 * hour))
+        coEvery { remote.saveResumePoint(match { it.id == 9 }, any()) } throws httpError(404)
+        try {
+            import.send(import.plan(SyncProvider.TRAKT)!!) { }
+            fail("The screen would say that all arrived")
+        } catch (_: HttpException) { }
+        coVerify(exactly = 1) { remote.saveResumePoint(match { it.id == 8 }, any()) }
+    }
+
+    @Test fun historyThatMayHaveArrivedIsNotSentAgain() = runTest {
+        suspend fun offeredAfter(error: Exception): Int {
+            import.onConnected(SyncProvider.TRAKT)
+            coEvery { remote.addWatchHistory(any()) } throws error
+            runCatching { import.send(import.plan(SyncProvider.TRAKT)!!) { } }
+            return import.plan(SyncProvider.TRAKT)!!.watched.size
+        }
+        assertEquals(0, offeredAfter(java.net.SocketTimeoutException()))
+        assertEquals(0, offeredAfter(httpError(504)))
+        assertEquals("Refused, so none of it is there", 2, offeredAfter(httpError(429)))
+        assertEquals(2, offeredAfter(java.net.UnknownHostException()))
+    }
+
+    private fun httpError(code: Int) = HttpException(Response.error<Any>(code, "".toResponseBody()))
 
     @Test fun historyGoesFirstThenPositionsOldestFirst() = runTest {
         coEvery { local.getLocalContinueWatchingSnapshot() } returns listOf(episode(8, 5 * hour), episode(9, 2 * hour))

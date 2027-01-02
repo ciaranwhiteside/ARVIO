@@ -68,7 +68,7 @@ class RemoteSyncManager @Inject constructor(
         if (newest.isEmpty()) return emptySet()
         val histories = connected(store.readProviders(TrackingFeature.CONTINUE_WATCHING)).map { provider ->
             try {
-                provider.getWatchDates()
+                provider.getWatchDates(withMovies = newest.any { it.mediaType == MediaType.MOVIE })
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {

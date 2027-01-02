@@ -43,7 +43,7 @@ interface RemoteSyncProvider {
         isAnime: Boolean = false
     )
 
-    /** Saves where a title was left, outside playback. Throws when it is known not to have arrived. */
+    /** Saves where a title was left, outside playback. Returns once it arrived, throws when it did not. */
     suspend fun saveResumePoint(item: ContinueWatchingItem, progress: Float) =
         scrobblePause(item.mediaType, item.id, progress, item.season, item.episode)
 
@@ -84,8 +84,15 @@ interface RemoteSyncProvider {
     /**
      * All that the provider has as watched, with the last date of each title (0 without one).
      * Unlike the sets above it throws when the history could not be read in full.
+     * Without [withMovies] the provider may leave films out.
      */
-    suspend fun getWatchDates(forceRefresh: Boolean = false): Map<WatchedTitle, Long>
+    suspend fun getWatchDates(forceRefresh: Boolean = false, withMovies: Boolean = true): Map<WatchedTitle, Long>
+
+    /**
+     * When each title was last paused, read from the provider now. Throws when that failed.
+     * [getContinueWatching] is the row for Home: shortened, and saved rows stand in for a failed read.
+     */
+    suspend fun getPausedAt(): Map<Pair<MediaType, Int>, Long>
 
     /** Adds watched titles, undated where the provider can do that. Throws when they were not taken. */
     suspend fun addWatchHistory(titles: List<WatchedTitle>)

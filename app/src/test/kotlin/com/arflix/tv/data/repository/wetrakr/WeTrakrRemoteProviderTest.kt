@@ -55,6 +55,14 @@ class WeTrakrRemoteProviderTest {
             row("""{"type":"episode","show":{"ids":{"tmdb":1396},"title":"Example"},"season_number":1,"number":2,"playback":{"progress_percent":30,"tracked_at":"2026-09-05T10:00:00Z"}}"""))
         assertEquals(2, provider.getContinueWatching(true).single().episode)
     }
+    @Test fun positionsAreReadPerTitleWithTheNewestDate() = runBlocking {
+        coEvery { api.list("playing", "all", true, any()) } returns listOf(
+            row("""{"type":"movie","ids":{"tmdb":5},"playback":{"progress_percent":95,"tracked_at":"2026-09-05T10:00:00Z"}}"""),
+            row("""{"type":"episode","show":{"ids":{"tmdb":1396}},"season_number":1,"number":2,"playback":{"tracked_at":"2026-09-07T10:00:00Z"}}"""),
+            row("""{"type":"episode","show":{"ids":{"tmdb":1396}},"season_number":1,"number":1,"playback":{"tracked_at":"2026-09-06T10:00:00Z"}}"""))
+        assertEquals(mapOf((MediaType.MOVIE to 5) to weTrakrDate("2026-09-05T10:00:00Z"),
+            (MediaType.TV to 1396) to weTrakrDate("2026-09-07T10:00:00Z")), provider.getPausedAt())
+    }
     @Test fun importedHistoryGroupsEpisodesAndSkipsTitlesWeTrakrDoesNotKnow() = runBlocking {
         val body = row(com.google.gson.Gson().toJson(weTrakrHistoryBody(listOf(WatchedTitle(MediaType.MOVIE, 5),
             WatchedTitle(MediaType.TV, 1396, 1, 1), WatchedTitle(MediaType.TV, 1396, 1, 2)))))

@@ -25,13 +25,14 @@ class RemoteSyncManagerTest {
         fun played(id: Int, at: Long) = ContinueWatchingItem(id = id, title = "Show $id", mediaType = MediaType.TV,
             progress = 40, season = 1, episode = 1, updatedAtMs = at)
         fun watched(id: Int) = WatchedTitle(MediaType.TV, id, 1, 1)
-        coEvery { trakt.getWatchDates(any()) } returns mapOf(watched(1) to 1_000_000L, watched(2) to 9_000_000L, watched(3) to 0L)
-        coEvery { simkl.getWatchDates(any()) } throws java.io.IOException("offline")
+        coEvery { trakt.getWatchDates(any(), any()) } returns mapOf(watched(1) to 1_000_000L, watched(2) to 9_000_000L, watched(3) to 0L)
+        coEvery { simkl.getWatchDates(any(), any()) } throws java.io.IOException("offline")
         val local = listOf(played(1, 5_000_000L), played(2, 5_000_000L), played(3, 5_000_000L), played(4, 5_000_000L))
         assertEquals(setOf(MediaType.TV to 1, MediaType.TV to 3), manager.titlesRewatchedHere(local, emptyList()))
         // Listed by the tracker already: nothing to look up.
         assertEquals(emptySet<Any>(), manager.titlesRewatchedHere(local, local))
-        coVerify(exactly = 1) { trakt.getWatchDates(any()) }
+        // Only shows to look up, so Trakt's whole film list is not read.
+        coVerify(exactly = 1) { trakt.getWatchDates(any(), withMovies = false) }
     }
 
     @Test fun disabledTrackerWritesAllowLocalWatchlistChanges() = runBlocking {

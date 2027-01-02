@@ -10,12 +10,15 @@ import com.arflix.tv.data.repository.isHomeServerProgress
 import com.arflix.tv.data.repository.watchedAt
 import com.arflix.tv.data.repository.watchedEpisodeTitle
 import com.arflix.tv.data.repository.watchedTitle
+import com.arflix.tv.data.repository.wetrakr.WeTrakrError
 import com.arflix.tv.util.Constants
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import retrofit2.HttpException
+import java.io.InterruptedIOException
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -45,11 +48,9 @@ internal fun planTrackerImport(
     profileId: String,
     localProgress: List<ContinueWatchingItem>,
     localWatched: Set<WatchedTitle>,
-    remoteProgress: List<ContinueWatchingItem>,
+    remotePausedAt: Map<Pair<MediaType, Int>, Long>,
     remoteWatched: Map<WatchedTitle, Long>
 ): TrackerImportPlan {
-    val remoteNewest = remoteProgress.groupBy { it.mediaType to it.id }
-        .mapValues { (_, items) -> items.maxOf { it.updatedAtMs } }
     val inProgress = localProgress.filter { item ->
         val progress = resumePercent(item)
         item.id > 0 && item.addonNativeId.isNullOrBlank() && !item.isHomeServerProgress && !item.isUpNext &&
@@ -58,10 +59,10 @@ internal fun planTrackerImport(
             progress > 0f && progress < Constants.WATCHED_THRESHOLD &&
             // Trackers report a few moments late what was played here.
             item.updatedAtMs > (remoteWatched.watchedAt(item.watchedTitle()) ?: 0L) + PLAYBACK_REPORT_LAG_MS &&
-            item.updatedAtMs > (remoteNewest[item.mediaType to item.id] ?: 0L) + PLAYBACK_REPORT_LAG_MS
+            item.updatedAtMs > (remotePausedAt[item.mediaType to item.id] ?: 0L) + PLAYBACK_REPORT_LAG_MS
     }.sortedByDescending { it.updatedAtMs }
-        // shortcut: Simkl takes one position every 20 seconds, and playback waits behind them in the
-        // same queue; the next import offers the rest. Lift it when that queue puts playback first.
+        // shortcut: Simkl takes one position every 20 seconds, so this is over a minute of waiting; the
+        // next import offers the rest. Lift it when an import can go on in the background.
         .take(if (provider == SyncProvider.SIMKL) 5 else Int.MAX_VALUE)
     return TrackerImportPlan(
         provider = provider,
@@ -117,7 +118,7 @@ class TrackerHistoryImport @Inject constructor(
         }
         val plan = planTrackerImport(
             provider, profileId, localProgress, localWatched,
-            remoteProgress = remote.getContinueWatching(forceRefresh = true),
+            remotePausedAt = remote.getPausedAt(),
             remoteWatched = remote.getWatchDates(forceRefresh = true)
         )
         check(profileManager.getProfileIdSync() == profileId) { "Profile changed" }
@@ -125,7 +126,7 @@ class TrackerHistoryImport @Inject constructor(
     }
 
     /**
-     * Sends [plan], reporting 0..1. Throws when a step failed; what was sent until then stays,
+     * Sends [plan], reporting 0..1. Throws when something did not arrive; what was sent stays,
      * and a new plan holds only the rest.
      */
     suspend fun send(plan: TrackerImportPlan, onProgress: (Float) -> Unit) {
@@ -145,20 +146,41 @@ class TrackerHistoryImport @Inject constructor(
         try {
             chunks.forEach { chunk ->
                 step {
-                    remote.addWatchHistory(chunk)
-                    sent.merge(plan.profileId to plan.provider, chunk.toSet()) { before, added -> before + added }
+                    fun remember() =
+                        sent.merge(plan.profileId to plan.provider, chunk.toSet()) { before, added -> before + added }
+                    try {
+                        remote.addWatchHistory(chunk)
+                    } catch (e: Exception) {
+                        // No answer does not mean no effect. Sending it again could count every play twice.
+                        if (e is InterruptedIOException || (e is HttpException && e.code() >= 500)) remember()
+                        throw e
+                    }
+                    remember()
                 }
             }
             // After the history, so a rewatch counts as started later. The oldest goes first: the
             // tracker takes the time it hears of each, and the newest has to end up in front.
+            var refused: Exception? = null
             plan.inProgress.asReversed().forEach { item ->
-                step { remote.saveResumePoint(item, resumePercent(item)) }
+                step {
+                    try {
+                        remote.saveResumePoint(item, resumePercent(item))
+                    } catch (e: Exception) {
+                        // A title the tracker does not know must not hold up the newer ones.
+                        if (!isAboutTheTitle(e)) throw e
+                        refused = e
+                    }
+                }
             }
+            refused?.let { throw it }
         } finally {
             traktRepository.clearContinueWatchingCache()
             traktRepository.invalidateWatchedCache()
         }
     }
+
+    private fun isAboutTheTitle(e: Exception): Boolean =
+        ((e as? HttpException)?.code() ?: (e as? WeTrakrError)?.status) in setOf(404, 422)
 
     private companion object {
         const val CHUNK_SIZE = 100

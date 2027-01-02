@@ -513,7 +513,7 @@ class TraktRepository @Inject constructor(
     @Volatile private var episodeWatchDates: WatchDates? = null
 
     /** All that Trakt has as watched, with the last date of each title. Throws when it cannot be read in full. */
-    suspend fun getWatchDates(forceRefresh: Boolean = false): Map<WatchedTitle, Long> {
+    suspend fun getWatchDates(forceRefresh: Boolean = false, withMovies: Boolean = true): Map<WatchedTitle, Long> {
         val profileId = currentProfileId()
         fun WatchDates?.usable() = this?.dates?.takeIf {
             !forceRefresh && this.profileId == profileId && System.currentTimeMillis() - readAtMs < CONTINUE_WATCHING_CACHE_MS
@@ -524,7 +524,7 @@ class TraktRepository @Inject constructor(
             check(currentProfileId() == profileId) { "Profile changed while reading the Trakt history" }
             return WatchDates(profileId, System.currentTimeMillis(), dates)
         }
-        val movies = movieWatchDates.usable() ?: read { auth ->
+        val movies = if (!withMovies) emptyMap() else movieWatchDates.usable() ?: read { auth ->
             getAllWatchedMovies(auth).mapNotNull { row ->
                 row.movie.ids.tmdb?.let { WatchedTitle(MediaType.MOVIE, it) to traktDateMs(row.lastWatchedAt) }
             }.toMap()
@@ -533,6 +533,20 @@ class TraktRepository @Inject constructor(
             traktEpisodeWatchDates(getAllWatchedShows(auth))
         }.also { episodeWatchDates = it }.dates
         return movies + episodes
+    }
+
+    /** When each title was last paused on Trakt, whichever tracker Continue Watching is read from. */
+    suspend fun getPausedAt(): Map<Pair<MediaType, Int>, Long> = traktSession.authorized { auth ->
+        getAllPlaybackProgress(auth).mapNotNull { row ->
+            val title = row.movie?.ids?.tmdb?.let { MediaType.MOVIE to it } ?: row.show?.ids?.tmdb?.let { MediaType.TV to it }
+            title?.let { it to traktDateMs(row.pausedAt) }
+        }.sortedBy { it.second }.toMap()
+    }
+
+    /** [scrobblePauseImmediate] for a position the user asked to send: says why it was refused. */
+    suspend fun saveResumePoint(item: ContinueWatchingItem, progress: Float) {
+        val body = buildScrobbleBody(item.mediaType, item.id, progress, item.season, item.episode)
+        traktSession.authorized { auth -> traktApi.scrobblePause(auth, clientId, "2", body) }
     }
 
     /**
@@ -558,7 +572,7 @@ class TraktRepository @Inject constructor(
             val profileId = currentProfileId()
             val watched = getAllWatchedMovies(auth)
             rememberMovieWatchDates(profileId, watched.mapNotNull { row ->
-                row.movie.ids.tmdb?.let { it to parseIso8601(row.lastWatchedAt.orEmpty()) }
+                row.movie.ids.tmdb?.let { it to traktDateMs(row.lastWatchedAt) }
             })
             watched.mapNotNull { it.movie.ids.tmdb }.toSet()
         } catch (e: java.io.IOException) {
@@ -1461,8 +1475,8 @@ class TraktRepository @Inject constructor(
         if (watching.action == "checkin") return null
 
         val startedAt = watching.startedAt ?: return null
-        val startedMs = parseIso8601(startedAt).takeIf { it > 0L } ?: return null
-        val expiresMs = watching.expiresAt?.let(::parseIso8601) ?: 0L
+        val startedMs = traktDateMs(startedAt).takeIf { it > 0L } ?: return null
+        val expiresMs = watching.expiresAt?.let(::traktDateMs) ?: 0L
         val runtimeMinutes = when (watching.type) {
             "movie" -> watching.movie?.runtime
             "episode" -> watching.episode?.runtime
@@ -1729,7 +1743,7 @@ class TraktRepository @Inject constructor(
             ?: watched.lastWatchedAt
             ?: watched.lastUpdatedAt
             ?: ""
-        val activityAtMs = parseIso8601(activityAt)
+        val activityAtMs = traktDateMs(activityAt)
         val completionPercent = ((progress.completed.toFloat() / progress.aired.toFloat()) * 100f)
             .toInt()
             .coerceIn(0, 99)
@@ -2088,7 +2102,7 @@ class TraktRepository @Inject constructor(
                         val tmdbId = movie.ids.tmdb ?: continue
                         val key = "${MediaType.MOVIE}:$tmdbId:-1:-1"
                         if (key in processedKeys) continue
-                        if (isMovieFinished(tmdbId, parseIso8601(item.pausedAt ?: ""), item.progress.toInt())) continue
+                        if (isMovieFinished(tmdbId, traktDateMs(item.pausedAt), item.progress.toInt())) continue
                         candidates.add(
                             ContinueWatchingCandidate(
                                 item = ContinueWatchingItem(
@@ -2099,7 +2113,7 @@ class TraktRepository @Inject constructor(
                                     resumePositionSeconds = 0L,
                                     durationSeconds = runtimeMinutesToSeconds(movie.runtime),
                                     year = movie.year?.toString() ?: "",
-                                    updatedAtMs = parseIso8601(item.pausedAt ?: "")
+                                    updatedAtMs = traktDateMs(item.pausedAt)
                                 ),
                                 lastActivityAt = item.pausedAt ?: ""
                             )
@@ -2131,7 +2145,7 @@ class TraktRepository @Inject constructor(
                     val epWatchedKey = "show_tmdb:$tmdbId:$season:$number"
                     val epWatchedAt = episodeDates[WatchedTitle(MediaType.TV, tmdbId, season, number)]
                     if (watchedEpisodeKeys.contains(epWatchedKey) &&
-                        !isRewatchInProgress(epWatchedAt, parseIso8601(item.pausedAt ?: ""), item.progress.toInt())
+                        !isRewatchInProgress(epWatchedAt, traktDateMs(item.pausedAt), item.progress.toInt())
                     ) continue
                     candidates.add(
                         ContinueWatchingCandidate(
@@ -2146,7 +2160,7 @@ class TraktRepository @Inject constructor(
                                 episode = number,
                                 episodeTitle = episode.title,
                                 year = show.year?.toString() ?: "",
-                                updatedAtMs = parseIso8601(item.pausedAt ?: "")
+                                updatedAtMs = traktDateMs(item.pausedAt)
                             ),
                             lastActivityAt = item.pausedAt ?: ""
                         )
@@ -2357,7 +2371,7 @@ class TraktRepository @Inject constructor(
                     if (dismissedAt == null) {
                         true
                     } else {
-                        val activityAt = parseIso8601(candidate.lastActivityAt)
+                        val activityAt = traktDateMs(candidate.lastActivityAt)
                         if (activityAt > dismissedAt) {
                             key?.let { updatedDismissed.remove(it) }
                             updatedDismissed.remove(showKey)
@@ -2552,7 +2566,7 @@ class TraktRepository @Inject constructor(
                 if (dismissedAt == null) {
                     true
                 } else {
-                    val activityAt = parseIso8601(candidate.lastActivityAt)
+                    val activityAt = traktDateMs(candidate.lastActivityAt)
                     if (activityAt > dismissedAt) {
                         key?.let { updatedDismissed.remove(it) }
                         updatedDismissed.remove(showKey)
@@ -3652,16 +3666,6 @@ class TraktRepository @Inject constructor(
             ?.toLong()
             ?.times(60L)
             ?: 0L
-    }
-
-    private fun parseIso8601(dateString: String): Long {
-        return try {
-            java.time.Instant.parse(dateString).toEpochMilli()
-        } catch (e: Exception) {
-            if (e is kotlinx.coroutines.CancellationException) throw e
-
-            0L
-        }
     }
 
     private suspend fun loadDismissedContinueWatching(): Map<String, Long> {

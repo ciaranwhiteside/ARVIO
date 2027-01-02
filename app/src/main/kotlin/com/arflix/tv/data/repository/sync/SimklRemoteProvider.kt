@@ -64,6 +64,9 @@ class SimklRemoteProvider @Inject constructor(
         scrobbler.scrobblePause(mediaType, tmdbId, progress, season, episode, isAnime)
     }
 
+    override suspend fun saveResumePoint(item: ContinueWatchingItem, progress: Float) =
+        scrobbler.saveResumePoint(item.mediaType, item.id, progress, item.season, item.episode)
+
     override suspend fun scrobbleProgress(
         mediaType: MediaType,
         tmdbId: Int,
@@ -88,7 +91,10 @@ class SimklRemoteProvider @Inject constructor(
 
     override suspend fun getWatchedEpisodes(): Set<String> = syncService.getWatchedEpisodes()
 
-    override suspend fun getWatchDates(forceRefresh: Boolean): Map<WatchedTitle, Long> = syncService.getWatchDates(forceRefresh)
+    override suspend fun getWatchDates(forceRefresh: Boolean, withMovies: Boolean): Map<WatchedTitle, Long> =
+        syncService.getWatchDates(forceRefresh)
+
+    override suspend fun getPausedAt(): Map<Pair<MediaType, Int>, Long> = syncService.getPausedAt()
 
     override suspend fun addWatchHistory(titles: List<WatchedTitle>) = syncService.addWatchHistory(titles)
 

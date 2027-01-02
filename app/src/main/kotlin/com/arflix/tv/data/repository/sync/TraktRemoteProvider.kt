@@ -59,11 +59,8 @@ class TraktRemoteProvider @Inject constructor(
         traktRepository.scrobblePauseImmediate(mediaType, tmdbId, progress, season, episode)
     }
 
-    override suspend fun saveResumePoint(item: ContinueWatchingItem, progress: Float) {
-        checkNotNull(traktRepository.scrobblePauseImmediate(item.mediaType, item.id, progress, item.season, item.episode)) {
-            "Trakt did not take the position"
-        }
-    }
+    override suspend fun saveResumePoint(item: ContinueWatchingItem, progress: Float) =
+        traktRepository.saveResumePoint(item, progress)
 
     override suspend fun scrobbleProgress(
         mediaType: MediaType,
@@ -94,7 +91,10 @@ class TraktRemoteProvider @Inject constructor(
 
     override suspend fun getWatchedEpisodes(): Set<String> = traktRepository.getWatchedEpisodes()
 
-    override suspend fun getWatchDates(forceRefresh: Boolean): Map<WatchedTitle, Long> = traktRepository.getWatchDates(forceRefresh)
+    override suspend fun getWatchDates(forceRefresh: Boolean, withMovies: Boolean): Map<WatchedTitle, Long> =
+        traktRepository.getWatchDates(forceRefresh, withMovies)
+
+    override suspend fun getPausedAt(): Map<Pair<MediaType, Int>, Long> = traktRepository.getPausedAt()
 
     override suspend fun addWatchHistory(titles: List<WatchedTitle>) = traktRepository.addWatchHistory(titles)
 

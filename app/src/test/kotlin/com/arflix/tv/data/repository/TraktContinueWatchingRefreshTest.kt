@@ -170,6 +170,36 @@ class TraktContinueWatchingRefreshTest {
         } catch (_: java.io.IOException) { }
     }
 
+    @Test fun positionsComeFromTraktItselfAlsoWhenMdbListFillsTheRow() = runBlocking {
+        coEvery { repositoryProviders.getProvider() } returns SyncProvider.MDBLIST
+        coEvery { repositoryProviders.readProviders(any()) } returns setOf(SyncProvider.MDBLIST)
+        coEvery { api.getPlaybackProgress(any(), any(), any(), any(), any(), any(), any()) } answers {
+            if (arg<Int?>(4) == 1) listOf("2026-09-20T10:00:00Z", "2026-09-22T10:00:00Z").map {
+                TraktPlaybackItem(1L, 95f, it, "episode", null, TraktEpisodeInfo(1, 1, "Pilot", TraktIds(), 60), show)
+            } else emptyList()
+        }
+        assertEquals(mapOf((MediaType.TV to 10) to java.time.Instant.parse("2026-09-22T10:00:00Z").toEpochMilli()), repository.getPausedAt())
+        coEvery { api.getPlaybackProgress(any(), any(), any(), any(), any(), any(), any()) } throws java.io.IOException("offline")
+        try {
+            repository.getPausedAt()
+            fail("An older position would replace the one on Trakt")
+        } catch (_: java.io.IOException) { }
+    }
+
+    @Test fun anMdbListEpisodeStartedAgainStaysInTheRow() = runBlocking {
+        fun paused(id: Int, at: Long) = ContinueWatchingItem(id = id, title = "Show $id", mediaType = MediaType.TV,
+            progress = 40, season = 1, episode = 1, updatedAtMs = at)
+        coEvery { repositoryProviders.getProvider() } returns SyncProvider.MDBLIST
+        coEvery { repositoryProviders.readProviders(any()) } returns setOf(SyncProvider.MDBLIST)
+        coEvery { mdb.getWatchedEpisodes() } returns setOf("show_tmdb:71:1:1", "show_tmdb:72:1:1")
+        coEvery { mdb.getWatchedShowsProgress() } returns emptyList()
+        coEvery { mdb.getWatchDates() } returns mapOf(
+            WatchedTitle(MediaType.TV, 71, 1, 1) to 1_000L, WatchedTitle(MediaType.TV, 72, 1, 1) to 9_000L)
+        coEvery { mdb.getContinueWatching(any()) } returns listOf(paused(71, 5_000L), paused(72, 5_000L))
+        repository.initializeWatchedCache()
+        assertEquals(listOf(71), repository.getMdbListContinueWatchingRow(forceRefresh = true).map { it.id })
+    }
+
     @Test fun importedHistoryIsSentWithoutADate() = runBlocking {
         val body = slot<TraktHistoryBody>()
         coEvery { api.addToHistory(any(), any(), any(), capture(body)) } returns mockk(relaxed = true)

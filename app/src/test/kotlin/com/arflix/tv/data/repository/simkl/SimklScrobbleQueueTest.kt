@@ -5,8 +5,12 @@ import com.arflix.tv.data.api.SimklScrobbleResponse
 import com.arflix.tv.data.model.MediaType
 import io.mockk.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.test.*
+import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.Assert.*
 import org.junit.Test
+import retrofit2.HttpException
 import retrofit2.Response
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -30,6 +34,26 @@ class SimklScrobbleQueueTest {
         runCurrent(); advanceTimeBy(20_501); runCurrent()
         coVerify(exactly = 1) { api.scrobbleStop("Bearer refreshed-token", "v2-client",
             match { it.progress == 40f && it.episode?.number == 3 }, any()) }
+    }
+
+    @Test fun aSavedPositionWaitsForItsTurnAndReportsARefusal() = runTest {
+        val api = mockk<SimklApi>(relaxed = true)
+        val auth = mockk<SimklAuthManager>()
+        coEvery { auth.getAccessToken() } returns "token"
+        every { auth.cacheIdentity(any()) } returns "same-connection"
+        every { auth.effectiveClientId } returns "v2-client"
+        coEvery { api.scrobblePause(any(), any(), any()) } returnsMany listOf(
+            Response.success(SimklScrobbleResponse(action = "pause")), Response.error(404, "".toResponseBody()))
+        val scrobbler = SimklScrobbler(api, auth).apply {
+            queueScope = backgroundScope
+            elapsedRealtimeMs = { testScheduler.currentTime }
+        }
+        scrobbler.saveResumePoint(MediaType.TV, 200, 40f, 1, 3)
+        val second = async { runCatching { scrobbler.saveResumePoint(MediaType.TV, 201, 40f, 1, 3) } }
+        advanceTimeBy(20_000); runCurrent()
+        assertFalse("Not sent yet", second.isCompleted)
+        advanceTimeBy(501); runCurrent()
+        assertEquals(404, (second.await().exceptionOrNull() as HttpException).code())
     }
 
     @Test fun queuedPauseCannotCrossAnAccountChange() = runTest {

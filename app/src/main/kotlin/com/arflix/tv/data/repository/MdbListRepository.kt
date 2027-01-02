@@ -1062,9 +1062,7 @@ class MdbListRepository @Inject constructor(
         }
         // Never from the HTTP cache: the response allows fifteen minutes of it, which painted a
         // stale row first and the current one moments later.
-        val items = (executeWithAuth(profileId) { authHeader, apiKey ->
-            api.getPlayback(authHeader = authHeader, apiKey = apiKey, cacheControl = "no-cache")
-        } ?: emptyList())
+        val items = readPlayback(profileId)
             .mapNotNull { mapPlaybackItem(it) }
             .sortedByDescending { it.updatedAtMs }
             .distinctBy { it.mediaType to it.id }
@@ -1075,6 +1073,21 @@ class MdbListRepository @Inject constructor(
         }
         items
     }
+
+    private suspend fun readPlayback(profileId: String): List<MdbPlaybackItem> =
+        executeWithAuth(profileId) { authHeader, apiKey ->
+            api.getPlayback(authHeader = authHeader, apiKey = apiKey, cacheControl = "no-cache")
+        } ?: emptyList()
+
+    /** When each title was last paused on MDBList. Throws when it cannot be read. */
+    suspend fun getPausedAt(): Map<Pair<MediaType, Int>, Long> = withContext(Dispatchers.IO) {
+        readPlayback(profileManager.getProfileIdSync()).mapNotNull { row ->
+            val title = row.movie?.ids?.tmdb?.let { MediaType.MOVIE to it } ?: row.show?.ids?.tmdb?.let { MediaType.TV to it }
+            title?.let { it to playbackTimeMs(row) }
+        }.sortedBy { it.second }.toMap()
+    }
+
+    private fun playbackTimeMs(row: MdbPlaybackItem): Long = row.updatedAtTs?.let { it * 1000L } ?: parseIsoMillis(row.updatedAt)
 
     /** The activity marks that move when a session is paused, finished or cleared; null if unreadable. */
     private suspend fun readPlaybackActivity(profileId: String): String? =
@@ -1122,7 +1135,7 @@ class MdbListRepository @Inject constructor(
         val progress = item.progress?.toFloatOrNull()?.roundToInt() ?: return null
         if (progress <= 0 || progress >= Constants.WATCHED_THRESHOLD) return null
         val durationSeconds = (item.runtime ?: 0).toLong() * 60L
-        val updatedMs = item.updatedAtTs?.let { it * 1000L } ?: parseIsoMillis(item.updatedAt)
+        val updatedMs = playbackTimeMs(item)
 
         return if (item.type == "movie") {
             val movie = item.movie ?: return null

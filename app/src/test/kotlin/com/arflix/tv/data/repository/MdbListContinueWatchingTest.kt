@@ -71,6 +71,18 @@ class MdbListContinueWatchingTest {
         )
     }
 
+    @Test fun `imported history groups episodes by show and season`() = runTest {
+        val body = io.mockk.slot<com.arflix.tv.data.api.MdbWatchedBody>()
+        coEvery { api.addWatched(any(), any(), capture(body)) } returns mockk(relaxed = true)
+        val tv = com.arflix.tv.data.model.MediaType.TV
+        repository.addWatchHistory(listOf(
+            WatchedTitle(com.arflix.tv.data.model.MediaType.MOVIE, 5), WatchedTitle(tv, 7, 1, 1), WatchedTitle(tv, 7, 1, 2)))
+        assertEquals(5, body.captured.movies!!.single().ids.tmdb)
+        val show = body.captured.shows!!.single()
+        assertEquals(7, show.ids.tmdb)
+        assertEquals(listOf(1, 2), show.seasons!!.single().episodes!!.map { it.number })
+    }
+
     @Test fun `paused sessions never come from the HTTP cache`() = runTest {
         repository.getContinueWatching()
         coVerify { api.getPlayback(null, "key", "no-cache") }
