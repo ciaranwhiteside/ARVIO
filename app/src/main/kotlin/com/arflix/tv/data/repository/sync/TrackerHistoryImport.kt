@@ -133,8 +133,9 @@ class TrackerHistoryImport @Inject constructor(
         }
         val plan = planTrackerImport(
             provider, profileId, localProgress, localWatched,
-            remotePausedAt = remote.getPausedAt(),
+            // First: for Simkl this also finds the TMDB ids of the paused titles.
             remoteWatched = remote.getWatchDates(forceRefresh = true),
+            remotePausedAt = remote.getPausedAt(),
             sent = sent[profileId to provider].orEmpty()
         )
         check(profileManager.getProfileIdSync() == profileId) { "Profile changed" }

@@ -121,6 +121,11 @@ class TrackerHistoryImportTest {
         assertNoPlan()
     }
 
+    @Test fun withoutArvioHistoryThereIsNothingToOffer() = runTest {
+        coEvery { local.getLocalWatchedTitles() } returns emptySet()
+        assertTrue(import.plan(SyncProvider.TRAKT)!!.isEmpty)
+    }
+
     @Test fun unreadablePositionsOfferNothing() = runTest {
         coEvery { remote.getPausedAt() } throws java.io.IOException("offline")
         assertNoPlan()
@@ -158,6 +163,8 @@ class TrackerHistoryImportTest {
         val progress = mutableListOf<Float>()
         import.send(import.plan(SyncProvider.TRAKT)!!) { progress += it }
         coVerifyOrder {
+            remote.getWatchDates(any(), any())
+            remote.getPausedAt()
             remote.addWatchHistory(listOf(movie(1), watched(7)))
             remote.saveResumePoint(match { it.id == 9 }, 40f)
             remote.saveResumePoint(match { it.id == 8 }, 40f)

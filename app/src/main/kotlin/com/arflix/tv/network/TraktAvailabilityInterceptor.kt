@@ -4,8 +4,10 @@ import com.arflix.tv.BuildConfig
 import com.arflix.tv.util.Constants
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.BufferedSink
 
 /** An edge HTML denial is not an OAuth rejection. Never let it invalidate a saved token. */
 class TraktAvailabilityInterceptor : Interceptor {
@@ -19,6 +21,8 @@ class TraktAvailabilityInterceptor : Interceptor {
                     header("trakt-api-version", "2")
                     Constants.TRAKT_CLIENT_ID.takeIf { it.isNotBlank() }?.let { header("trakt-api-key", it) }
                 }
+                // Trakt counts a title sent twice as two plays, and OkHttp sends again by itself when the connection drops.
+                if (original.method == "POST" && original.url.encodedPath == "/sync/history") post(original.body!!.oneShot())
             }
             .build() else original
         val response = chain.proceed(request)
@@ -38,6 +42,16 @@ class TraktAvailabilityInterceptor : Interceptor {
             .build()
         response.close()
         return unavailable
+    }
+
+    private fun RequestBody.oneShot(): RequestBody {
+        val body = this
+        return object : RequestBody() {
+            override fun contentType() = body.contentType()
+            override fun contentLength() = body.contentLength()
+            override fun writeTo(sink: BufferedSink) = body.writeTo(sink)
+            override fun isOneShot() = true
+        }
     }
 
     private companion object {

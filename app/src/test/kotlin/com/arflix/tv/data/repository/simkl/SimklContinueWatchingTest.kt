@@ -50,6 +50,15 @@ class SimklContinueWatchingTest {
             sync.getWatchDates(true).watchedAt(WatchedTitle(MediaType.TV, 200, 1, 4)))
     }
 
+    @Test fun aPausedShowWithoutTmdbIdIsKnownOnceTheHistoryWasRead() = runBlocking {
+        coEvery { api.getPlayback(any(), any()) } returns listOf(SimklPlaybackItem(
+            progress = 40f, pausedAt = watchedAt, show = SimklShowRef(ids = SimklIds(tvdb = "77")),
+            episode = SimklPlaybackEpisode(season = 1, number = 3)))
+        coEvery { tmdb.findByExternalId("77", any(), "tvdb_id") } returns TmdbFindResponse(tvResults = listOf(TmdbFindItem(id = 200)))
+        sync.getWatchDates(true)
+        assertEquals(mapOf((MediaType.TV to 200) to java.time.Instant.parse(watchedAt).toEpochMilli()), sync.getPausedAt())
+    }
+
     @Test fun importedHistoryIsSentWithSimklsUnknownDate() = runBlocking {
         val body = io.mockk.slot<SimklSyncHistoryBody>()
         coEvery { api.addToHistory(any(), any(), capture(body)) } returns retrofit2.Response.success(null)
