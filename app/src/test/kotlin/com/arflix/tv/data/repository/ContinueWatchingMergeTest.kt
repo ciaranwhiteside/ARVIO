@@ -250,6 +250,8 @@ class ContinueWatchingMergeTest {
         val merged = ContinueWatchingMerge.merge(listOf(episodeRemote), listOf(staleLocal)).first()
         assertEquals(0L, merged.resumePositionSeconds)
         assertEquals(60, merged.progress)
+        val next = ContinueWatchingMerge.merge(listOf(episodeRemote.copy(isUpNext = true)), listOf(staleLocal)).first()
+        assertEquals("A next episode has no position of its own", staleLocal.resumePositionSeconds, next.resumePositionSeconds)
     }
 
     @Test

@@ -10,6 +10,11 @@ import io.mockk.coVerify
 import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
@@ -20,6 +25,7 @@ import org.junit.Test
 import retrofit2.HttpException
 import retrofit2.Response
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class TrackerHistoryImportTest {
     private val hour = 3_600_000L
     private val manager = mockk<RemoteSyncManager>()
@@ -164,6 +170,19 @@ class TrackerHistoryImportTest {
         val rest = import.plan(SyncProvider.TRAKT)!!
         assertTrue(rest.watched.isEmpty())
         assertEquals(listOf(8), rest.inProgress.map { it.id })
+    }
+
+    @Test fun aWriteThatFailsAfterStopReportsNothing() = runTest {
+        val plan = import.plan(SyncProvider.TRAKT)!!
+        val answer = CompletableDeferred<Unit>()
+        coEvery { remote.addWatchHistory(any()) } coAnswers { answer.await() }
+        var ended: Throwable? = null
+        val job = launch { ended = runCatching { import.send(plan) { } }.exceptionOrNull() }
+        runCurrent()
+        job.cancel()
+        answer.completeExceptionally(java.net.SocketTimeoutException())
+        job.join()
+        assertTrue("The closed window would open again: $ended", ended is CancellationException)
     }
 
     @Test fun aProfileSwitchStopsTheImport() = runTest {

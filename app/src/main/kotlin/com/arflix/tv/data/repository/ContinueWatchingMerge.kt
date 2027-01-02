@@ -267,9 +267,11 @@ internal object ContinueWatchingMerge {
      *
      * Both timestamps have to be real for this to mean anything: an entry with
      * no timestamp sorts as epoch and would look stale against everything.
+     * A next episode holds no position, so it has none to put in place of the saved one.
      */
     fun isLocalPositionStale(remote: ContinueWatchingItem, local: ContinueWatchingItem): Boolean =
-        local.resumePositionSeconds > 0L &&
+        !remote.isUpNext &&
+            local.resumePositionSeconds > 0L &&
             local.updatedAtMs > 0L &&
             remote.updatedAtMs > 0L &&
             remote.updatedAtMs - local.updatedAtMs > Constants.TRACKER_OVERRIDES_LOCAL_POSITION_AFTER_MS

@@ -35,6 +35,18 @@ class RemoteSyncManagerTest {
         coVerify(exactly = 1) { trakt.getWatchDates(any(), withMovies = false) }
     }
 
+    @Test fun theNextEpisodeOfARewatchCountsWhenTheShowWasDatedByTheSamePlay() = runBlocking {
+        coEvery { store.readProviders(TrackingFeature.CONTINUE_WATCHING) } returns setOf(SyncProvider.TRAKT)
+        val next = ContinueWatchingItem(id = 1, title = "Show", mediaType = MediaType.TV,
+            progress = 0, season = 1, episode = 5, isUpNext = true, updatedAtMs = 5_000_000L)
+        suspend fun rewatched(showWatchedAt: Long): Boolean {
+            coEvery { trakt.getWatchDates(any(), any()) } returns mapOf(WatchedTitle(MediaType.TV, 1) to showWatchedAt)
+            return manager.titlesRewatchedHere(listOf(next), emptyList(), emptySet()).isNotEmpty()
+        }
+        assertTrue(rewatched(showWatchedAt = 5_005_000L))
+        assertEquals("Finished elsewhere since", false, rewatched(showWatchedAt = 9_000_000L))
+    }
+
     @Test fun aRewatchTheTrackerWasNeverToldOfIsKept() = runBlocking {
         coEvery { store.readProviders(TrackingFeature.CONTINUE_WATCHING) } returns setOf(SyncProvider.TRAKT)
         coEvery { trakt.getWatchDates(any(), any()) } returns emptyMap()

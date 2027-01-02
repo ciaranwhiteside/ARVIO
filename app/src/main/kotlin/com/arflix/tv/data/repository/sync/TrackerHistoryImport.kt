@@ -142,8 +142,12 @@ class TrackerHistoryImport @Inject constructor(
             // The write goes to the account of the active profile.
             check(profileManager.getProfileIdSync() == plan.profileId) { "Profile changed" }
             // Stopping halfway through a write would leave open whether the tracker has it.
-            withContext(NonCancellable) { block() }
-            currentCoroutineContext().ensureActive()
+            try {
+                withContext(NonCancellable) { block() }
+            } finally {
+                // Also when the last write failed: after Stop, nobody is waiting for that error.
+                currentCoroutineContext().ensureActive()
+            }
             onProgress(++done / steps.toFloat())
         }
         try {

@@ -82,7 +82,8 @@ class RemoteSyncManager @Inject constructor(
         return newest.filter { item ->
             val watchedAt = histories.mapNotNull { it?.watchedAt(item.watchedTitle()) }.maxOrNull()
             if (watchedAt == null) allRead && item.watchedTitle() in watchedHere
-            else item.updatedAtMs > watchedAt + PLAYBACK_REPORT_LAG_MS
+            // A show key has the date of its last play, which is the one that made this episode up next.
+            else item.updatedAtMs > watchedAt + if (item.isUpNext) -PLAYBACK_REPORT_LAG_MS else PLAYBACK_REPORT_LAG_MS
         }.mapTo(mutableSetOf()) { it.mediaType to it.id }
     }
 
