@@ -37,7 +37,7 @@ class WeTrakrRemoteProviderTest {
     @Test fun watchedResumeIsRemovedAndOnlyReportedAiredNextEpisodeAppears() = runBlocking {
         every { api.profileId() } returns "profile"
         coEvery { api.list(any(), any(), any(), "profile") } returns emptyList()
-        coEvery { api.list("watched", "episodes", any(), "profile") } returns listOf(row("""{"show":{"ids":{"tmdb":1396}},"season_number":1,"number":2}"""))
+        coEvery { api.list("watched", "episodes", any(), "profile") } returns listOf(row("""{"show":{"ids":{"tmdb":1396}},"season_number":1,"number":2,"tracked_at":"2026-09-06T10:00:00Z"}"""))
         coEvery { api.list("playing", "all", any(), "profile") } returns listOf(row("""{"type":"episode","show":{"ids":{"tmdb":1396},"title":"Example"},"season_number":1,"number":2,"playback":{"progress_percent":30}}"""))
         coEvery { api.list("watching", "shows", any(), "profile") } returns listOf(
             row("""{"ids":{"tmdb":1396},"title":"Example","next_watching_episode":{"season_number":1,"number":3,"air_date":"2020-01-01"}}"""),
@@ -45,6 +45,7 @@ class WeTrakrRemoteProviderTest {
             row("""{"ids":{"tmdb":3},"next_watching_episode":{"season_number":2,"number":1,"air_date":"2099-01-01"}}"""))
         val result = provider.getContinueWatching(true)
         assertEquals(1, result.size); assertEquals(3, result.single().episode); assertTrue(result.single().isUpNext)
+        assertEquals("When the show was last watched", weTrakrDate("2026-09-06T10:00:00Z"), result.single().updatedAtMs)
     }
     @Test fun anEpisodeStartedAgainAfterItWasWatchedComesBack() = runBlocking {
         every { api.profileId() } returns "profile"

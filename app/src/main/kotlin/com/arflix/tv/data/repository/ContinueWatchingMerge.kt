@@ -162,9 +162,11 @@ internal object ContinueWatchingMerge {
         }
         val aheadOfTracker = (freshestLocal.values.filter { it.isHomeServerProgress } + rewatchedHere)
             .filter { item ->
+                // The next episode of a rewatch and the tracker's own next one date from the same play.
+                val headStartMs = if (item.isUpNext && !item.isHomeServerProgress) -PLAYBACK_REPORT_LAG_MS else PLAYBACK_REPORT_LAG_MS
                 item.showKey() in remoteShows && remoteItems.none { remote ->
                     remote.showKey() == item.showKey() &&
-                        (remote.exactKey() == item.exactKey() || remote.updatedAtMs + PLAYBACK_REPORT_LAG_MS >= item.updatedAtMs)
+                        (remote.exactKey() == item.exactKey() || remote.updatedAtMs + headStartMs >= item.updatedAtMs)
                 }
             }
             .sortedBy { it.updatedAtMs }

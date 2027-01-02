@@ -263,6 +263,7 @@ class TraktContinueWatchingRefreshTest {
 
         val next = repository.getMdbListContinueWatchingRow(forceRefresh = true).single()
         assertEquals(3, next.episode)
+        assertEquals("When the show was last watched", 1_000L, next.updatedAtMs)
         assertTrue(next.isUpNext)
         repository.getMdbListContinueWatchingRow(forceRefresh = true)
         coVerify(exactly = 1) { tmdb.getTvSeason(77, 1, any(), any()) }

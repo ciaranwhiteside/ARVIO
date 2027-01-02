@@ -94,6 +94,15 @@ class ContinueWatchingMergeTest {
         assertEquals("The tracker moved on since", 2, merged(rewatch.copy(updatedAtMs = 90)).season)
     }
 
+    @Test fun theNextEpisodeOfARewatchStaysWhenTheTrackerHeardOfTheSamePlay() {
+        val played = 10 * PLAYBACK_REPORT_LAG_MS
+        val next = remote.copy(season = 1, episode = 5, updatedAtMs = played)
+        fun seasonWithTrackerAt(at: Long) = ContinueWatchingMerge.merge(
+            listOf(remote.copy(updatedAtMs = at)), listOf(next), rewatchedTitles = setOf(MediaType.TV to 10)).single().season
+        assertEquals(1, seasonWithTrackerAt(played + 5_000))
+        assertEquals("Went on elsewhere since", 2, seasonWithTrackerAt(played + PLAYBACK_REPORT_LAG_MS + 1))
+    }
+
     @Test fun playbackUpdateMovesTheShowToTheFrontKeepingOneEntryAndItsArtwork() {
         val row = listOf(vod, remote.copy(posterPath = "poster"))
         val next = remote.copy(episode = 4, posterPath = null, updatedAtMs = 900)

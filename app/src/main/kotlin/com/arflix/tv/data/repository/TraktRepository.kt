@@ -2552,6 +2552,8 @@ class TraktRepository @Inject constructor(
             .toSet()
         val upNextCandidates = mdbListUpNextCandidates(requestProfileId)
             .filter { it.item.id !in pausedShowIds }
+            // Dated here, so the entries saved on disk get it too: Home compares it with this device.
+            .map { it.copy(item = it.item.copy(updatedAtMs = traktDateMs(it.lastActivityAt))) }
 
         val candidates = pausedCandidates + upNextCandidates
 

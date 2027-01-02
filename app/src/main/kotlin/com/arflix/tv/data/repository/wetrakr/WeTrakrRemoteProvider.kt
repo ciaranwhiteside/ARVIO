@@ -124,6 +124,9 @@ class WeTrakrRemoteProvider @Inject constructor(private val api: WeTrakrReposito
         val watched = watchDates(forceRefresh, profile)
         val playing = api.list("playing", "all", forceRefresh, profile)
         val watching = api.list("watching", "shows", forceRefresh, profile)
+        // A next episode comes without a date; Home compares it with what was played on this device.
+        val showWatchedAt = watched.entries.filter { it.key.mediaType == MediaType.TV }
+            .groupingBy { it.key.id }.fold(0L) { newest, entry -> maxOf(newest, entry.value) }
         val result = mutableListOf<ContinueWatchingItem>()
         fun add(row: JsonObject, upNext: Boolean) {
             val isMovie = row.text("type") == "movie"
@@ -142,7 +145,8 @@ class WeTrakrRemoteProvider @Inject constructor(private val api: WeTrakrReposito
             val playback = row.obj("playback")
             val progress = if (upNext) 0 else playback.text("progress_percent")?.toFloatOrNull()?.toInt()?.coerceIn(0, 100) ?: return
             if (!upNext && (progress <= 0 || progress >= 90)) return
-            val updatedAt = weTrakrDate(playback.text("tracked_at") ?: row.text("tracked_at"))
+            val updatedAt = if (upNext) showWatchedAt[id] ?: 0L
+                else weTrakrDate(playback.text("tracked_at") ?: row.text("tracked_at"))
             if (watchedAt != null && !isRewatchInProgress(watchedAt, updatedAt, progress)) return
             val duration = playback.int("runtime_seconds")?.toLong() ?: 0L
             result += ContinueWatchingItem(id = id, title = show.text("title").orEmpty(), mediaType = if (isMovie) MediaType.MOVIE else MediaType.TV,
