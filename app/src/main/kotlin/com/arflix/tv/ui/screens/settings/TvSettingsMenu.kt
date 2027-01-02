@@ -138,11 +138,14 @@ internal fun tvRowIndex(section: String, rowId: Int): Int =
 /** Profile picker switch on the Accounts page. */
 internal const val ACCOUNT_PROFILE_PICKER_ROW = 23
 
+/** Brings what was watched in ARVIO to the connected trackers. */
+internal const val ACCOUNT_TRACKER_IMPORT_ROW = 24
+
 /** Rows of the pages drawn by AccountsSettings, in the order the remote walks them. */
 internal fun tvAccountRows(section: String): List<Int> = when (section) {
     // ARVIO Cloud and its sync, profile picker, watch history services with their sync, what
     // each of them is used for, Discord.
-    "accounts" -> listOf(0, 14, ACCOUNT_PROFILE_PICKER_ROW, 1, 2, 3, 4, 15, 5, 6, 7, 8, 9, 10, 13)
+    "accounts" -> listOf(0, 14, ACCOUNT_PROFILE_PICKER_ROW, 1, 2, 3, 4, 15, ACCOUNT_TRACKER_IMPORT_ROW, 5, 6, 7, 8, 9, 10, 13)
     UPDATES_SECTION -> listOf(16, 17)
     PRIVACY_SECTION -> listOf(18, 22, 19, 20, 21)
     else -> emptyList()

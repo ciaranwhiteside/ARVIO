@@ -13,12 +13,16 @@ import com.arflix.tv.data.api.SimklIds
 import com.arflix.tv.data.api.SimklMovieRef
 import com.arflix.tv.data.api.SimklSeasonRef
 import com.arflix.tv.data.api.SimklShowRef
+import com.arflix.tv.data.api.SIMKL_UNKNOWN_DATE
 import com.arflix.tv.data.api.SimklSyncHistoryBody
 import com.arflix.tv.data.api.TmdbApi
 import com.arflix.tv.data.model.MediaItem
 import com.arflix.tv.data.model.MediaType
 import com.arflix.tv.data.repository.ContinueWatchingItem
+import com.arflix.tv.data.repository.WatchedTitle
+import com.arflix.tv.data.repository.episodesByShow
 import com.arflix.tv.data.repository.sync.SyncProviderStore
+import com.arflix.tv.data.repository.watchedEpisodeTitle
 import com.arflix.tv.util.AppLogger
 import com.arflix.tv.util.Constants
 import com.google.gson.Gson
@@ -91,6 +95,8 @@ class SimklSyncService @Inject constructor(
     private var lastPlaybackWatermark: String? = null
     private var lastPlaybackMarkers: Map<String, String?>? = null
     private var lastSyncAttemptTime: Long = Long.MIN_VALUE
+    /** Of the last real attempt; the snapshot stays complete when a later one fails. */
+    private var lastSyncSucceeded = false
     internal var elapsedRealtimeMs: () -> Long = { android.os.SystemClock.elapsedRealtime() }
 
     private var snapshotMovies: SimklAllItemsResponse? = null
@@ -229,6 +235,7 @@ class SimklSyncService @Inject constructor(
             return@withLock (snapshotComplete && playbackComplete)
         }
         lastSyncAttemptTime = now
+        lastSyncSucceeded = false
 
         try {
             val activities = simklApi.getActivities(authHeader, clientId)
@@ -284,10 +291,12 @@ class SimklSyncService @Inject constructor(
                 }
                 if (outcome.libraryComplete || outcome.playbackComplete) persistSnapshot(lastActivityTimestamp)
 
-                outcome.libraryComplete && outcome.playbackComplete
+                lastSyncSucceeded = outcome.libraryComplete && outcome.playbackComplete
+                lastSyncSucceeded
             } else {
                 AppLogger.d("SimklSyncService", "Simkl activities unchanged ($currentActivityDate). Skipping sync.")
                 lastActivityCheckTime = now
+                lastSyncSucceeded = true
                 true
             }
         } catch (e: CancellationException) {
@@ -985,6 +994,53 @@ class SimklSyncService @Inject constructor(
     suspend fun getWatchedEpisodes(): Set<String> {
         syncIfNeeded()
         return cachedWatchedEpisodes.toSet()
+    }
+
+    /** All that Simkl has as watched, with the last date of each title. Throws when it cannot be read in full. */
+    suspend fun getWatchDates(forceRefresh: Boolean = false): Map<WatchedTitle, Long> {
+        check(syncIfNeeded(forceRefresh)) { "SIMKL watch history is unavailable" }
+        return syncMutex.withLock {
+            check(!forceRefresh || lastSyncSucceeded) { "SIMKL watch history is not up to date" }
+            fun date(key: String) = maxOf(completionTimes[key] ?: 0L, recentCompletions[key] ?: 0L)
+            buildMap {
+                cachedWatchedMovies.forEach { put(WatchedTitle(MediaType.MOVIE, it), date("movie:$it")) }
+                // A completed show can come without its episodes; it stands for all of them.
+                completedShows.forEach { put(WatchedTitle(MediaType.TV, it), date("show:$it")) }
+                cachedWatchedEpisodes.forEach { key -> watchedEpisodeTitle(key)?.let { put(it, date(key)) } }
+            }
+        }
+    }
+
+    /** When each title was last paused on Simkl. Throws when it cannot be read. */
+    suspend fun getPausedAt(): Map<WatchedTitle, Long> {
+        val token = checkNotNull(authManager.getAccessToken()) { "SIMKL is not connected" }
+        return simklApi.getPlayback("Bearer $token", clientId).mapNotNull { row ->
+            val title = row.movie?.let { resolvedTmdbId(it.ids, MediaType.MOVIE, it.title, it.year)?.let { id -> WatchedTitle(MediaType.MOVIE, id) } }
+                ?: (row.show ?: row.anime)?.let { resolvedTmdbId(it.ids, MediaType.TV, it.title, it.year) }
+                    ?.let { WatchedTitle(MediaType.TV, it, row.episode?.season, row.episode?.number) }
+            title?.let { it to parseTimestamp(row.pausedAt) }
+        }.sortedBy { it.second }.toMap()
+    }
+
+    /** Adds [titles] to the watch history without a date. Throws when Simkl did not take them. */
+    suspend fun addWatchHistory(titles: List<WatchedTitle>) {
+        val token = checkNotNull(authManager.getAccessToken()) { "SIMKL is not connected" }
+        val body = SimklSyncHistoryBody(
+            movies = titles.filter { it.mediaType == MediaType.MOVIE }
+                .map { SimklMovieRef(ids = SimklIds(tmdb = it.id), watchedAt = SIMKL_UNKNOWN_DATE) }.ifEmpty { null },
+            shows = titles.episodesByShow().map { (show, seasons) ->
+                SimklShowRef(
+                    ids = SimklIds(tmdb = show),
+                    useTvdbAnimeSeasons = true,
+                    seasons = seasons.map { (season, episodes) ->
+                        SimklSeasonRef(season, episodes.map { SimklEpisodeRef(number = it, watchedAt = SIMKL_UNKNOWN_DATE) })
+                    }
+                )
+            }.ifEmpty { null }
+        )
+        val response = simklApi.addToHistory("Bearer $token", clientId, body)
+        if (!response.isSuccessful) throw retrofit2.HttpException(response)
+        lastActivityCheckTime = 0L
     }
 
     suspend fun getWatchlistItems(): List<MediaItem> {

@@ -8,6 +8,7 @@ import com.arflix.tv.data.api.SimklScrobbleBody
 import com.arflix.tv.data.api.SimklShowRef
 import com.arflix.tv.data.model.MediaType
 import com.arflix.tv.util.AppLogger
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -16,6 +17,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import retrofit2.HttpException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -33,7 +35,9 @@ class SimklScrobbler @Inject constructor(
         val mediaType: MediaType,
         val tmdbId: Int,
         val season: Int? = null,
-        val episode: Int? = null
+        val episode: Int? = null,
+        /** Told how the write ended, for a sender that waits for it. */
+        val result: CompletableDeferred<Unit>? = null
     )
 
     private companion object {
@@ -82,6 +86,15 @@ class SimklScrobbler @Inject constructor(
         submit(Command(Action.PAUSE, authManager.cacheIdentity(token), body, mediaType, tmdbId, season, episode))
     }
 
+    /** A pause that returns once Simkl has it, which takes up to 20 seconds per write, and throws when Simkl refused it. */
+    suspend fun saveResumePoint(mediaType: MediaType, tmdbId: Int, progress: Float, season: Int?, episode: Int?) {
+        val token = checkNotNull(authManager.getAccessToken()) { "SIMKL is not connected" }
+        val body = buildScrobbleBody(mediaType, tmdbId, progress, season, episode, isAnime = false)
+        val result = CompletableDeferred<Unit>()
+        submit(Command(Action.PAUSE, authManager.cacheIdentity(token), body, mediaType, tmdbId, season, episode, result))
+        result.await()
+    }
+
     suspend fun scrobbleStop(
         mediaType: MediaType,
         tmdbId: Int,
@@ -121,7 +134,8 @@ class SimklScrobbler @Inject constructor(
             } else {
                 val tail = commandQueue.lastOrNull()
                 if (tail != null && isSameMedia(tail, command) && tail.action != Action.STOP && command.action != Action.STOP) {
-                    commandQueue.removeLast()
+                    // The newer position of the same title takes its place.
+                    commandQueue.removeLast().result?.complete(Unit)
                     commandQueue.addLast(command)
                 } else {
                     commandQueue.addLast(command)
@@ -168,11 +182,17 @@ class SimklScrobbler @Inject constructor(
     }
 
     private suspend fun execute(command: Command) {
+        val failure = write(command)
+        if (failure == null) command.result?.complete(Unit) else command.result?.completeExceptionally(failure)
+    }
+
+    /** Null when Simkl took it. */
+    private suspend fun write(command: Command): Exception? {
         try {
-            val activeToken = authManager.getAccessToken() ?: return
+            val activeToken = authManager.getAccessToken() ?: return IllegalStateException("SIMKL is not connected")
             // V2 access tokens rotate. Keep queued events for the same connection,
             // but never send them after an account/profile connection has changed.
-            if (command.accountIdentity != authManager.cacheIdentity(activeToken)) return
+            if (command.accountIdentity != authManager.cacheIdentity(activeToken)) return IllegalStateException("SIMKL account changed")
             val authHeader = "Bearer $activeToken"
             val response = when (command.action) {
                 Action.START -> simklApi.scrobbleStart(authHeader, clientId, command.body)
@@ -184,12 +204,15 @@ class SimklScrobbler @Inject constructor(
                     "SimklScrobbler",
                     "${command.action} rejected for tmdbId=${command.tmdbId}: HTTP ${response.code()}"
                 )
+                return HttpException(response)
             }
+            return null
         } catch (e: Exception) {
             AppLogger.e(
                 "SimklScrobbler",
                 "Error scrobbling ${command.action} for tmdbId=${command.tmdbId}: ${e.message}"
             )
+            return e
         }
     }
 

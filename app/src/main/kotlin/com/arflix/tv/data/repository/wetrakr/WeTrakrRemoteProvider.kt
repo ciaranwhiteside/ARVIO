@@ -3,6 +3,10 @@ package com.arflix.tv.data.repository.wetrakr
 import com.arflix.tv.data.model.MediaItem
 import com.arflix.tv.data.model.MediaType
 import com.arflix.tv.data.repository.ContinueWatchingItem
+import com.arflix.tv.data.repository.WatchedTitle
+import com.arflix.tv.data.repository.episodesByShow
+import com.arflix.tv.data.repository.isRewatchInProgress
+import com.arflix.tv.data.repository.watchedEpisodeTitle
 import com.arflix.tv.data.repository.sync.RemoteSyncProvider
 import com.arflix.tv.data.repository.sync.RemoteWatchlistResult
 import com.arflix.tv.data.repository.sync.SyncProvider
@@ -35,7 +39,19 @@ internal fun weTrakrPlaybackRef(type: MediaType, id: Int, season: Int?, episode:
         mapOf("show" to mapOf("ids" to mapOf("tmdb" to id)), "episode" to mapOf("season" to season, "number" to episode))
     }
 }
-internal fun weTrakrWriteSucceeded(result: JsonElement): Boolean {
+internal fun weTrakrHistoryBody(titles: List<WatchedTitle>): Map<String, Any> {
+    fun ids(tmdb: Int) = mapOf("tmdb" to tmdb)
+    return mapOf(
+        "allow_rewatch" to false,
+        "movies" to titles.filter { it.mediaType == MediaType.MOVIE }.map { mapOf("ids" to ids(it.id), "status" to "watched") },
+        "shows" to titles.episodesByShow().map { (show, seasons) ->
+            mapOf("ids" to ids(show), "status" to "watched", "seasons" to seasons.map { (season, episodes) ->
+                mapOf("number" to season, "episodes" to episodes.map { mapOf("number" to it, "status" to "watched") })
+            })
+        }
+    )
+}
+internal fun weTrakrWriteSucceeded(result: JsonElement, unknownTitlesAreFine: Boolean = false): Boolean {
     if (!result.isJsonObject) return false
     fun entries(value: JsonElement?): List<JsonElement> = when {
         value == null || value.isJsonNull -> emptyList()
@@ -44,7 +60,7 @@ internal fun weTrakrWriteSucceeded(result: JsonElement): Boolean {
         else -> listOf(value)
     }
     val obj = result.asJsonObject
-    if (entries(obj.get("notFound")).isNotEmpty()) return false
+    if (!unknownTitlesAreFine && entries(obj.get("notFound")).isNotEmpty()) return false
     return entries(obj.get("errored")).all { item ->
         // Explicitly idempotent watched writes only; other item errors must surface.
         item.isJsonObject && (item.asJsonObject.text("message") ?: item.asJsonObject.text("error")) == "Already watched!"
@@ -84,12 +100,35 @@ class WeTrakrRemoteProvider @Inject constructor(private val api: WeTrakrReposito
     }
     override suspend fun getWatchedMovies() = api.list("watched", "movies").mapNotNull { it.tmdb() }.toSet()
     override suspend fun getWatchedEpisodes() = api.list("watched", "episodes").mapNotNull(::weTrakrEpisodeKey).toSet()
+    override suspend fun getWatchDates(forceRefresh: Boolean, withMovies: Boolean): Map<WatchedTitle, Long> =
+        watchDates(forceRefresh, api.profileId())
+    override suspend fun getPausedAt(): Map<WatchedTitle, Long> = api.list("playing", "all", true).mapNotNull { row ->
+        val isMovie = row.text("type") == "movie"
+        val id = (if (isMovie) row else row.obj("show")).tmdb() ?: return@mapNotNull null
+        val title = if (isMovie) WatchedTitle(MediaType.MOVIE, id)
+            else WatchedTitle(MediaType.TV, id, row.int("season_number"), row.int("number"))
+        title to weTrakrDate(row.obj("playback").text("tracked_at") ?: row.text("tracked_at"))
+    }.sortedBy { it.second }.toMap()
+    private suspend fun watchDates(force: Boolean, profile: String): Map<WatchedTitle, Long> = buildMap {
+        suspend fun add(target: String, title: (JsonObject) -> WatchedTitle?) = api.list("watched", target, force, profile).forEach { row ->
+            title(row)?.let { put(it, maxOf(get(it) ?: 0L, weTrakrDate(row.text("tracked_at")))) }
+        }
+        add("movies") { row -> row.tmdb()?.let { WatchedTitle(MediaType.MOVIE, it) } }
+        add("episodes") { row -> weTrakrEpisodeKey(row)?.let(::watchedEpisodeTitle) }
+    }
+    override suspend fun addWatchHistory(titles: List<WatchedTitle>) {
+        val result = api.request("/sync/tracking", "POST", weTrakrHistoryBody(titles)).first
+        api.invalidate()
+        if (!weTrakrWriteSucceeded(result, unknownTitlesAreFine = true)) throw WeTrakrError(422, "item_errors")
+    }
     override suspend fun getContinueWatching(forceRefresh: Boolean): List<ContinueWatchingItem> {
         val profile = api.profileId()
-        val watchedMovies = api.list("watched", "movies", forceRefresh, profile).mapNotNull { it.tmdb() }.toSet()
-        val watchedEpisodes = api.list("watched", "episodes", forceRefresh, profile).mapNotNull(::weTrakrEpisodeKey).toSet()
+        val watched = watchDates(forceRefresh, profile)
         val playing = api.list("playing", "all", forceRefresh, profile)
         val watching = api.list("watching", "shows", forceRefresh, profile)
+        // A next episode comes without a date; Home compares it with what was played on this device.
+        val showWatchedAt = watched.entries.filter { it.key.mediaType == MediaType.TV }
+            .groupingBy { it.key.id }.fold(0L) { newest, entry -> maxOf(newest, entry.value) }
         val result = mutableListOf<ContinueWatchingItem>()
         fun add(row: JsonObject, upNext: Boolean) {
             val isMovie = row.text("type") == "movie"
@@ -99,7 +138,8 @@ class WeTrakrRemoteProvider @Inject constructor(private val api: WeTrakrReposito
             val season = if (isMovie) null else ep.int("season_number") ?: return
             val episode = if (isMovie) null else ep.int("number") ?: return
             if (!isMovie && (season!! < 0 || episode!! < 1)) return
-            if (isMovie && id in watchedMovies || !isMovie && "show_tmdb:$id:$season:$episode" in watchedEpisodes) return
+            val watchedAt = watched[if (isMovie) WatchedTitle(MediaType.MOVIE, id) else WatchedTitle(MediaType.TV, id, season, episode)]
+            if (upNext && watchedAt != null) return
             if (upNext) {
                 val date = ep.text("air_date") ?: ep.text("release_date") ?: return
                 if (date.take(10) > java.time.LocalDate.now(java.time.ZoneOffset.UTC).toString()) return
@@ -107,12 +147,15 @@ class WeTrakrRemoteProvider @Inject constructor(private val api: WeTrakrReposito
             val playback = row.obj("playback")
             val progress = if (upNext) 0 else playback.text("progress_percent")?.toFloatOrNull()?.toInt()?.coerceIn(0, 100) ?: return
             if (!upNext && (progress <= 0 || progress >= 90)) return
+            val updatedAt = if (upNext) showWatchedAt[id] ?: 0L
+                else weTrakrDate(playback.text("tracked_at") ?: row.text("tracked_at"))
+            if (watchedAt != null && !isRewatchInProgress(watchedAt, updatedAt, progress)) return
             val duration = playback.int("runtime_seconds")?.toLong() ?: 0L
             result += ContinueWatchingItem(id = id, title = show.text("title").orEmpty(), mediaType = if (isMovie) MediaType.MOVIE else MediaType.TV,
                 progress = progress, season = season, episode = episode, episodeTitle = ep.text("title"),
                 posterPath = show.text("poster_path"), backdropPath = show.text("backdrop_path"), episodeStillPath = if (isMovie) null else ep.text("still_path"),
                 isUpNext = upNext, durationSeconds = duration, resumePositionSeconds = duration * progress / 100,
-                updatedAtMs = weTrakrDate(playback.text("tracked_at") ?: row.text("tracked_at")))
+                updatedAtMs = updatedAt)
         }
         playing.forEach { add(it, false) }
         watching.forEach { row -> if (result.none { it.mediaType == MediaType.TV && it.id == row.tmdb() }) add(row, true) }

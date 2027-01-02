@@ -3,6 +3,7 @@ package com.arflix.tv.data.repository.sync
 import com.arflix.tv.data.model.MediaItem
 import com.arflix.tv.data.model.MediaType
 import com.arflix.tv.data.repository.ContinueWatchingItem
+import com.arflix.tv.data.repository.WatchedTitle
 
 /**
  * A remote sync backend (Trakt or MDBList) that a profile can connect to.
@@ -42,6 +43,10 @@ interface RemoteSyncProvider {
         isAnime: Boolean = false
     )
 
+    /** Saves where a title was left, outside playback. Returns once it arrived, throws when it did not. */
+    suspend fun saveResumePoint(item: ContinueWatchingItem, progress: Float) =
+        scrobblePause(item.mediaType, item.id, progress, item.season, item.episode)
+
     /** Periodic progress heartbeat. Providers with strict write locks may ignore it. */
     suspend fun scrobbleProgress(
         mediaType: MediaType,
@@ -75,6 +80,22 @@ interface RemoteSyncProvider {
     suspend fun getWatchedMovies(): Set<Int>
 
     suspend fun getWatchedEpisodes(): Set<String>
+
+    /**
+     * All that the provider has as watched, with the last date of each title (0 without one).
+     * Unlike the sets above it throws when the history could not be read in full.
+     * Without [withMovies] the provider may leave films out.
+     */
+    suspend fun getWatchDates(forceRefresh: Boolean = false, withMovies: Boolean = true): Map<WatchedTitle, Long>
+
+    /**
+     * When each title was last paused, read from the provider now. Throws when that failed.
+     * [getContinueWatching] is the row for Home: shortened, and saved rows stand in for a failed read.
+     */
+    suspend fun getPausedAt(): Map<WatchedTitle, Long>
+
+    /** Adds watched titles, undated where the provider can do that. Throws when they were not taken. */
+    suspend fun addWatchHistory(titles: List<WatchedTitle>)
 
     // ===== Continue Watching (remote paused sessions) =====
 

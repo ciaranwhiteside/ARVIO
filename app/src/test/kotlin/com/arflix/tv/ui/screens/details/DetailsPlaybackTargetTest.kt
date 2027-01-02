@@ -69,6 +69,7 @@ class DetailsPlaybackTargetTest {
     private lateinit var history: CompletableDeferred<WatchHistoryEntry?>
     private lateinit var progress: CompletableDeferred<Unit>
     private var watched = emptySet<String>()
+    private var trackerRow = emptyList<ContinueWatchingItem>()
     private val idleSyncing = MutableStateFlow(false)
     private val idleCompleted = MutableStateFlow(0L)
     private val idleCoordinator = mockk<IdleReturnCoordinator>(relaxed = true)
@@ -125,6 +126,16 @@ class DetailsPlaybackTargetTest {
         progress.complete(Unit)
         runCurrent()
         assertTarget(model, 2, 2, null)
+    }
+
+    @Test fun aRewatchPausedInAnotherAppResumesWhereTheTrackerHasIt() = runTest {
+        watched = setOf("show_tmdb:42:1:1", "show_tmdb:42:1:2")
+        trackerRow = listOf(ContinueWatchingItem(id = 42, title = "Fixture", mediaType = MediaType.TV, progress = 40,
+            durationSeconds = 3_000L, season = 1, episode = 2, updatedAtMs = 5_000L))
+        val model = open(item(MediaType.TV), initialSeason = 1, initialEpisode = 2)
+        history.complete(null)
+        runCurrent()
+        assertTarget(model, 1, 2, 1_200_000L)
     }
 
     @Test fun episodesOnlyAHomeServerHasJoinTheSeasonAndExtendTheSeasonBar() = runTest {
@@ -384,7 +395,8 @@ class DetailsPlaybackTargetTest {
         coEvery { trakt.getLocalContinueWatchingEntry(any(), any(), any(), any()) } returns null
         coEvery { trakt.getBestLocalContinueWatchingEntry(any(), any()) } returns null
         val remote = mockk<RemoteSyncManager>(relaxed = true)
-        coEvery { remote.isRemoteConnected(any()) } returns false
+        coEvery { remote.isRemoteConnected(any()) } answers { trackerRow.isNotEmpty() }
+        coEvery { remote.getContinueWatching(any()) } answers { trackerRow }
         val api = mockk<TmdbApi>(relaxed = true)
         coEvery { api.getTvDetails(42, any()) } coAnswers {
             progress.await()

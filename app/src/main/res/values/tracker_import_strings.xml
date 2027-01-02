@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracker_import_row">Bring ARVIO history to your tracker</string>
+    <string name="tracker_import_row_desc">Add what you watched here before you connected</string>
+    <string name="tracker_import_row_checking">Comparing your history…</string>
+    <string name="tracker_import_row_action">Compare</string>
+    <string name="tracker_import_connected">%1$s connected</string>
+    <string name="tracker_import_connected_as">%1$s connected as @%2$s</string>
+    <string name="tracker_import_title">Bring your ARVIO progress along?</string>
+    <string name="tracker_import_subtitle">%1$s doesn\'t know about these yet.</string>
+    <string name="tracker_import_in_progress">In progress: %1$d</string>
+    <string name="tracker_import_rewatch">Rewatch</string>
+    <string name="tracker_import_percent">%1$d%% watched</string>
+    <string name="tracker_import_more">+%1$d more</string>
+    <plurals name="tracker_import_movies">
+        <item quantity="one">%d film</item>
+        <item quantity="other">%d films</item>
+    </plurals>
+    <plurals name="tracker_import_episodes">
+        <item quantity="one">%d episode</item>
+        <item quantity="other">%d episodes</item>
+    </plurals>
+    <string name="tracker_import_watched">Watched: %1$s</string>
+    <string name="tracker_import_undated">Added without a date, so they don\'t all count as watched today.</string>
+    <string name="tracker_import_dated_today">%1$s may show today as the date you watched them.</string>
+    <string name="tracker_import_send">Bring to %1$s</string>
+    <string name="tracker_import_not_now">Not now</string>
+    <string name="tracker_import_footer">Nothing is removed from %1$s. You can do this later in Settings.</string>
+    <string name="tracker_import_sending">Bringing your progress to %1$s…</string>
+    <string name="tracker_import_sending_desc">Stay on this screen until it is done.</string>
+    <string name="tracker_import_stop">Stop</string>
+    <string name="tracker_import_done">All set</string>
+    <string name="tracker_import_done_desc">It can take a few minutes until %1$s shows everything.</string>
+    <string name="tracker_import_failed">Not everything arrived</string>
+    <string name="tracker_import_failed_desc">What was sent is on %1$s, and nothing is lost in ARVIO. Try again to send the rest.</string>
+    <string name="tracker_import_nothing">Nothing to bring over right now.</string>
+    <string name="tracker_import_unreadable">The history on %1$s could not be read, so nothing was sent. Try again later.</string>
+</resources>

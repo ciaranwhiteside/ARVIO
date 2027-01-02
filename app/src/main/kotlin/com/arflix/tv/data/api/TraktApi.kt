@@ -1,5 +1,6 @@
 package com.arflix.tv.data.api
 
+import com.arflix.tv.network.SendOnce
 import com.arflix.tv.util.Constants
 import com.google.gson.annotations.SerializedName
 import retrofit2.http.Body
@@ -9,6 +10,7 @@ import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
+import retrofit2.http.Tag
 import retrofit2.Response
 
 /**
@@ -119,7 +121,8 @@ interface TraktApi {
         @Header("Authorization") auth: String,
         @Header("trakt-api-key") clientId: String,
         @Header("trakt-api-version") version: String = "2",
-        @Body body: TraktHistoryBody
+        @Body body: TraktHistoryBody,
+        @Tag sendOnce: SendOnce? = null
     ): TraktSyncResponse
 
     @POST("sync/history/remove")
@@ -561,7 +564,8 @@ data class TraktHistorySeason(
 )
 
 data class TraktHistoryEpisodeNumber(
-    val number: Int
+    val number: Int,
+    @SerializedName("watched_at") val watchedAt: String? = null
 )
 
 data class TraktWatchlistBody(
@@ -576,8 +580,12 @@ data class TraktScrobbleBody(
     val progress: Float
 )
 
+/** For `watched_at`: watched, but not known when. Trakt takes the time of the request without it. */
+const val TRAKT_UNKNOWN_DATE = "unknown"
+
 data class TraktMovieId(
-    val ids: TraktIds
+    val ids: TraktIds,
+    @SerializedName("watched_at") val watchedAt: String? = null
 )
 
 data class TraktShowId(

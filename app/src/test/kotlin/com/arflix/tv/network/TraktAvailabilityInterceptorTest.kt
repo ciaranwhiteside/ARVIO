@@ -2,14 +2,22 @@ package com.arflix.tv.network
 
 import io.mockk.every
 import io.mockk.mockk
+import okhttp3.Dns
 import okhttp3.Interceptor
+import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.ResponseBody.Companion.toResponseBody
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.SocketPolicy
 import org.junit.Assert.*
 import org.junit.Test
+import java.io.IOException
+import java.net.InetAddress
 
 class TraktAvailabilityInterceptorTest {
     private fun response(status: Int, body: String, type: String = "application/json", host: String = "api.trakt.tv"): Response {
@@ -58,6 +66,33 @@ class TraktAvailabilityInterceptorTest {
                 assertEquals(status, it.code)
                 assertEquals("""{"error":"fixture"}""", it.body!!.string())
             }
+        }
+    }
+
+    @Test fun onlyATaggedRequestIsNotSentAgainWhenTheConnectionDrops() {
+        assertEquals(2, requestsWhenTheConnectionDrops(SendOnce))
+        assertEquals("Everything else is", 3, requestsWhenTheConnectionDrops(null))
+    }
+
+    private fun requestsWhenTheConnectionDrops(tag: SendOnce?): Int {
+        val server = MockWebServer()
+        // OkHttp only sends again on a connection that worked before.
+        server.enqueue(MockResponse().setBody("{}"))
+        server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST))
+        server.enqueue(MockResponse().setBody("{}"))
+        server.start()
+        try {
+            val client = OkHttpClient.Builder().retryOnConnectionFailure(true)
+                .dns(object : Dns { override fun lookup(hostname: String) = listOf(InetAddress.getLoopbackAddress()) })
+                .addInterceptor(TraktAvailabilityInterceptor()).build()
+            val request = Request.Builder().url("http://api.trakt.tv:${server.port}/sync/history")
+                .post("{}".toRequestBody("application/json".toMediaType())).tag(SendOnce::class.java, tag).build()
+            client.newCall(request).execute().close()
+            val error = runCatching { client.newCall(request).execute().close() }.exceptionOrNull()
+            if (tag == null) assertNull(error) else assertTrue("$error", error is IOException)
+            return server.requestCount
+        } finally {
+            server.shutdown()
         }
     }
 

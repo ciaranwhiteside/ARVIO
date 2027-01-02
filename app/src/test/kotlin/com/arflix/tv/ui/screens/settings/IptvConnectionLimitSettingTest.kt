@@ -55,7 +55,7 @@ class IptvConnectionLimitSettingTest {
         mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true),
         mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true),
         mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true),
-        partnerDelivery = dagger.Lazy { partner }
+        mockk(relaxed = true), partnerDelivery = dagger.Lazy { partner }
     ).also {
         created = it
         it.viewModelScope.coroutineContext.cancelChildren()

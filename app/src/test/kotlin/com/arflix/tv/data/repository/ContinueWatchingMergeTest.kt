@@ -76,6 +76,33 @@ class ContinueWatchingMergeTest {
         ).map { it.id })
     }
 
+    @Test fun aRewatchTheTrackerHidesStaysInTheRow() {
+        val rewatch = remote.copy(id = 30, isUpNext = false, progress = 40, resumePositionSeconds = 1_200, updatedAtMs = 300)
+        val between = remote.copy(id = 31, isUpNext = true, progress = 0, updatedAtMs = 250)
+        val merged = ContinueWatchingMerge.merge(listOf(remote), listOf(rewatch, between),
+            rewatchedTitles = setOf(MediaType.TV to 30, MediaType.TV to 31))
+        assertEquals(listOf(30, 31, 10), merged.map { it.id })
+    }
+
+    @Test fun aNewerRewatchReplacesTheNextNewEpisodeOfTheTracker() {
+        val later = 100 + PLAYBACK_REPORT_LAG_MS + 1
+        val rewatch = remote.copy(season = 1, episode = 4, isUpNext = false, progress = 40, updatedAtMs = later)
+        fun merged(local: ContinueWatchingItem) =
+            ContinueWatchingMerge.merge(listOf(remote), listOf(local), rewatchedTitles = setOf(MediaType.TV to 10)).single()
+        assertEquals(1, merged(rewatch).season)
+        assertEquals("Opened by accident", 2, merged(rewatch.copy(progress = 0)).season)
+        assertEquals("The tracker moved on since", 2, merged(rewatch.copy(updatedAtMs = 90)).season)
+    }
+
+    @Test fun theNextEpisodeOfARewatchStaysWhenTheTrackerHeardOfTheSamePlay() {
+        val played = 10 * PLAYBACK_REPORT_LAG_MS
+        val next = remote.copy(season = 1, episode = 5, updatedAtMs = played)
+        fun seasonWithTrackerAt(at: Long) = ContinueWatchingMerge.merge(
+            listOf(remote.copy(updatedAtMs = at)), listOf(next), rewatchedTitles = setOf(MediaType.TV to 10)).single().season
+        assertEquals(1, seasonWithTrackerAt(played + 5_000))
+        assertEquals("Went on elsewhere since", 2, seasonWithTrackerAt(played + PLAYBACK_REPORT_LAG_MS + 1))
+    }
+
     @Test fun playbackUpdateMovesTheShowToTheFrontKeepingOneEntryAndItsArtwork() {
         val row = listOf(vod, remote.copy(posterPath = "poster"))
         val next = remote.copy(episode = 4, posterPath = null, updatedAtMs = 900)
@@ -223,6 +250,8 @@ class ContinueWatchingMergeTest {
         val merged = ContinueWatchingMerge.merge(listOf(episodeRemote), listOf(staleLocal)).first()
         assertEquals(0L, merged.resumePositionSeconds)
         assertEquals(60, merged.progress)
+        val next = ContinueWatchingMerge.merge(listOf(episodeRemote.copy(isUpNext = true)), listOf(staleLocal)).first()
+        assertEquals("A next episode has no position of its own", staleLocal.resumePositionSeconds, next.resumePositionSeconds)
     }
 
     @Test
@@ -259,7 +288,7 @@ class ContinueWatchingMergeTest {
     private fun mergeServer(
         local: List<ContinueWatchingItem>,
         server: List<ContinueWatchingItem>,
-        finished: Map<ContinueWatchingMerge.WatchedTitle, Long> = emptyMap(),
+        finished: Map<WatchedTitle, Long> = emptyMap(),
         isComplete: Boolean = true
     ) = ContinueWatchingMerge.mergeHomeServerProgress(local, server, finished, isComplete)
 
@@ -291,7 +320,7 @@ class ContinueWatchingMergeTest {
 
     @Test
     fun titleFinishedOnTheServerLeavesTheRow() {
-        val title = ContinueWatchingMerge.WatchedTitle(MediaType.TV, 30, 6, 4)
+        val title = WatchedTitle(MediaType.TV, 30, 6, 4)
         assertEquals(
             emptyList<ContinueWatchingItem>(),
             mergeServer(listOf(episodeLocal), emptyList(), mapOf(title to episodeLocal.updatedAtMs + 1))

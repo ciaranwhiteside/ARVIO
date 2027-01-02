@@ -1,6 +1,7 @@
 package com.arflix.tv.data.repository
 
 import com.arflix.tv.data.api.TraktWatchedShow
+import com.arflix.tv.data.model.MediaType
 import kotlinx.coroutines.CancellationException
 
 internal fun traktWatchedEpisodeKeys(shows: List<TraktWatchedShow>): Set<String> = buildSet {
@@ -13,6 +14,23 @@ internal fun traktWatchedEpisodeKeys(shows: List<TraktWatchedShow>): Set<String>
         }
     }
 }
+
+/** When each episode was last watched; 0 when it was marked without a date. */
+internal fun traktEpisodeWatchDates(shows: List<TraktWatchedShow>): Map<WatchedTitle, Long> = buildMap {
+    for (watched in shows) {
+        val id = watched.show.ids.tmdb ?: continue
+        for (season in watched.seasons.orEmpty()) {
+            for (episode in season.episodes) {
+                if (episode.plays > 0) put(
+                    WatchedTitle(MediaType.TV, id, season.number, episode.number), traktDateMs(episode.lastWatchedAt)
+                )
+            }
+        }
+    }
+}
+
+internal fun traktDateMs(value: String?): Long =
+    runCatching { java.time.Instant.parse(value).toEpochMilli() }.getOrDefault(0L)
 
 // Keep a failed sibling request from cancelling successful reads, but never swallow cancellation.
 internal suspend fun <T> traktSnapshotRead(block: suspend () -> T): Result<T> = try {

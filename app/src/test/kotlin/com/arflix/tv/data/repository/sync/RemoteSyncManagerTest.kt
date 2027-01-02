@@ -3,6 +3,7 @@ package com.arflix.tv.data.repository.sync
 import com.arflix.tv.data.model.MediaItem
 import com.arflix.tv.data.model.MediaType
 import com.arflix.tv.data.repository.ContinueWatchingItem
+import com.arflix.tv.data.repository.WatchedTitle
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -18,6 +19,47 @@ class RemoteSyncManagerTest {
     private val mdbList = mockk<MdbListRemoteProvider>()
     private val simkl = mockk<SimklRemoteProvider>()
     private lateinit var manager: RemoteSyncManager
+
+    @Test fun aTitlePlayedHereAfterTheTrackerHadItAsWatchedIsARewatch() = runBlocking {
+        coEvery { store.readProviders(TrackingFeature.CONTINUE_WATCHING) } returns setOf(SyncProvider.TRAKT, SyncProvider.SIMKL)
+        fun played(id: Int, at: Long) = ContinueWatchingItem(id = id, title = "Show $id", mediaType = MediaType.TV,
+            progress = 40, season = 1, episode = 1, updatedAtMs = at)
+        fun watched(id: Int) = WatchedTitle(MediaType.TV, id, 1, 1)
+        coEvery { trakt.getWatchDates(any(), any()) } returns mapOf(watched(1) to 1_000_000L, watched(2) to 9_000_000L, watched(3) to 0L)
+        coEvery { simkl.getWatchDates(any(), any()) } throws java.io.IOException("offline")
+        val local = listOf(played(1, 5_000_000L), played(2, 5_000_000L), played(3, 5_000_000L), played(4, 5_000_000L))
+        assertEquals(setOf(MediaType.TV to 1, MediaType.TV to 3), manager.titlesRewatchedHere(local, emptyList(), setOf(watched(4))))
+        // Listed by the tracker already: nothing to look up.
+        assertEquals(emptySet<Any>(), manager.titlesRewatchedHere(local, local, emptySet()))
+        // Only shows to look up, so Trakt's whole film list is not read.
+        coVerify(exactly = 1) { trakt.getWatchDates(any(), withMovies = false) }
+    }
+
+    @Test fun theNextEpisodeOfARewatchCountsWhenTheShowWasDatedByTheSamePlay() = runBlocking {
+        coEvery { store.readProviders(TrackingFeature.CONTINUE_WATCHING) } returns setOf(SyncProvider.TRAKT)
+        val next = ContinueWatchingItem(id = 1, title = "Show", mediaType = MediaType.TV,
+            progress = 0, season = 1, episode = 5, isUpNext = true, updatedAtMs = 5_000_000L)
+        suspend fun rewatched(showWatchedAt: Long): Boolean {
+            coEvery { trakt.getWatchDates(any(), any()) } returns mapOf(WatchedTitle(MediaType.TV, 1) to showWatchedAt)
+            return manager.titlesRewatchedHere(listOf(next), emptyList(), emptySet()).isNotEmpty()
+        }
+        assertTrue(rewatched(showWatchedAt = 5_005_000L))
+        assertEquals("Finished elsewhere since", false, rewatched(showWatchedAt = 9_000_000L))
+        assertEquals("Not out yet", emptySet<Any>(),
+            manager.titlesRewatchedHere(listOf(next.copy(releaseDate = "2999-01-01")), emptyList(), emptySet()))
+    }
+
+    @Test fun aRewatchTheTrackerWasNeverToldOfIsKept() = runBlocking {
+        coEvery { store.readProviders(TrackingFeature.CONTINUE_WATCHING) } returns setOf(SyncProvider.TRAKT)
+        coEvery { trakt.getWatchDates(any(), any()) } returns emptyMap()
+        fun next(id: Int) = ContinueWatchingItem(id = id, title = "Show $id", mediaType = MediaType.TV,
+            progress = 0, season = 1, episode = 5, isUpNext = true, updatedAtMs = 5_000_000L)
+        val seen = setOf(WatchedTitle(MediaType.TV, 1, 1, 5))
+        assertEquals(setOf(MediaType.TV to 1), manager.titlesRewatchedHere(listOf(next(1), next(2)), emptyList(), seen))
+        coEvery { trakt.getWatchDates(any(), any()) } throws java.io.IOException("offline")
+        assertEquals("It may have been finished elsewhere", emptySet<Any>(),
+            manager.titlesRewatchedHere(listOf(next(1)), emptyList(), seen))
+    }
 
     @Test fun disabledTrackerWritesAllowLocalWatchlistChanges() = runBlocking {
         coEvery { store.readProviders(TrackingFeature.WATCHLIST) } returns setOf(SyncProvider.TRAKT, SyncProvider.SIMKL)

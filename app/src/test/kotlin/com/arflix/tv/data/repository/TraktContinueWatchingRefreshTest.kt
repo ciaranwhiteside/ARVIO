@@ -138,6 +138,85 @@ class TraktContinueWatchingRefreshTest {
         assertEquals(setOf(501, 504), repository.getContinueWatching(true).map { it.id }.toSet())
     }
 
+    @Test fun anEpisodeStartedAgainAfterItWasWatchedComesBack() = runBlocking {
+        fun paused(at: String) = coEvery { api.getPlaybackProgress(any(), any(), any(), any(), any(), any(), any()) } answers {
+            if (arg<Int?>(4) == 1) listOf(TraktPlaybackItem(1L, 40f, at, "episode", null,
+                TraktEpisodeInfo(1, 1, "Pilot", TraktIds(), 60), show)) else emptyList()
+        }
+        paused("2026-09-24T10:00:00Z")
+        val rewatch = repository.getContinueWatching(true).single()
+        assertEquals(1, rewatch.episode)
+        assertEquals(40, rewatch.progress)
+        // Paused before it was last watched: a leftover of that play.
+        paused("2026-09-22T10:00:00Z")
+        assertEquals(2, repository.getContinueWatching(true).single().episode)
+    }
+
+    @Test fun watchDatesAreCompleteOrAnError() = runBlocking {
+        coEvery { api.getWatchedMovies(any(), any(), any(), any(), any(), any()) } answers {
+            if (arg<Int?>(3) == 1) listOf(TraktWatchedMovie(1, null, null, TraktMovieInfo("Movie", 2026, TraktIds(trakt = 5, tmdb = 5))))
+            else emptyList()
+        }
+        val expected = mapOf(
+            WatchedTitle(MediaType.MOVIE, 5) to 0L,
+            WatchedTitle(MediaType.TV, 10, 1, 1) to java.time.Instant.parse(stamp).toEpochMilli()
+        )
+        assertEquals(expected, repository.getWatchDates(forceRefresh = true))
+        coEvery { api.getWatchedShows(any(), any(), any(), any(), any(), any()) } throws java.io.IOException("offline")
+        assertEquals(expected, repository.getWatchDates())
+        try {
+            repository.getWatchDates(forceRefresh = true)
+            fail("An import from half a history would add plays twice")
+        } catch (_: java.io.IOException) { }
+    }
+
+    @Test fun positionsComeFromTraktItselfAlsoWhenMdbListFillsTheRow() = runBlocking {
+        coEvery { repositoryProviders.getProvider() } returns SyncProvider.MDBLIST
+        coEvery { repositoryProviders.readProviders(any()) } returns setOf(SyncProvider.MDBLIST)
+        coEvery { api.getPlaybackProgress(any(), any(), any(), any(), any(), any(), any()) } answers {
+            if (arg<Int?>(4) == 1) listOf("2026-09-20T10:00:00Z", "2026-09-22T10:00:00Z").map {
+                TraktPlaybackItem(1L, 95f, it, "episode", null, TraktEpisodeInfo(1, 1, "Pilot", TraktIds(), 60), show)
+            } else emptyList()
+        }
+        assertEquals(mapOf(WatchedTitle(MediaType.TV, 10, 1, 1) to java.time.Instant.parse("2026-09-22T10:00:00Z").toEpochMilli()), repository.getPausedAt())
+        coEvery { api.getPlaybackProgress(any(), any(), any(), any(), any(), any(), any()) } throws java.io.IOException("offline")
+        try {
+            repository.getPausedAt()
+            fail("An older position would replace the one on Trakt")
+        } catch (_: java.io.IOException) { }
+    }
+
+    @Test fun anMdbListEpisodeStartedAgainStaysInTheRow() = runBlocking {
+        fun paused(id: Int, at: Long) = ContinueWatchingItem(id = id, title = "Show $id", mediaType = MediaType.TV,
+            progress = 40, season = 1, episode = 1, updatedAtMs = at)
+        coEvery { repositoryProviders.getProvider() } returns SyncProvider.MDBLIST
+        coEvery { repositoryProviders.readProviders(any()) } returns setOf(SyncProvider.MDBLIST)
+        coEvery { mdb.getWatchedEpisodes() } returns setOf("show_tmdb:71:1:1", "show_tmdb:72:1:1")
+        coEvery { mdb.getWatchedShowsProgress() } returns emptyList()
+        coEvery { mdb.getWatchDates() } returns mapOf(
+            WatchedTitle(MediaType.TV, 71, 1, 1) to 1_000L, WatchedTitle(MediaType.TV, 72, 1, 1) to 9_000L)
+        coEvery { mdb.getContinueWatching(any()) } returns listOf(paused(71, 5_000L), paused(72, 5_000L))
+        repository.initializeWatchedCache()
+        assertEquals(listOf(71), repository.getMdbListContinueWatchingRow(forceRefresh = true).map { it.id })
+    }
+
+    @Test fun importedHistoryIsSentWithoutADate() = runBlocking {
+        val body = slot<TraktHistoryBody>()
+        coEvery { api.addToHistory(any(), any(), any(), capture(body), com.arflix.tv.network.SendOnce) } returns mockk(relaxed = true)
+        repository.addWatchHistory(listOf(
+            WatchedTitle(MediaType.MOVIE, 5), WatchedTitle(MediaType.TV, 10, 1, 1),
+            WatchedTitle(MediaType.TV, 10, 1, 2), WatchedTitle(MediaType.TV, 10, 2, 1)
+        ))
+        val json = com.google.gson.JsonParser.parseString(com.google.gson.Gson().toJson(body.captured)).asJsonObject
+        val movie = json.getAsJsonArray("movies").single().asJsonObject
+        assertEquals("unknown", movie["watched_at"].asString)
+        val seasons = json.getAsJsonArray("shows").single().asJsonObject.getAsJsonArray("seasons").map { it.asJsonObject }
+        assertEquals(listOf(1, 2), seasons.map { it["number"].asInt })
+        val episodes = seasons.flatMap { it.getAsJsonArray("episodes") }.map { it.asJsonObject }
+        assertEquals(listOf(1, 2, 1), episodes.map { it["number"].asInt })
+        assertTrue(episodes.all { it["watched_at"].asString == "unknown" })
+    }
+
     @Test fun explicitFreshSyncDoesNotAcceptAPartiallyCachedSnapshot() = runBlocking {
         val saved = repository.getContinueWatching(true)
         coEvery { api.getPlaybackProgress(any(), any(), any(), any(), any(), any(), any()) } throws java.io.IOException("offline")
@@ -184,6 +263,7 @@ class TraktContinueWatchingRefreshTest {
 
         val next = repository.getMdbListContinueWatchingRow(forceRefresh = true).single()
         assertEquals(3, next.episode)
+        assertEquals("When the show was last watched", 1_000L, next.updatedAtMs)
         assertTrue(next.isUpNext)
         repository.getMdbListContinueWatchingRow(forceRefresh = true)
         coVerify(exactly = 1) { tmdb.getTvSeason(77, 1, any(), any()) }

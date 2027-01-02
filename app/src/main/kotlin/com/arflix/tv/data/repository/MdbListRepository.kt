@@ -658,7 +658,8 @@ class MdbListRepository @Inject constructor(
         tmdbId: Int,
         progress: Float,
         season: Int?,
-        episode: Int?
+        episode: Int?,
+        throwOnFailure: Boolean = false
     ) = withContext(Dispatchers.IO) {
         val prog = (progress.coerceIn(0f, 100f) * 100f).roundToInt() / 100f
         val body = if (mediaType == MediaType.MOVIE) {
@@ -681,7 +682,7 @@ class MdbListRepository @Inject constructor(
                 api.scrobble(action = action, authHeader = authHeader, apiKey = apiKey, body = body)
             }
         } catch (e: Exception) {
-            if (e is kotlinx.coroutines.CancellationException) throw e
+            if (e is kotlinx.coroutines.CancellationException || throwOnFailure) throw e
             AppLogger.e(TAG, "scrobble $action failed", e)
         }
     }
@@ -793,7 +794,8 @@ class MdbListRepository @Inject constructor(
         val movies: Set<Int>,
         val shows: List<MdbShowWatchedProgress>,
         /** When each movie was last watched; empty for a copy saved before this was kept. */
-        val movieDates: Map<Int, Long>
+        val movieDates: Map<Int, Long>,
+        val episodeDates: Map<String, Long>
     ) {
         val episodes: Set<String> by lazy {
             shows.flatMapTo(hashSetOf()) { show ->
@@ -811,7 +813,8 @@ class MdbListRepository @Inject constructor(
         val readAtMs: Long,
         val movies: List<Int>?,
         val shows: List<MdbShowWatchedProgress>?,
-        val movieDates: Map<Int, Long>? = null
+        val movieDates: Map<Int, Long>? = null,
+        val episodeDates: Map<String, Long>? = null
     )
 
     @Volatile private var watchHistory: WatchHistory? = null
@@ -855,6 +858,7 @@ class MdbListRepository @Inject constructor(
         }
         val movies = mutableSetOf<Int>()
         val movieDates = mutableMapOf<Int, Long>()
+        val episodeDates = mutableMapOf<String, Long>()
         val byShow = mutableMapOf<Int, Acc>()
         var offset = 0
         val limit = 1000
@@ -880,6 +884,8 @@ class MdbListRepository @Inject constructor(
                 acc.eps.getOrPut(s) { mutableSetOf() }.add(e)
                 val ts = parseIsoMillis(row.lastWatchedAt)
                 if (ts > acc.lastMs) acc.lastMs = ts
+                val key = "show_tmdb:$showTmdb:$s:$e"
+                if (ts > (episodeDates[key] ?: 0L)) episodeDates[key] = ts
             }
             if (resp.pagination?.hasMore != true) break
             offset += limit
@@ -893,7 +899,7 @@ class MdbListRepository @Inject constructor(
                 lastWatchedAtMs = acc.lastMs
             )
         }
-        return WatchHistory(targetProfile, marks, clock(), generation, movies, shows, movieDates)
+        return WatchHistory(targetProfile, marks, clock(), generation, movies, shows, movieDates, episodeDates)
     }
 
     private fun watchHistoryFile(profileId: String): java.io.File? {
@@ -912,8 +918,11 @@ class MdbListRepository @Inject constructor(
             show != null && show.showTmdbId > 0 && show.watchedBySeason != null &&
                 show.title != null && show.year != null
         } ?: return null
-        if (saved.profileId != profileId || saved.readAtMs <= 0L || saved.movies == null) return null
-        WatchHistory(profileId, saved.marks, saved.readAtMs, 0L, saved.movies.toSet(), shows, saved.movieDates.orEmpty())
+        // A copy from before episode dates were kept is read again.
+        if (saved.profileId != profileId || saved.readAtMs <= 0L || saved.movies == null || saved.episodeDates == null) return null
+        WatchHistory(
+            profileId, saved.marks, saved.readAtMs, 0L, saved.movies.toSet(), shows, saved.movieDates.orEmpty(), saved.episodeDates
+        )
     }.getOrNull()
 
     private fun saveWatchHistory(history: WatchHistory) {
@@ -921,7 +930,8 @@ class MdbListRepository @Inject constructor(
         runCatching {
             val json = gson.toJson(
                 SavedWatchHistory(
-                    history.profileId, history.marks, history.readAtMs, history.movies.toList(), history.shows, history.movieDates
+                    history.profileId, history.marks, history.readAtMs, history.movies.toList(), history.shows,
+                    history.movieDates, history.episodeDates
                 )
             )
             val temporary = java.io.File(file.parentFile, "${file.name}.tmp")
@@ -970,6 +980,31 @@ class MdbListRepository @Inject constructor(
             if (e is kotlinx.coroutines.CancellationException) throw e
             emptyMap()
         }
+    }
+
+    /** All that MDBList has as watched, with the last date of each title. Throws when it cannot be read in full. */
+    suspend fun getWatchDates(): Map<WatchedTitle, Long> = withContext(Dispatchers.IO) {
+        val history = watchHistory(profileManager.getProfileIdSync())
+        buildMap {
+            history.movies.forEach { put(WatchedTitle(MediaType.MOVIE, it), history.movieDates[it] ?: 0L) }
+            history.episodes.forEach { key -> watchedEpisodeTitle(key)?.let { put(it, history.episodeDates[key] ?: 0L) } }
+        }
+    }
+
+    /** Adds [titles] to the watch history. Throws what went wrong, unlike [watchedCall]. */
+    suspend fun addWatchHistory(titles: List<WatchedTitle>) = withContext(Dispatchers.IO) {
+        val body = MdbWatchedBody(
+            movies = titles.filter { it.mediaType == MediaType.MOVIE }.map { MdbIdsItem(MdbIds(tmdb = it.id)) }.ifEmpty { null },
+            shows = titles.episodesByShow().map { (show, seasons) ->
+                MdbWatchedShowRef(MdbIds(tmdb = show), seasons.map { (season, episodes) ->
+                    MdbWatchedSeasonRef(season, episodes.map(::MdbWatchedEpisodeRef))
+                })
+            }.ifEmpty { null }
+        )
+        playbackSnapshot = null
+        invalidateWatchHistory()
+        executeWithAuth { authHeader, apiKey -> api.addWatched(authHeader = authHeader, apiKey = apiKey, body = body) }
+        Unit
     }
 
     /**
@@ -1028,9 +1063,7 @@ class MdbListRepository @Inject constructor(
         }
         // Never from the HTTP cache: the response allows fifteen minutes of it, which painted a
         // stale row first and the current one moments later.
-        val items = (executeWithAuth(profileId) { authHeader, apiKey ->
-            api.getPlayback(authHeader = authHeader, apiKey = apiKey, cacheControl = "no-cache")
-        } ?: emptyList())
+        val items = readPlayback(profileId)
             .mapNotNull { mapPlaybackItem(it) }
             .sortedByDescending { it.updatedAtMs }
             .distinctBy { it.mediaType to it.id }
@@ -1041,6 +1074,22 @@ class MdbListRepository @Inject constructor(
         }
         items
     }
+
+    private suspend fun readPlayback(profileId: String): List<MdbPlaybackItem> =
+        executeWithAuth(profileId) { authHeader, apiKey ->
+            api.getPlayback(authHeader = authHeader, apiKey = apiKey, cacheControl = "no-cache")
+        } ?: emptyList()
+
+    /** When each title was last paused on MDBList. Throws when it cannot be read. */
+    suspend fun getPausedAt(): Map<WatchedTitle, Long> = withContext(Dispatchers.IO) {
+        readPlayback(profileManager.getProfileIdSync()).mapNotNull { row ->
+            val title = row.movie?.ids?.tmdb?.let { WatchedTitle(MediaType.MOVIE, it) }
+                ?: row.show?.ids?.tmdb?.let { WatchedTitle(MediaType.TV, it, row.episode?.season, row.episode?.number) }
+            title?.let { it to playbackTimeMs(row) }
+        }.sortedBy { it.second }.toMap()
+    }
+
+    private fun playbackTimeMs(row: MdbPlaybackItem): Long = row.updatedAtTs?.let { it * 1000L } ?: parseIsoMillis(row.updatedAt)
 
     /** The activity marks that move when a session is paused, finished or cleared; null if unreadable. */
     private suspend fun readPlaybackActivity(profileId: String): String? =
@@ -1088,7 +1137,7 @@ class MdbListRepository @Inject constructor(
         val progress = item.progress?.toFloatOrNull()?.roundToInt() ?: return null
         if (progress <= 0 || progress >= Constants.WATCHED_THRESHOLD) return null
         val durationSeconds = (item.runtime ?: 0).toLong() * 60L
-        val updatedMs = item.updatedAtTs?.let { it * 1000L } ?: parseIsoMillis(item.updatedAt)
+        val updatedMs = playbackTimeMs(item)
 
         return if (item.type == "movie") {
             val movie = item.movie ?: return null

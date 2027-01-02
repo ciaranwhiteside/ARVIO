@@ -34,6 +34,7 @@ import com.arflix.tv.BuildConfig
 import com.arflix.tv.data.repository.CloudSyncRepository
 import com.arflix.tv.data.repository.CloudSyncScope
 import com.arflix.tv.data.repository.ContinueWatchingMerge
+import com.arflix.tv.data.repository.watchedTitle
 import com.arflix.tv.data.repository.HomeServerRepository
 import com.arflix.tv.data.repository.LauncherContinueWatchingRepository
 import com.arflix.tv.data.repository.PersonalListsRepository
@@ -3585,7 +3586,10 @@ class DetailsViewModel @Inject constructor(
                         resumeCandidate.durationSeconds
                     ),
                     allowProgressDerivedResume = !resumeCandidate.isUpNext
-                ).dropIfWatchedEpisode()
+                ).let { info ->
+                    // The tracker's row leaves finished episodes out, so one it lists is being watched again.
+                    if (remoteItem?.watchedTitle() == resumeCandidate.watchedTitle()) info else info.dropIfWatchedEpisode()
+                }
             } else null
 
             when {

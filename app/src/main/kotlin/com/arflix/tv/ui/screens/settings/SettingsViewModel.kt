@@ -121,6 +121,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
@@ -325,6 +326,9 @@ data class SettingsUiState(
     /** Set once the activation finished, so the dialog can report it before closing. */
     val traktAuthOutcome: TraktAuthOutcome? = null,
     val isTraktAuthStarting: Boolean = false,
+    /** What ARVIO has and a connected tracker does not, while the user decides or it is being sent. */
+    val trackerImport: TrackerImportState? = null,
+    val isComparingTrackers: Boolean = false,
     val isTraktPolling: Boolean = false,
     val traktExpiration: String? = null,
     val traktUsername: String? = null,
@@ -548,6 +552,7 @@ class SettingsViewModel @Inject constructor(
     private val telegramRepository: TelegramRepository,
     private val communityAddonRepository: CommunityAddonRepository,
     private val traktManualSync: com.arflix.tv.data.repository.TraktManualSync,
+    private val trackerHistoryImport: com.arflix.tv.data.repository.sync.TrackerHistoryImport,
     private val partnerDelivery: dagger.Lazy<com.arflix.tv.data.repository.PartnerDeliveryRepository>? = null,
     private val kidsContentFilter: KidsContentFilter? = null
 ) : ViewModel() {
@@ -5586,6 +5591,7 @@ class SettingsViewModel @Inject constructor(
                     performFullSync(silent = true)
                     traktRepository.clearContinueWatchingCache()
                     runCatching { traktRepository.getContinueWatching() }
+                    offerTrackerImport(com.arflix.tv.data.repository.sync.SyncProvider.TRAKT)
                     syncLocalStateToCloud(silent = true, force = true)
                     runCatching { launcherContinueWatchingRepository.refreshForCurrentProfile() }
                     return@launch
@@ -5754,6 +5760,7 @@ class SettingsViewModel @Inject constructor(
                 isMdbListConnected = true,
                 isSimklConnected = simklStillConnected
             )
+            offerTrackerImport(com.arflix.tv.data.repository.sync.SyncProvider.MDBLIST)
             syncLocalStateToCloud(silent = true, force = true)
             runCatching { launcherContinueWatchingRepository.refreshForCurrentProfile() }
         }
@@ -5858,6 +5865,7 @@ class SettingsViewModel @Inject constructor(
                         isMdbListConnected = true,
                         isSimklConnected = simklStillConnected
                     )
+                    offerTrackerImport(com.arflix.tv.data.repository.sync.SyncProvider.MDBLIST)
                     syncLocalStateToCloud(silent = true, force = true)
                     runCatching { launcherContinueWatchingRepository.refreshForCurrentProfile() }
                     return@launch
@@ -6016,6 +6024,7 @@ class SettingsViewModel @Inject constructor(
                             isMdbListConnected = mdbListStillConnected,
                             isSimklConnected = true
                         )
+                        offerTrackerImport(com.arflix.tv.data.repository.sync.SyncProvider.SIMKL)
                         syncLocalStateToCloud(silent = true, force = true)
                         runCatching { launcherContinueWatchingRepository.refreshForCurrentProfile() }
                         return@launch
@@ -6074,6 +6083,7 @@ class SettingsViewModel @Inject constructor(
                         isMdbListConnected = mdbListStillConnected,
                         isSimklConnected = true
                     )
+                    offerTrackerImport(com.arflix.tv.data.repository.sync.SyncProvider.SIMKL)
                     syncLocalStateToCloud(silent = true, force = true)
                     runCatching { launcherContinueWatchingRepository.refreshForCurrentProfile() }
                 }
@@ -6140,6 +6150,7 @@ class SettingsViewModel @Inject constructor(
                         delay(code.interval * 1000)
                         if (weTrakr.poll(profile)) {
                             syncProviderStore.onProviderConnected(com.arflix.tv.data.repository.sync.SyncProvider.WETRAKR, profile)
+                            offerTrackerImport(com.arflix.tv.data.repository.sync.SyncProvider.WETRAKR)
                             break
                         }
                     }
@@ -6156,6 +6167,118 @@ class SettingsViewModel @Inject constructor(
                         trackingContinueReadMode = prefs.continueWatchingReadMode, trackingWatchedReadMode = prefs.watchedReadMode)
                 }
             }
+        }
+    }
+
+    // ========== Bringing ARVIO history to a tracker ==========
+
+    private var trackerImportJob: Job? = null
+
+    /** Right after connecting: only speaks up when the tracker misses something. */
+    internal fun offerTrackerImport(provider: com.arflix.tv.data.repository.sync.SyncProvider) {
+        trackerHistoryImport.onConnected(provider)
+        viewModelScope.launch {
+            // Another tracker may still be compared or sent to. Trying again clears the window for a moment.
+            do {
+                trackerImportJob?.join()
+                _uiState.first { it.trackerImport == null }
+            } while (trackerImportJob?.isActive == true)
+            compareTrackers(listOf(provider), quiet = true)
+        }
+    }
+
+    /** From Settings: goes through every connected tracker and always answers. */
+    fun openTrackerImport() {
+        val state = _uiState.value
+        if (state.isComparingTrackers || state.trackerImport != null) return
+        val connected = listOfNotNull(
+            com.arflix.tv.data.repository.sync.SyncProvider.TRAKT.takeIf { state.isTraktAuthenticated },
+            com.arflix.tv.data.repository.sync.SyncProvider.MDBLIST.takeIf { state.isMdbListConnected },
+            com.arflix.tv.data.repository.sync.SyncProvider.SIMKL.takeIf { state.isSimklConnected },
+            com.arflix.tv.data.repository.sync.SyncProvider.WETRAKR.takeIf { state.isWeTrakrConnected }
+        )
+        if (connected.isEmpty()) {
+            _uiState.value = state.copy(
+                toastMessage = SettingsMessage.Res(R.string.settings_sync_no_provider), toastType = ToastType.ERROR
+            )
+        } else {
+            compareTrackers(connected, quiet = false)
+        }
+    }
+
+    private fun compareTrackers(providers: List<com.arflix.tv.data.repository.sync.SyncProvider>, quiet: Boolean) {
+        val previous = trackerImportJob
+        // Before the wait too: a stopped write can take a while to end.
+        if (!quiet) _uiState.value = _uiState.value.copy(isComparingTrackers = true)
+        // Known before it runs: closing the window wakes a waiting offer, which has to find this job.
+        val job = viewModelScope.launch(start = CoroutineStart.LAZY) {
+            previous?.cancelAndJoin()
+            _uiState.value = _uiState.value.copy(isComparingTrackers = !quiet, trackerImport = null)
+            fun answer(message: SettingsMessage, type: ToastType) {
+                if (!quiet) _uiState.value = _uiState.value.copy(toastMessage = message, toastType = type)
+            }
+            var allRead = true
+            try {
+                providers.forEachIndexed { index, provider ->
+                    val plan = try {
+                        withContext(Dispatchers.IO) { trackerHistoryImport.plan(provider) }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        AppLogger.w("SettingsViewModel", "Tracker history unavailable: ${e.message}")
+                        allRead = false
+                        answer(SettingsMessage.Res(R.string.tracker_import_unreadable, listOf(provider.displayName)), ToastType.ERROR)
+                        null
+                    }
+                    if (plan != null && !plan.isEmpty) {
+                        _uiState.value = _uiState.value.copy(
+                            trackerImport = TrackerImportState(plan, next = providers.drop(index + 1))
+                        )
+                        return@launch
+                    }
+                }
+                if (allRead) answer(SettingsMessage.Res(R.string.tracker_import_nothing), ToastType.SUCCESS)
+            } finally {
+                _uiState.value = _uiState.value.copy(isComparingTrackers = false)
+            }
+        }
+        trackerImportJob = job
+        job.start()
+    }
+
+    fun sendTrackerImport() {
+        val current = _uiState.value.trackerImport?.takeIf { it.phase == TrackerImportPhase.READY } ?: return
+        fun show(phase: TrackerImportPhase, progress: Float = 0f) {
+            _uiState.value = _uiState.value.copy(trackerImport = current.copy(phase = phase, progress = progress))
+        }
+        show(TrackerImportPhase.SENDING)
+        trackerImportJob = viewModelScope.launch {
+            try {
+                trackerHistoryImport.send(current.plan) { show(TrackerImportPhase.SENDING, it) }
+                show(TrackerImportPhase.DONE)
+                runCatching { launcherContinueWatchingRepository.refreshForCurrentProfile() }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                AppLogger.w("SettingsViewModel", "Tracker import stopped: ${e.message}")
+                show(TrackerImportPhase.FAILED)
+            }
+        }
+    }
+
+    /** Compares again, so only what did not arrive is offered. */
+    fun retryTrackerImport() {
+        val current = _uiState.value.trackerImport ?: return
+        compareTrackers(listOf(current.plan.provider) + current.next, quiet = false)
+    }
+
+    fun dismissTrackerImport() {
+        val current = _uiState.value.trackerImport ?: return
+        trackerImportJob?.cancel()
+        if (current.phase != TrackerImportPhase.SENDING && current.next.isNotEmpty()) {
+            compareTrackers(current.next, quiet = true)
+        } else {
+            _uiState.value = _uiState.value.copy(trackerImport = null)
         }
     }
 

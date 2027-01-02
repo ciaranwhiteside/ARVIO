@@ -16,6 +16,7 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertSame
 import org.junit.Assert.fail
 import org.junit.Before
@@ -59,6 +60,33 @@ class MdbListContinueWatchingTest {
             MdbWatchedResponse(movies = listOf(row("2026-09-02T00:00:00Z"), row("2026-09-01T00:00:00Z"), row(null)))
         assertEquals(setOf(9), repository.getWatchedMovies())
         assertEquals(mapOf(9 to java.time.Instant.parse("2026-09-02T00:00:00Z").toEpochMilli()), repository.getMovieWatchDates())
+    }
+
+    @Test fun `the last date an episode was watched is kept with the history`() = runTest {
+        fun row(date: String) = MdbWatchedEpisodeRow(date, MdbEpisodeInfo(season = 1, number = 2, show = MdbShowInfo("Show", 2026, MdbIds(tmdb = 7))))
+        coEvery { api.getWatched(any(), any(), any(), any(), any()) } returns
+            MdbWatchedResponse(episodes = listOf(row("2026-09-02T00:00:00Z"), row("2026-09-01T00:00:00Z")))
+        assertEquals(
+            mapOf(WatchedTitle(com.arflix.tv.data.model.MediaType.TV, 7, 1, 2) to java.time.Instant.parse("2026-09-02T00:00:00Z").toEpochMilli()),
+            repository.getWatchDates()
+        )
+    }
+
+    @Test fun `imported history groups episodes by show and season`() = runTest {
+        val body = io.mockk.slot<com.arflix.tv.data.api.MdbWatchedBody>()
+        coEvery { api.addWatched(any(), any(), capture(body)) } returns mockk(relaxed = true)
+        val tv = com.arflix.tv.data.model.MediaType.TV
+        repository.addWatchHistory(listOf(
+            WatchedTitle(com.arflix.tv.data.model.MediaType.MOVIE, 5), WatchedTitle(tv, 7, 1, 1), WatchedTitle(tv, 7, 1, 2)))
+        assertEquals(5, body.captured.movies!!.single().ids.tmdb)
+        val show = body.captured.shows!!.single()
+        assertEquals(7, show.ids.tmdb)
+        assertEquals(listOf(1, 2), show.seasons!!.single().episodes!!.map { it.number })
+
+        // The import decides by the error whether the titles may have arrived.
+        coEvery { api.addWatched(any(), any(), any()) } throws java.net.SocketTimeoutException()
+        val error = runCatching { repository.addWatchHistory(listOf(WatchedTitle(tv, 7, 1, 1))) }.exceptionOrNull()
+        assertTrue("$error", error is java.net.SocketTimeoutException)
     }
 
     @Test fun `paused sessions never come from the HTTP cache`() = runTest {

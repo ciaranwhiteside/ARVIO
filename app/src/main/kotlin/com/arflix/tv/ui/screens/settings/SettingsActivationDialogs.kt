@@ -508,7 +508,7 @@ internal fun TraktActivationModal(
  * which one is selected.
  */
 @Composable
-private fun ActivationDialogButton(
+internal fun ActivationDialogButton(
     label: String,
     isPrimary: Boolean,
     accentColor: Color,
