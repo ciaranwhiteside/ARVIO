@@ -15,6 +15,8 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import retrofit2.HttpException
 import java.io.InterruptedIOException
@@ -103,6 +105,9 @@ class TrackerHistoryImport @Inject constructor(
     // right after the first would add every title to Trakt again.
     private val sent = ConcurrentHashMap<Pair<String, SyncProvider>, Set<WatchedTitle>>()
 
+    /** Held during a write, which goes on after Stop: only then is it known whether it belongs in [sent]. */
+    private val writing = Mutex()
+
     /** Forget what was sent before: another account may be connected now. */
     fun onConnected(provider: SyncProvider) {
         sent.remove(profileManager.getProfileIdSync() to provider)
@@ -110,6 +115,7 @@ class TrackerHistoryImport @Inject constructor(
 
     /** Null when [provider] is not connected. Throws when its history could not be read in full. */
     suspend fun plan(provider: SyncProvider): TrackerImportPlan? {
+        writing.withLock { }
         val profileId = profileManager.getProfileIdSync()
         val remote = remoteSyncManager.connectedProvider(provider) ?: return null
         val localWatched = traktRepository.getLocalWatchedTitles() - sent[profileId to provider].orEmpty()
@@ -137,13 +143,18 @@ class TrackerHistoryImport @Inject constructor(
         val chunks = plan.watched.chunked(CHUNK_SIZE)
         val steps = chunks.size + plan.inProgress.size
         var done = 0
+        var refused: Exception? = null
         suspend fun step(block: suspend () -> Unit) {
             if (done > 0) delay(WRITE_INTERVAL_MS)
             // The write goes to the account of the active profile.
             check(profileManager.getProfileIdSync() == plan.profileId) { "Profile changed" }
             // Stopping halfway through a write would leave open whether the tracker has it.
             try {
-                withContext(NonCancellable) { block() }
+                withContext(NonCancellable) { writing.withLock { block() } }
+            } catch (e: Exception) {
+                // A title the tracker does not know must not hold up the rest.
+                if (!isAboutTheTitle(e)) throw e
+                refused = e
             } finally {
                 // Also when the last write failed: after Stop, nobody is waiting for that error.
                 currentCoroutineContext().ensureActive()
@@ -167,17 +178,8 @@ class TrackerHistoryImport @Inject constructor(
             }
             // After the history, so a rewatch counts as started later. The oldest goes first: the
             // tracker takes the time it hears of each, and the newest has to end up in front.
-            var refused: Exception? = null
             plan.inProgress.asReversed().forEach { item ->
-                step {
-                    try {
-                        remote.saveResumePoint(item, resumePercent(item))
-                    } catch (e: Exception) {
-                        // A title the tracker does not know must not hold up the newer ones.
-                        if (!isAboutTheTitle(e)) throw e
-                        refused = e
-                    }
-                }
+                step { remote.saveResumePoint(item, resumePercent(item)) }
             }
             refused?.let { throw it }
         } finally {

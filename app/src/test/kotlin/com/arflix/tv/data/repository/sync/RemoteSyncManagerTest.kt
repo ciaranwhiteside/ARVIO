@@ -45,6 +45,8 @@ class RemoteSyncManagerTest {
         }
         assertTrue(rewatched(showWatchedAt = 5_005_000L))
         assertEquals("Finished elsewhere since", false, rewatched(showWatchedAt = 9_000_000L))
+        assertEquals("Not out yet", emptySet<Any>(),
+            manager.titlesRewatchedHere(listOf(next.copy(releaseDate = "2999-01-01")), emptyList(), emptySet()))
     }
 
     @Test fun aRewatchTheTrackerWasNeverToldOfIsKept() = runBlocking {

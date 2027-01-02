@@ -5,6 +5,7 @@ import com.arflix.tv.data.repository.ContinueWatchingItem
 import com.arflix.tv.data.repository.ProfileManager
 import com.arflix.tv.data.repository.TraktRepository
 import com.arflix.tv.data.repository.WatchedTitle
+import com.arflix.tv.data.repository.wetrakr.WeTrakrError
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.coVerifyOrder
@@ -13,6 +14,7 @@ import io.mockk.mockk
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -183,6 +185,30 @@ class TrackerHistoryImportTest {
         answer.completeExceptionally(java.net.SocketTimeoutException())
         job.join()
         assertTrue("The closed window would open again: $ended", ended is CancellationException)
+    }
+
+    @Test fun comparingWaitsForTheWriteThatStopLeftRunning() = runTest {
+        val first = import.plan(SyncProvider.TRAKT)!!
+        val answer = CompletableDeferred<Unit>()
+        coEvery { remote.addWatchHistory(any()) } coAnswers { answer.await() }
+        val stopped = launch { import.send(first) { } }
+        runCurrent()
+        stopped.cancel()
+        val second = async { import.plan(SyncProvider.TRAKT)!! }
+        runCurrent()
+        answer.complete(Unit)
+        assertTrue("Sent twice is two plays on Trakt", second.await().watched.isEmpty())
+    }
+
+    @Test fun refusedHistoryDoesNotHoldUpThePositions() = runTest {
+        coEvery { local.getLocalContinueWatchingSnapshot() } returns listOf(episode(8, 5 * hour))
+        coEvery { remote.addWatchHistory(any()) } throws WeTrakrError(422, "item_errors")
+        try {
+            import.send(import.plan(SyncProvider.TRAKT)!!) { }
+            fail("The screen would say that all arrived")
+        } catch (_: WeTrakrError) { }
+        coVerify(exactly = 1) { remote.saveResumePoint(match { it.id == 8 }, any()) }
+        assertEquals("Still offered", 2, import.plan(SyncProvider.TRAKT)!!.watched.size)
     }
 
     @Test fun aProfileSwitchStopsTheImport() = runTest {

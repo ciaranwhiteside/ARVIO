@@ -7,6 +7,7 @@ import com.arflix.tv.data.repository.isHomeServerProgress
 import com.arflix.tv.data.repository.WatchedTitle
 import com.arflix.tv.data.repository.watchedAt
 import com.arflix.tv.data.repository.watchedTitle
+import com.arflix.tv.util.EpisodeAvailability
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -68,6 +69,8 @@ class RemoteSyncManager @Inject constructor(
             .groupBy { it.mediaType to it.id }
             .mapNotNull { (_, entries) -> entries.maxByOrNull { it.updatedAtMs } }
             .filterNot { it.isHomeServerProgress || it.watchedTitle() in listed }
+            // A show key also stands for episodes that are still to come.
+            .filterNot { it.isUpNext && it.releaseDate.isNotBlank() && !EpisodeAvailability.hasAired(it.releaseDate) }
         if (newest.isEmpty()) return emptySet()
         val histories = connected(store.readProviders(TrackingFeature.CONTINUE_WATCHING)).map { provider ->
             try {

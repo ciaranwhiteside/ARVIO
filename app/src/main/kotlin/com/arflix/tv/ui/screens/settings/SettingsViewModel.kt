@@ -6200,6 +6200,8 @@ class SettingsViewModel @Inject constructor(
 
     private fun compareTrackers(providers: List<com.arflix.tv.data.repository.sync.SyncProvider>, quiet: Boolean) {
         val previous = trackerImportJob
+        // Before the wait too: a stopped write can take a while to end.
+        if (!quiet) _uiState.value = _uiState.value.copy(isComparingTrackers = true)
         trackerImportJob = viewModelScope.launch {
             previous?.cancelAndJoin()
             _uiState.value = _uiState.value.copy(isComparingTrackers = !quiet, trackerImport = null)

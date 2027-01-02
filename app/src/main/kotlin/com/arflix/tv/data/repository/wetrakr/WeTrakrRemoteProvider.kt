@@ -117,7 +117,7 @@ class WeTrakrRemoteProvider @Inject constructor(private val api: WeTrakrReposito
     override suspend fun addWatchHistory(titles: List<WatchedTitle>) {
         val result = api.request("/sync/tracking", "POST", weTrakrHistoryBody(titles)).first
         api.invalidate()
-        check(weTrakrWriteSucceeded(result, unknownTitlesAreFine = true)) { "WeTrakr did not take the watch history" }
+        if (!weTrakrWriteSucceeded(result, unknownTitlesAreFine = true)) throw WeTrakrError(422, "item_errors")
     }
     override suspend fun getContinueWatching(forceRefresh: Boolean): List<ContinueWatchingItem> {
         val profile = api.profileId()
