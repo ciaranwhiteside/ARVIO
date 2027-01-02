@@ -3,6 +3,9 @@ package com.arflix.tv.data.repository.sync
 import com.arflix.tv.data.model.MediaType
 import com.arflix.tv.data.repository.ContinueWatchingItem
 import com.arflix.tv.data.repository.ProfileManager
+import com.arflix.tv.data.repository.TraktOutboxAction
+import com.arflix.tv.data.repository.TraktOutboxItem
+import com.arflix.tv.data.repository.TraktOutboxRepository
 import com.arflix.tv.data.repository.TraktRepository
 import com.arflix.tv.data.repository.WatchedTitle
 import com.arflix.tv.data.repository.wetrakr.WeTrakrError
@@ -34,7 +37,8 @@ class TrackerHistoryImportTest {
     private val remote = mockk<RemoteSyncProvider>(relaxed = true)
     private val local = mockk<TraktRepository>(relaxed = true)
     private val profiles = mockk<ProfileManager>()
-    private val import = TrackerHistoryImport(manager, local, profiles)
+    private val outbox = mockk<TraktOutboxRepository>()
+    private val import = TrackerHistoryImport(manager, local, profiles, outbox)
 
     private fun episode(id: Int, at: Long, progress: Int = 40) = ContinueWatchingItem(
         id = id, title = "Show $id", mediaType = MediaType.TV, progress = progress, season = 1, episode = 1, updatedAtMs = at)
@@ -53,6 +57,7 @@ class TrackerHistoryImportTest {
         coEvery { local.filterDismissedContinueWatchingItems(any()) } answers { firstArg() }
         coEvery { local.getLocalContinueWatchingSnapshot() } returns emptyList()
         coEvery { local.getLocalWatchedTitles() } returns setOf(movie(1), movie(2), watched(7))
+        coEvery { outbox.loadAll() } returns emptyList()
         coEvery { remote.getPausedAt() } returns emptyMap()
         coEvery { remote.getWatchDates(any(), any()) } returns mapOf(movie(2) to hour)
     }
@@ -128,6 +133,14 @@ class TrackerHistoryImportTest {
     @Test fun anUnreadableHistoryOffersNothing() = runTest {
         coEvery { remote.getWatchDates(any(), any()) } throws java.io.IOException("offline")
         assertNoPlan()
+    }
+
+    @Test fun aWatchedMarkThatStillWaitsForTheTrackerIsNotSentTwice() = runTest {
+        coEvery { outbox.loadAll() } returns listOf(
+            TraktOutboxItem(action = TraktOutboxAction.MARK_MOVIE_WATCHED, provider = "mdblist", tmdbId = 1),
+            TraktOutboxItem(action = TraktOutboxAction.MARK_EPISODE_WATCHED, tmdbId = 7, season = 1, episode = 1)
+        )
+        assertEquals(listOf(movie(1)), import.plan(SyncProvider.TRAKT)!!.watched)
     }
 
     @Test fun withoutArvioHistoryThereIsNothingToOffer() = runTest {

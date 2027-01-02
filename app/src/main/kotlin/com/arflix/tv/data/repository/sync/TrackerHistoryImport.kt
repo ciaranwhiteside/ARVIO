@@ -4,6 +4,8 @@ import com.arflix.tv.data.model.MediaType
 import com.arflix.tv.data.repository.ContinueWatchingItem
 import com.arflix.tv.data.repository.PLAYBACK_REPORT_LAG_MS
 import com.arflix.tv.data.repository.ProfileManager
+import com.arflix.tv.data.repository.TraktOutboxAction
+import com.arflix.tv.data.repository.TraktOutboxRepository
 import com.arflix.tv.data.repository.TraktRepository
 import com.arflix.tv.data.repository.WatchedTitle
 import com.arflix.tv.data.repository.isHomeServerProgress
@@ -111,7 +113,8 @@ internal fun resumePercent(item: ContinueWatchingItem): Float =
 class TrackerHistoryImport @Inject constructor(
     private val remoteSyncManager: RemoteSyncManager,
     private val traktRepository: TraktRepository,
-    private val profileManager: ProfileManager
+    private val profileManager: ProfileManager,
+    private val outbox: TraktOutboxRepository
 ) {
     // Trackers can take a while to list what they were just sent. Without this a second import
     // right after the first would add every title to Trakt again.
@@ -137,16 +140,29 @@ class TrackerHistoryImport @Inject constructor(
         if (localWatched.isEmpty() && localProgress.isEmpty()) {
             return TrackerImportPlan(provider, profileId, emptyList(), emptySet(), emptyList())
         }
+        // Before the tracker is read: a sync at this moment would otherwise slip in between.
+        val waiting = waitingFor(provider)
         val plan = planTrackerImport(
             provider, profileId, localProgress, localWatched,
             // First: for Simkl this also finds the TMDB ids of the paused titles.
             remoteWatched = remote.getWatchDates(forceRefresh = true),
             remotePausedAt = remote.getPausedAt(),
             sent = sent[profileId to provider].orEmpty()
-        )
+        ).let { it.copy(watched = it.watched - waiting) }
         check(profileManager.getProfileIdSync() == profileId) { "Profile changed" }
         return plan
     }
+
+    /** Watched marks the next sync sends by itself; from here too they would count as two plays. */
+    private suspend fun waitingFor(provider: SyncProvider): Set<WatchedTitle> =
+        outbox.loadAll().filter { it.provider.equals(provider.name, ignoreCase = true) }.mapNotNullTo(mutableSetOf()) {
+            val id = it.tmdbId ?: return@mapNotNullTo null
+            when (it.action) {
+                TraktOutboxAction.MARK_MOVIE_WATCHED -> WatchedTitle(MediaType.MOVIE, id)
+                TraktOutboxAction.MARK_EPISODE_WATCHED -> WatchedTitle(MediaType.TV, id, it.season, it.episode)
+                TraktOutboxAction.REMOVE_PLAYBACK_ITEM -> null
+            }
+        }
 
     /**
      * Sends [plan], reporting 0..1. Throws when something did not arrive; what was sent stays,
