@@ -26,8 +26,8 @@ jobs:
       run:
         working-directory: tizen
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22.20.0"
           cache: npm
@@ -40,7 +40,7 @@ jobs:
           TRAKT_CLIENT_ID: ${{ secrets.WEB_PUBLIC_TRAKT_CLIENT_ID }}
           MDBLIST_CLIENT_ID: ${{ secrets.MDBLIST_CLIENT_ID }}
         run: node scripts/build.mjs --package
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: arvio-samsung-tv
           path: tizen/dist-package/ARVIO.wgt
